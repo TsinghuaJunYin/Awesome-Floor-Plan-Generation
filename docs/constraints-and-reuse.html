@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Explicit Constraints, Spatial Editing, and Building Reuse</title><style>body{max-width:1080px;margin:32px auto;padding:0 24px;font:16px/1.7 system-ui,sans-serif;color:#202124}a{color:#0969da}table{border-collapse:collapse;width:100%;display:block;overflow:auto}td,th{border:1px solid #d0d7de;padding:8px;text-align:left}h2{border-bottom:1px solid #d8dee4;padding-bottom:8px}li{margin:8px 0}</style></head><body><nav><a href="../index.html">Awesome AI Floorplan Generation</a></nav><main><h1 id="explicit-constraints-spatial-editing-and-building-reuse">Explicit Constraints, Spatial Editing, and Building Reuse</h1>
+<p>Constraint modelling gives floorplan generation a long methodological foundation. Its contributions span feasibility, search, interaction, and the preservation of spatial relationships. Organizing these methods by decision helps identify the increment supplied by a contemporary generator.</p>
+<h2 id="from-arrangement-optimization-to-editable-spatial-relations">From arrangement optimization to editable spatial relations</h2>
+<table>
+<thead>
+<tr>
+<th>Work</th>
+<th>Mechanism</th>
+<th>Task and conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://doi.org/10.1016/j.autcon.2005.07.002">Annealed neural network, 2006</a></td>
+<td>Combines a Hopfield representation with simulated annealing.</td>
+<td>Combinatorial arrangement, illustrated with 28 hospital facilities. The DOI contains 2005; the publication issue is 2006.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.aei.2012.01.002">Block algebra and constraint satisfaction, 2012</a></td>
+<td>OCP combines qualitative spatial relations with quantitative constraints.</td>
+<td>Orthogonal layouts with alternative topological choices under explicit relational definitions.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.autcon.2016.05.020">EASE, 2016</a></td>
+<td>Construction heuristics, constraint scoring, and evolutionary operators explore multi-level spatial layouts.</td>
+<td>A library case evaluates form and parameter choices; constraint weights guide design exploration.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.autcon.2016.09.009">Graphical input for irregular layouts, 2016</a></td>
+<td>Image patterns, region merging, subgraph matching, and simulated annealing connect visual preferences with partitioning.</td>
+<td>Geometric, topological, and graphical similarity within the defined layout task.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.autcon.2018.03.037">GRFP enumeration, 2018</a></td>
+<td>Enumerates general rectangular floorplans and studies necessary conditions for a corresponding adjacency graph.</td>
+<td>Rectangular rooms and outer boundaries; topology and dimensional feasibility have separate conditions.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.autcon.2018.07.017">GADG graph transformations, 2018</a></td>
+<td>Edits the dual graph of a precedent through relation-preserving or addition/deletion rules.</td>
+<td>Rectangular-plan generation after specified graph changes, with edit feasibility and preservation as natural evaluation targets.</td>
+</tr>
+</tbody>
+</table>
+<p>Graphical controls and precedent editing therefore have explicit historical comparators. A modern method can show its contribution through additional condition types, broader geometry, reduced repair effort, or improved search efficiency.</p>
+<h2 id="three-architectural-decisions-represented-in-2026-studies">Three architectural decisions represented in 2026 studies</h2>
+<p><a href="https://doi.org/10.1016/j.aei.2026.104461">Single-Agent RL</a> uses PPO to place doors dynamically during navigation. Its feedback links path-policy learning with environment modification. Door configuration is the evaluated subtask; crowd behaviour and specific evacuation rules provide additional evaluation layers.</p>
+<p><a href="https://doi.org/10.1016/j.aei.2026.104799">HyperMB</a> represents rooms and walls as nodes and modules as higher-order hyperedges. Its tasks include room-function classification, module-feasibility prediction, and module-hyperedge generation. The reported 91% validity for simple layouts concerns module-hyperedge generation. It retains that denominator when compared with complete-floorplan methods.</p>
+<p><a href="https://doi.org/10.1016/j.autcon.2026.106878">a-ARCH</a> coordinates spatial redistribution, daylight, circulation, and structural optimization in historic masonry buildings. It compares sequential spatial-then-structural processing with independently explored alternatives that are subsequently matched. Static eccentricity and construction/demolition costs define structural objectives within its cases.</p>
+<h2 id="research-designs-for-preserving-and-coordinating-constraints">Research designs for preserving and coordinating constraints</h2>
+<p><strong>Editing with persistent conditions.</strong> Combine GADG-style graph transformations, OCP-style relations, and a contemporary generator under a shared addition or merging request. Track original connections, dimensions, and protected rooms after each edit. Report preservation rates, rejection of infeasible inputs, and minimum repair operations.</p>
+<p><strong>Representation and module decisions.</strong> Hold data and task fixed while comparing room graphs, room–wall bipartite graphs, and module hypergraphs. Measure classification, feasibility, and hyperedge generation separately. An independent geometric checker can then test whether generated relations admit a realizable layout.</p>
+<p><strong>Spatial and structural coordination.</strong> Add a joint-search control to a-ARCH's sequential and parallel workflows under the same budget. Record spatial validity, structural objectives, intervention cost, and diversity. Early spatial commitments and incompatible parallel candidates can be counted explicitly, exposing their respective coordination costs.</p>
+<p>These are comparison designs motivated by the cited mechanisms. The <a href="performance-evidence.html">performance guide</a> connects their geometry to physical evaluation, while the <a href="interaction-and-shape.html">interaction guide</a> examines shape and editing conditions.</p>
+<h2 id="multi-shape-modular-placement-uses-an-existing-blueprint">Multi-shape modular placement uses an existing blueprint</h2>
+<p>The <a href="https://doi.org/10.1016/j.jobe.2026.117382">2026 modular framework</a> takes a blueprint and internal wall grid as constraints. Dynamic backtracking places modules, including L-shaped components, before structural and economic comparison. Its case reports 50–60-second solutions relative to manual work.</p>
+<p>A matched experiment can fix the blueprint, module library, and alignment rules, then compare backtracking, integer or constraint solving, and learned search assistance. Stratify by shape complexity, module types, and wall-grid density. Report coverage, collision, seam alignment, search nodes, and runtime. Finite-element comparisons can share connection assumptions, loads, and materials. A separate brief-to-layout task evaluates generation of a new functional arrangement.</p>
+<h2 id="hierarchical-agent-pipelines-expose-representation-checkpoints">Hierarchical agent pipelines expose representation checkpoints</h2>
+<p>The <a href="https://doi.org/10.1016/j.jobe.2021.103822">2022 hierarchical ABM/cGAN method</a> satisfies topology in a bubble diagram, converts it into a heatmap, and learns geometry through pix2pix. This staging supplies three observable representations of the same requirements.</p>
+<p>Extract adjacency and reachability from each representation and identify where requirements are preserved or lost. Fix upstream ABM outputs while varying geometric realizers, then fix the realizer while varying upstream policies. Include failed samples. The four tested new outlines can anchor additional holdouts for irregular boundaries, opening distributions, and room counts.</p>
+<h2 id="discrete-placement-and-continuous-dimensions-have-complementary-roles">Discrete placement and continuous dimensions have complementary roles</h2>
+<p>The <a href="https://doi.org/10.1016/j.jobe.2024.110546">2024 residential heuristic</a> combines MCTS placement with PSO dimension adjustment and architectural pruning. Inputs include the boundary, entrance, daylight-facing sides, room types and sizes, and adjacency.</p>
+<p>Compare discrete-only search, continuous-only adjustment, hybrid search, and a version without architectural pruning under equal candidate evaluations and time limits. Report time to first feasible solution, final feasibility, failure categories, and infeasible-brief rejection. Learning methods can additionally report training data and offline optimization budgets, allowing online sampling costs to be interpreted in context.</p>
+<h2 id="function-modular-cost-and-renovation-structure-form-separate-decision-layers">Function, modular cost, and renovation structure form separate decision layers</h2>
+<p><a href="https://doi.org/10.1016/j.jobe.2021.102316">Modular dimension optimization in 2021</a> uses linear programming to choose room widths and lengths. Its objectives balance function with manufacturing, transport, assembly, and structural-frame costs in a two-storey, 900-square-metre office case. <a href="https://doi.org/10.1016/j.jobe.2024.110255">Renovation screening in 2024</a> compares automated checks with commercial structural software across five Korean apartment projects.</p>
+<p>A shared experiment can fix the initial plan, editable area, and construction assumptions. Compare function-prioritized, cost-prioritized, and joint selection using functional validity, cost components, checked structural measures, and candidate acceptance. Independently calculate samples from both accepted and rejected sets. False acceptance, false rejection, and total human processing time then describe screening performance.</p>
+<h2 id="retrieval-adaptation-and-new-generation-have-distinct-outputs">Retrieval, adaptation, and new generation have distinct outputs</h2>
+<p>The <a href="https://doi.org/10.1016/j.jobe.2023.106378">2023 GNN recommendation system</a> uses graph similarity and knowledge distillation to accelerate precedent retrieval. The author's <a href="https://github.com/andWHISKEY/AIBIM_House-Finder">House-Finder</a> supplies a retrieval interface. A retrieved layout can subsequently be adapted to a new outline, area requirement, or protected room.</p>
+<p>Evaluate retrieval alone, retrieval plus adaptation, and generation from a shared brief. Separate training and retrieval collections by building or drawing origin to control near-duplicate leakage. Report relation matching at retrieval, followed by geometric feasibility, preservation of other relations, and adaptation cost. These stages connect library coverage to final design usefulness.</p>
+<h2 id="a-planar-graph-becomes-a-dimensioned-arrangement-through-explicit-assumptions">A planar graph becomes a dimensioned arrangement through explicit assumptions</h2>
+<p><a href="https://doi.org/10.1016/0360-1323(82)90037-3">Roth and colleagues in 1982</a> construct rectangular rooms from planar adjacency graphs and assign dimensions using subgraphs and PERT. <a href="https://doi.org/10.1016/j.autcon.2020.103149">Linear dimension optimization in 2020</a> takes a given rectangular arrangement, minimum widths, and aspect-ratio conditions.</p>
+<p><a href="https://doi.org/10.1016/j.autcon.2023.104962">Neural-Guided Layout in 2023</a> predicts topology and geometry before orthogonal-drawing optimization. Starting from the same realizable arrangement or bubble diagram allows each stage's contribution to be measured. Record connection preservation, dimensional satisfaction, and shape changes before and after solving.</p>
+<h2 id="rules-interaction-and-training-data-share-the-total-design-budget">Rules, interaction, and training data share the total design budget</h2>
+<p><a href="https://doi.org/10.1016/S0926-5805(00)00099-6">Arvin and House in 2002</a> use mass–spring dynamics and design objectives to drive spatial responses. <a href="https://doi.org/10.1016/j.autcon.2025.106253">Prompts to Layouts in 2025</a> combines GraphSAGE with rule agents and uses 150 building samples in its abstract description. Data-efficiency comparisons can control samples, rule counts, and manual tuning effort together.</p>
+<p><a href="https://doi.org/10.1016/j.autcon.2020.103255">Thematic-image layouts in 2020</a> connect outline themes, room allocation, and area optimization. <a href="https://doi.org/10.1016/j.autcon.2023.105036">GeLayout in 2023</a> combines graph matching, segmentation, and geometric post-processing. Stage-wise time and validity measurements can locate which component supplies the overall workflow benefit.</p>
+<h2 id="circulation-cores-provide-a-focused-constraint-problem">Circulation cores provide a focused constraint problem</h2>
+<p><a href="https://doi.org/10.1016/j.autcon.2023.104943">Two-stage GA in 2023</a> organizes modular apartments and circulation cores separately. <a href="https://doi.org/10.1016/j.jobe.2025.114295">Differential evolution in 2025</a> adds parameterized stairs, corridors, shared lobbies, and shape grammar for non-rectangular cores.</p>
+<p>Fix the component library and applicable rules when comparing GA, differential evolution, and learned policies. Feasible-core yield, area efficiency, rule-editing effort, and successful reintegration into the whole floor can separate algorithmic benefits from representation benefits.</p>
+<h2 id="feasibility-dimension-solving-and-optimality-have-distinct-histories">Feasibility, dimension solving, and optimality have distinct histories</h2>
+<p><a href="https://doi.org/10.1068/b030037">Mitchell, Steadman, and Liggett in 1976</a> enumerate rectangular arrangements satisfying adjacency before assigning dimensions. Their effective scale was approximately eight rooms. <a href="https://doi.org/10.1068/b040081">Gero in 1977</a> examines dimension-allocation optimality and sensitivity, proposing dynamic programming.</p>
+<p>On small exactly solvable cases, give generators, heuristic search, and exact solvers identical adjacency and dimensional conditions. Record feasibility, objective gaps, and runtime. Larger-room experiments can then report timeouts and infeasible-input detection separately. This connects approximate computational gains to a known feasibility and optimality reference.</p></main></body></html>

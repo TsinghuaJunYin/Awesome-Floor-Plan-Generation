@@ -1,0 +1,169 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>From Floorplan Generation to Verifiable Architectural Design</title><style>body{max-width:1080px;margin:32px auto;padding:0 24px;font:16px/1.7 system-ui,sans-serif;color:#202124}a{color:#0969da}table{border-collapse:collapse;width:100%;display:block;overflow:auto}td,th{border:1px solid #d0d7de;padding:8px;text-align:left}h2{border-bottom:1px solid #d8dee4;padding-bottom:8px}li{margin:8px 0}</style></head><body><nav><a href="../index.html">Awesome AI Floorplan Generation</a></nav><main><h1 id="from-floorplan-generation-to-verifiable-architectural-design">From Floorplan Generation to Verifiable Architectural Design</h1>
+<p>The <a href="evidence.html">experimental guide</a> records conditions and values for preference alignment, iterative feedback, physical performance, progressive generation, tool use, and ergonomics. This page connects those findings to a historical method map and concrete comparison designs.</p>
+<h2 id="method-development-and-the-changing-object-of-control">Method development and the changing object of control</h2>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Representative work</th>
+<th>Contribution</th>
+<th>Evaluation focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2006–2018: explicit constraints and editing</td>
+<td><a href="https://doi.org/10.1016/j.aei.2012.01.002">OCP, 2012</a>, <a href="https://doi.org/10.1016/j.autcon.2016.09.009">graphical conditions, 2016</a>, <a href="https://doi.org/10.1016/j.autcon.2018.07.017">GADG, 2018</a></td>
+<td>Relational solving, graphical preferences, and precedent transformations support controllable layouts.</td>
+<td>Orthogonal and irregular geometry, topological existence, and dimensional feasibility.</td>
+</tr>
+<tr>
+<td>2010–2014: probabilistic and performance generation</td>
+<td><a href="https://doi.org/10.1145/1882261.1866203">Residential building layouts</a>, <a href="https://doi.org/10.1016/j.enbuild.2014.06.016">generation and thermal evaluation</a></td>
+<td>Functional programmes, stochastic optimization, and physical evaluation form early design loops.</td>
+<td>Explicit-solving and physical-computation baselines with matched objectives.</td>
+</tr>
+<tr>
+<td>2019: data-driven residential distributions</td>
+<td><a href="https://doi.org/10.1145/3355089.3356556">RPLAN</a></td>
+<td>Large residential collections support learned layout distributions.</td>
+<td>Geographic habits, dataset defects, duplication, and evaluation splits.</td>
+</tr>
+<tr>
+<td>2020: topological conditions</td>
+<td><a href="https://doi.org/10.1145/3386569.3392391">Graph2Plan</a>, <a href="https://doi.org/10.1007/978-3-030-58452-8_10">House-GAN</a></td>
+<td>Room relations and user conditions become explicit model inputs.</td>
+<td>Adjacency, door reachability, and geometric realization as separate measures.</td>
+</tr>
+<tr>
+<td>2022–2023: native walls and vectors</td>
+<td><a href="https://doi.org/10.1145/3528223.3530135">WallPlan</a>, <a href="https://openaccess.thecvf.com/content/CVPR2023/html/Shabani_HouseDiffusion_Vector_Floorplan_Generation_via_a_Diffusion_Model_With_Discrete_CVPR_2023_paper.html">HouseDiffusion</a></td>
+<td>Wall graphs and corners expose geometry directly to generation and checking.</td>
+<td>Joint consistency of topology, dimensions, and boundaries.</td>
+</tr>
+<tr>
+<td>2023–2025: language, partial input, and preference</td>
+<td><a href="https://aclanthology.org/2023.acl-long.820/">Tell2Design</a>, <a href="https://openaccess.thecvf.com/content/CVPR2024/html/Zhang_MaskPLAN_Masked_Generative_Layout_Planning_from_Partial_Input_CVPR_2024_paper.html">MaskPLAN</a>, <a href="https://aclanthology.org/2025.acl-long.331/">FloorPlan-LLaMa</a></td>
+<td>Briefs, unfinished sketches, and professional preferences enter training and interaction.</td>
+<td>Input information, intent preservation, geometric validity, and independent preference evaluation.</td>
+</tr>
+<tr>
+<td>2026: common representations and larger scales</td>
+<td><a href="https://arxiv.org/abs/2604.04859">FMLM</a>, <a href="https://cic.tju.edu.cn/faculty/likun/projects/CG-Floor/index.html">CG-Floor</a>, <a href="https://doi.org/10.1016/j.aei.2026.105110">FreeLayout</a></td>
+<td>Unified syntax, complex room counts, and whole-floor hierarchies expand the task interface.</td>
+<td>Building-type, geographic, and complexity-stratified transfer.</td>
+</tr>
+<tr>
+<td>2026: verification and performance feedback</td>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026F/html/Zeng_GreenPlanner_Practical_Floorplan_Layout_Generation_via_an_Energy-Aware_and_Function-Feasible_CVPRF_2026_paper.html">GreenPlanner</a>, <a href="https://aclanthology.org/2026.findings-acl.1326/">RLVR</a>, <a href="https://arxiv.org/abs/2611.38814">FloorSight</a></td>
+<td>Checks, rewards, and certification participate in generation.</td>
+<td>The represented constraint set and preservation through downstream conversion.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="progressive-interaction-makes-preservation-measurable">Progressive interaction makes preservation measurable</h2>
+<p><a href="https://openaccess.thecvf.com/content/CVPR2022/html/He_iPLAN_Interactive_and_Procedural_Layout_Planning_CVPR_2022_paper.html">iPLAN</a> establishes staged human interaction. <a href="https://conf.dap.tuwien.ac.at/preprints/ecaade2025/ecaade2025_128.pdf">FloorPlan-DeepSeek</a> connects multimodal inputs with next-room vector prediction. Their relationship makes expressible conditions, preservation after edits, and interaction cost useful measures of subsequent progress.</p>
+<h2 id="unified-syntax-defines-a-task-interface">Unified syntax defines a task interface</h2>
+<p><a href="https://arxiv.org/html/2604.04859">FMLM</a> represents boundaries, rooms, and doors as token sequences. Natural-language LLM integration and multi-level design remain additional research directions in its discussion. Evaluating syntax, semantic interpretation, and geometric realization separately makes the contribution of each interface clear.</p>
+<h2 id="verifiable-rewards-define-an-explicit-objective-set">Verifiable rewards define an explicit objective set</h2>
+<p><a href="https://arxiv.org/html/2605.14117">Floor-plan RLVR</a> connects generation to computable requirements. Its stated scope motivates additional evaluation channels for evacuation, accessibility, daylight, structure, and local rules. Raw candidate validity, repeated-sampling budgets, and final selected validity can reveal how reward improvements translate into useful outputs.</p>
+<h2 id="certification-has-a-representation-specific-scope">Certification has a representation-specific scope</h2>
+<p><a href="https://arxiv.org/html/2611.38814">FloorSight</a> combines exact feasible states and certification for defined monotone room-graph requirements. Area, windows, and site boundaries belong to subsequent geometric conditions. Section 8 observes that downstream layout realization can lose certified requirements, providing a concrete transition to investigate.</p>
+<h2 id="residential-evaluation-connects-task-briefs-with-regional-use">Residential evaluation connects task briefs with regional use</h2>
+<p><a href="https://arxiv.org/html/2612.01873">HouseBench</a> uses hidden-reference briefs and defect-level assessment for two-dimensional, single-storey housing. Its Chinese residential context specifies the use assumptions behind the evaluation. Separate physical-performance and cross-region tests can extend this assessment toward additional design decisions.</p>
+<h2 id="research-questions-with-controlled-comparisons">Research questions with controlled comparisons</h2>
+<h3 id="1-trace-each-requirement-through-representation-changes">1. Trace each requirement through representation changes</h3>
+<p>Follow the same requirement through language, room graphs, doors and walls, and vector geometry. An independent checker can record retention after each conversion and identify newly introduced failures. Compare final-only checking, graph-stage checking, and checking after every transition under a shared sampling budget. <a href="https://arxiv.org/html/2604.04859">FMLM</a> and <a href="https://arxiv.org/html/2611.38814">FloorSight</a> provide complementary interfaces for this design.</p>
+<h3 id="2-match-feedback-to-the-property-being-evaluated">2. Match feedback to the property being evaluated</h3>
+<p>Deterministic geometry can evaluate overlap, boundary containment, and door connectivity. Professional review or calibrated preference models can assess spatial experience. Physical models can evaluate energy and daylight under specified conditions. A shared experiment can compare scalar aggregation with staged feedback, reporting validity, preference wins, and performance Pareto fronts. This connects <a href="https://aclanthology.org/2025.acl-long.331/">FloorPlan-LLaMa</a>, <a href="https://aclanthology.org/2026.findings-acl.1326/">RLVR</a>, and <a href="https://openaccess.thecvf.com/content/CVPR2026F/html/Zeng_GreenPlanner_Practical_Floorplan_Layout_Generation_via_an_Energy-Aware_and_Function-Feasible_CVPRF_2026_paper.html">GreenPlanner</a>.</p>
+<h3 id="3-test-surrogate-error-where-optimization-concentrates-candidates">3. Test surrogate error where optimization concentrates candidates</h3>
+<p>Fix climate, envelope, and schedules. Compare random generation, surrogate optimization, and optimization followed by independent simulation. Record ranking agreement, simulated savings of selected candidates, and error by climate. <a href="https://doi.org/10.1016/j.scs.2026.107134">Residential-ECG</a> and <a href="https://openaccess.thecvf.com/content/CVPR2026F/html/Zeng_GreenPlanner_Practical_Floorplan_Layout_Generation_via_an_Energy-Aware_and_Function-Feasible_CVPRF_2026_paper.html">GreenPlanner</a> motivate this separation of prediction and search behaviour.</p>
+<h3 id="4-partition-geographic-transfer-by-building-identity-and-origin">4. Partition geographic transfer by building identity and origin</h3>
+<p>The <a href="https://arxiv.org/abs/2607.06483">2026 domain-transfer study</a> and HouseBench's regional setting motivate source-aware evaluation. Transfer the same model among RPLAN, Swiss Dwellings, and MagicPlan while grouping duplicates by building or drawing origin. Report geometry, circulation, functional organization, and preference separately. This preserves both architectural diversity and the identity of the evaluated population.</p>
+<h3 id="5-include-precedent-adaptation-as-a-practical-baseline">5. Include precedent adaptation as a practical baseline</h3>
+<p><a href="https://arxiv.org/abs/2612.00528">Spatial Precedent</a> connects retrieval, deformation, and traceable design origins. Compare retrieval plus adaptation with new generation under shared briefs. Include manual correction time and measure complex topology, local-edit cost, and unfamiliar requirements. These outcomes can locate the value of new combinations relative to precedent-library coverage.</p>
+<h2 id="topic-reading-routes">Topic reading routes</h2>
+<table>
+<thead>
+<tr>
+<th>Direction</th>
+<th>Companion guide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Integrated method overview</td>
+<td><a href="research-brief.html">Representations, evaluation, and research questions</a></td>
+</tr>
+<tr>
+<td>Physical performance</td>
+<td><a href="performance-evidence.html">Search, low-energy training distributions, and independent simulation</a></td>
+</tr>
+<tr>
+<td>Interaction</td>
+<td><a href="interaction-and-shape.html">Editing cost, shape range, and symbolic-to-image preservation</a></td>
+</tr>
+<tr>
+<td>Explicit constraints and renovation</td>
+<td><a href="constraints-and-reuse.html">Historical solvers, module representations, and spatial–structural coordination</a></td>
+</tr>
+<tr>
+<td>Geometric interfaces</td>
+<td><a href="code-status.html">Scale, generation, and three-dimensional conversion</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="2026privacy-labels-and-representation-transitions">2026:Privacy labels and representation transitions</h2>
+<ul>
+<li>
+<p>[2026-04-06 · public date] <strong><a href="https://doi.org/10.1080/17452007.2026.2651208">A hybrid GAN–GAT workflow to automate floor plan generation and improve early-stage building design processes</a></strong> · Architectural Engineering and Design Management · <a href="https://doi.org/10.1080/17452007.2026.2651208">Paper</a></p>
+</li>
+<li>
+<p>[2026-05 · public date] <strong><a href="https://ieeexplore.ieee.org/document/11582704/">C²Plan: Vector Floorplan Generation via Conditional Constrained Diffusion Model</a></strong> · CSCWD 2026 · <a href="https://ieeexplore.ieee.org/document/11582704/">Paper</a></p>
+</li>
+<li>
+<p>[2026-07-11 · public date] <strong><a href="https://doi.org/10.1080/13467581.2026.2686914">A visual privacy-aware plan layout generation framework</a></strong> · Journal of Asian Architecture and Building Engineering · <a href="https://doi.org/10.1080/13467581.2026.2686914">Paper</a> · <a href="https://data.mendeley.com/datasets/3rsr9jj8wv/1">Data</a></p>
+</li>
+<li>
+<p>[2026-09-08 · public date] <strong><a href="https://doi.org/10.1016/j.foar.2026.07.013">Gradient-based representation for open-plan residential layout generation with architectural evaluation</a></strong> · Frontiers of Architectural Research · <a href="https://doi.org/10.1016/j.foar.2026.07.013">Paper</a></p>
+</li>
+</ul>
+<h2 id="2026-requirement-solving-topology-and-selection">2026: Requirement solving, topology and selection</h2>
+<ul>
+<li>[2026 · Publication / issue] <strong><a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003381130">Automatic Residential Floorplan Generation Combining LLM Multi-Agent Pipeline and Mixed-Integer Programming</a></strong> · KIISE Transactions on Computing Practices · <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003381130">Paper</a></li>
+<li>[2026-06-04 · First arXiv] · Publication 2026-09-13 <strong><a href="https://link.springer.com/chapter/10.1007/978-3-032-37335-9_3">HomeWorld: A Unified Floorplan-to-Furnished Framework for Generating Controllable, Densely Interactive Whole-Home Scenes</a></strong> · ECCV 2026 · <a href="https://link.springer.com/chapter/10.1007/978-3-032-37335-9_3">Paper</a> · <a href="https://github.com/Kairos-HomeWorld/HomeWorld">Code</a> · <a href="https://kairos-homeworld.github.io/">Project</a> · <a href="https://huggingface.co/datasets/Kairos-HomeWorld/HomeWorld-Data">Data</a></li>
+<li>[2026-08-07 · First online] <strong><a href="https://doi.org/10.1061/JCCEE5.CPENG-7723">A Multiagent Large Language Model–Based System for Early-Stage Building Layout Planning</a></strong> · Journal of Computing in Civil Engineering · <a href="https://doi.org/10.1061/JCCEE5.CPENG-7723">Paper</a></li>
+<li>[2026-10-01 · Publication / issue] <strong><a href="https://doi.org/10.1016/j.enbuild.2026.117818">Cascaded generative design framework for modular prefabricated buildings involving multi-performance response</a></strong> · Energy and Buildings · <a href="https://doi.org/10.1016/j.enbuild.2026.117818">Paper</a></li>
+<li>[2026-10-16 · First online] <strong><a href="https://doi.org/10.1108/ECAM-06-2026-1251">Optimizing corridor-type apartment floor layouts under regulatory constraints: a hybrid GA–SA–PSO and SWARA–CoCoSo approach</a></strong> · Engineering, Construction and Architectural Management · <a href="https://doi.org/10.1108/ECAM-06-2026-1251">Paper</a></li>
+<li>[2026-12 · Publication / issue] <strong><a href="https://doi.org/10.1016/j.compind.2026.104527">Multi-stage diffusion models for accessible multi-occupancy layout generation and human-in-the-loop refinement</a></strong> · Computers in Industry · <a href="https://doi.org/10.1016/j.compind.2026.104527">Paper</a></li>
+</ul>
+<h2 id="2026-search-renovation-and-assessment">2026: Search, renovation and assessment</h2>
+<ul>
+<li>[2026-02 · Publication / issue] <strong><a href="https://doi.org/10.1016/j.cag.2025.104506">Automated generation of housing layouts using graph-rules</a></strong> · Computers &amp; Graphics · <a href="https://doi.org/10.1016/j.cag.2025.104506">Paper</a></li>
+<li>[2026-03-12 · First online] <strong><a href="https://doi.org/10.1007/s44223-026-00114-w">Intelligence assessment for diffusion-based generation of gymnasium field-level plans using deep learning</a></strong> · Architectural Intelligence · <a href="https://doi.org/10.1007/s44223-026-00114-w">Paper</a></li>
+<li>[2026-03-12 · First online] <strong><a href="https://doi.org/10.1093/jcde/qwag024">The application of a deep reinforcement learning method in performance-based building renovation</a></strong> · Journal of Computational Design and Engineering · <a href="https://doi.org/10.1093/jcde/qwag024">Paper</a></li>
+<li>[2026-04-26 · Conference] <strong><a href="https://www.researchgate.net/publication/404030040_Climate-Aware_Adaptive_Regeneration_of_Ageing_Housing_Stock_An_Agent-based_Framework_for_Residential_Layout_Design_and_Optimisation">Climate-Aware Adaptive Regeneration of Ageing Housing Stock: An Agent-Based Framework for Residential Layout Design and Optimisation</a></strong> · CAADRIA 2026 · <a href="https://www.researchgate.net/publication/404030040_Climate-Aware_Adaptive_Regeneration_of_Ageing_Housing_Stock_An_Agent-based_Framework_for_Residential_Layout_Design_and_Optimisation">Paper</a></li>
+<li>[2026-06-05 · First online] <strong><a href="https://doi.org/10.1016/j.autcon.2026.107037">Text-conditioned irregular floorplan generation via composable inpainting diffusion</a></strong> · Automation in Construction · <a href="https://doi.org/10.1016/j.autcon.2026.107037">Paper</a> · <a href="https://github.com/HangZhangZ/TextPLAN">Code</a></li>
+<li>[2026-09-07 · Conference] <strong><a href="https://orca.cardiff.ac.uk/id/eprint/187075/">Enhancing generative graph-based optimisation: evaluating the impact of simulated annealing on genetic algorithm efficiency</a></strong> · eCAADe 2026 · <a href="https://orca.cardiff.ac.uk/id/eprint/187075/">Paper</a></li>
+</ul>
+<h2 id="2026-rule-feedback-grammar-benchmarks-and-joint-wall-graphs">2026: Rule feedback, grammar benchmarks and joint wall graphs</h2>
+<ul>
+<li>[2026-01-22 · First online] <strong><a href="https://link.springer.com/chapter/10.1007/978-981-95-0974-4_2">A Cross-Modal AI Approach to Spatial Layout Generation: Fusing Graph, Text, and Boundary</a></strong> · AI for Architecture · CDAC 2024 proceedings (2026) · <a href="https://link.springer.com/chapter/10.1007/978-981-95-0974-4_2">Paper</a> · <a href="https://link.springer.com/content/pdf/10.1007/978-981-95-0974-4_2.pdf?pdf=inline+link">PDF</a></li>
+</ul>
+<p>RoomAgent converts bubble diagrams, building boundaries and language requests into room features. RoomGNN predicts wall categories between grid nodes and instantiates 3D room partitions, with subsequent language-driven size and position edits.</p>
+<ul>
+<li>[2026-04-26 · Conference] <strong><a href="https://www.researchgate.net/publication/403581693_Benchmarking_pix2pix_on_Floor_Plans_Shape_Grammar_as_a_Deterministic_Standard_for_Model_Limits">Benchmarking pix2pix on Floor Plans: Shape Grammar as a Deterministic Standard for Model Limits</a></strong> · CAADRIA 2026 · <a href="https://www.researchgate.net/publication/403581693_Benchmarking_pix2pix_on_Floor_Plans_Shape_Grammar_as_a_Deterministic_Standard_for_Model_Limits">Paper</a></li>
+</ul>
+<p>Deterministic shape grammar supplies aligned parti, wall–door–window and furnished-plan sequences. Fixed models and splits compare direct and two-stage mappings; SSIM and expert FPVI track appearance, functionality and drafting quality.</p>
+<ul>
+<li>[2026-05-26 · First online] <strong><a href="https://research.aalto.fi/en/publications/automated-building-layout-generation-and-evaluation-through-stake/">Automated Building Layout Generation and Evaluation through Stakeholder Values</a></strong> · Journal of Architectural Engineering · <a href="https://research.aalto.fi/en/publications/automated-building-layout-generation-and-evaluation-through-stake/">Paper</a> · <a href="https://github.com/svijaya16/Values-driven-Automated-Layout-Generation-and-Evaluation-VALGEN-">Code</a></li>
+</ul>
+<p>VALGEN generates building layouts with a force-based method, computes seven geometric performance indicators, then maps them to stakeholder-weighted value scores for interactive comparison.</p>
+<ul>
+<li>[2026-07-13 · First online] <strong><a href="https://doi.org/10.1109/ACCESS.2026.3712766">Single-Stage Graph-Based Floorplan Generation</a></strong> · IEEE Access · <a href="https://doi.org/10.1109/ACCESS.2026.3712766">Paper</a></li>
+</ul>
+<p>Single-stage Graph Beta Diffusion jointly generates wall-junction coordinates and edges, conditioned on junction count. Noise-scheduled Manhattan alignment supplies an orthogonality training signal.</p>
+<ul>
+<li>[2026-09-07 · Conference] <strong><a href="https://researchportal.ulisboa.pt/en/publications/regulated-creativity-a-hierarchical-parametric-graph-for-regulati/">Regulated Creativity: A Hierarchical Parametric Graph for Regulation-Aware Algorithmic Layout Design</a></strong> · eCAADe 2026 · <a href="https://researchportal.ulisboa.pt/en/publications/regulated-creativity-a-hierarchical-parametric-graph-for-regulati/">Paper</a> · <a href="https://web.ist.utl.pt/antonio.menezes.leitao/ADA/documents/publications_docs/2026_RegulatedCreativity.pdf">PDF</a></li>
+</ul>
+<p>ComplyScan represents spaces, adjacency and containment in a hierarchical parametric graph. Rule functions query the building root; a Julia validator returns element-level feedback to the design interface after layout edits.</p></main></body></html>

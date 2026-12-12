@@ -1,0 +1,2545 @@
+[
+  {
+    "id": "university-research-diffusion-2026",
+    "resource_type": "study protocol",
+    "task": "Early-stage university research floorplans",
+    "input": "Footprint mask and functional-area proportions",
+    "output": "Semantic layouts and layered DXF",
+    "scale": [
+      {
+        "value": 600,
+        "unit": "training standard-floor samples"
+      },
+      {
+        "value": 10,
+        "unit": "held-out projects"
+      }
+    ],
+    "unit": [
+      "training standard-floor samples",
+      "held-out projects"
+    ],
+    "origin": "Built and competition research-building projects",
+    "annotation": "",
+    "train_validation_test_split": "Ten test projects excluded from training; within-distribution target domain",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "FID",
+      "area error",
+      "boundary pixel agreement under published formula",
+      "largest-component circulation share",
+      "joint success"
+    ],
+    "baseline_protocol": "Pix 2 pix/BicycleGAN/Stable Diffusion; shared training framework",
+    "budget": "500 epochs, batch 4,RTX 3090",
+    "version_date": "2026-06-11",
+    "official_url": "https://www.mdpi.com/2075-5309/16/12/2348",
+    "license_and_access": "OA publisher page",
+    "reported_results": {
+      "FID": 50.3,
+      "circulation_percent": 89.8,
+      "joint_success_percent": 18.2
+    },
+    "protocol_notes": "Joint success uses area<6%,boundary>90%,connectivity>80%; four candidates selected from 200 per project for expert review."
+  },
+  {
+    "id": "floora",
+    "resource_type": "study protocol",
+    "task": "Massing-conditioned multifamily layout generation",
+    "input": "Building massing encoded in a DSL",
+    "output": "Labelled geometric spaces",
+    "scale": [
+      {
+        "value": 2000,
+        "unit": "synthetic evaluation prompts"
+      },
+      {
+        "value": 2000,
+        "unit": "OSM evaluation prompts"
+      },
+      {
+        "value": 100,
+        "unit": "human-evaluation prompts"
+      },
+      {
+        "value": 10,
+        "unit": "raters"
+      }
+    ],
+    "unit": [
+      "synthetic evaluation prompts",
+      "OSM evaluation prompts",
+      "human-evaluation prompts",
+      "raters"
+    ],
+    "origin": "Synthetic layouts and OSM massings",
+    "annotation": "",
+    "train_validation_test_split": "Separate synthetic/OSM evaluations; human 100=50+50",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "pass@1/3/5",
+      "pairwise preference",
+      "human selection"
+    ],
+    "baseline_protocol": "Matched massing prompts; frontier-model fixed inference protocol",
+    "budget": "Three post-training seeds and five evaluation seeds; frontier API baselines one run",
+    "version_date": "2609.36064v1",
+    "official_url": "https://arxiv.org/html/2609.36064v1",
+    "license_and_access": "Author-linked code Apache-2.0; data terms are release-specific",
+    "reported_results": {},
+    "protocol_notes": "Human uncertainty clusters votes by prompt; fourplan candidates perannotation task and reward normalization are distinct protocol elements."
+  },
+  {
+    "id": "coplan",
+    "resource_type": "study protocol",
+    "task": "Interactive floorplan revision",
+    "input": "Starting plan, active requirements, and one edit",
+    "output": "Revised plan with retained compatible requirements",
+    "scale": [
+      {
+        "value": 200,
+        "unit": "RPLAN single-update cases"
+      },
+      {
+        "value": 200,
+        "unit": "CubiCasa5K single-update cases"
+      },
+      {
+        "value": 20,
+        "unit": "fixed memory tests per dataset"
+      },
+      {
+        "value": 180,
+        "unit": "memory source cases per dataset"
+      }
+    ],
+    "unit": [
+      "RPLAN single-update cases",
+      "CubiCasa5K single-update cases",
+      "fixed memory tests per dataset",
+      "memory source cases per dataset"
+    ],
+    "origin": "RPLAN and CubiCasa 5 K",
+    "annotation": "",
+    "train_validation_test_split": "Source/building identifiers separate retrieval and evaluation; 20/180 memory partition",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "request satisfaction",
+      "retention",
+      "geometric validity",
+      "acceptability",
+      "functional usability",
+      "failure rate"
+    ],
+    "baseline_protocol": "DirectEdit/SelfRefine/HistoryPlan/LedgerPlan; cross-task memory disabled inTable 2",
+    "budget": "Same edit and workflow interfaces; cross-task checkpoints 0/60/120/180",
+    "version_date": "2612.05197v1",
+    "official_url": "https://arxiv.org/html/2612.05197v1",
+    "license_and_access": "OA arXiv article; dataset use follows original terms",
+    "reported_results": {},
+    "protocol_notes": "Acceptability=(request+retention+2*geometry)/4; usability separate; Table 2 uses 200 cases, Table 3 uses 20 held-out tests per dataset."
+  },
+  {
+    "id": "layoutgen-municipal-2026",
+    "resource_type": "study protocol",
+    "task": "Generation with encoded dimensional rules",
+    "input": "Residential brief and structured municipal rules",
+    "output": "SVG room geometry",
+    "scale": [
+      {
+        "value": 200,
+        "unit": "generation runs"
+      },
+      {
+        "value": 3,
+        "unit": "municipal rule repositories"
+      }
+    ],
+    "unit": [
+      "generation runs",
+      "municipal rule repositories"
+    ],
+    "origin": "RPLAN/MSD configurations; Tell 2 Design references for text-conditioned comparisons",
+    "annotation": "",
+    "train_validation_test_split": "Studio–3 BHK; reference inputs and native graph-conditioned results separate",
+    "generalization_split": "Three repositories with similarly structured dimensional provisions",
+    "leakage_control": "",
+    "metrics": [
+      "violation count by category",
+      "geometry validity",
+      "encoded dimensional score"
+    ],
+    "baseline_protocol": "Same-model single-shot baseline and cumulative component additions",
+    "budget": "Backbone comparison:8192 tokens per invocation, 3 refinements; general procedure cap 3–5",
+    "version_date": "2026-10-15",
+    "official_url": "https://link.springer.com/article/10.1007/s44163-026-02481-9",
+    "license_and_access": "OA publisher article",
+    "reported_results": {},
+    "protocol_notes": "Cumulative ablations establish order-conditioned increments; broader rule portability requires separate tests."
+  },
+  {
+    "id": "planfinder-polish-evaluation-2026",
+    "resource_type": "study protocol",
+    "task": "Evaluation of generated residential plans",
+    "input": "Apartment geometry and fixed structural/opening elements",
+    "output": "Generated plans and criterion scores",
+    "scale": [
+      {
+        "value": 9,
+        "unit": "apartment units"
+      },
+      {
+        "value": "2–3",
+        "unit": "generated variants per unit"
+      }
+    ],
+    "unit": [
+      "apartment units",
+      "generated variants per unit"
+    ],
+    "origin": "Completed Polish residential project",
+    "annotation": "",
+    "train_validation_test_split": "Selected generated output versus human reference per unit",
+    "generalization_split": "Nine-unit case collection with fixed components and default dimension controls",
+    "leakage_control": "",
+    "metrics": [
+      "binary criterion score",
+      "weighted criterion score",
+      "mandatory subset"
+    ],
+    "baseline_protocol": "Architect reference versus selected generated variant per unit",
+    "budget": "Selection from 2–3 variants per unit; default size controls",
+    "version_date": "February2026PlanFinder/Revit2026",
+    "official_url": "https://www.mdpi.com/2075-5309/16/13/2502",
+    "license_and_access": "OA publisher article",
+    "reported_results": {},
+    "protocol_notes": "Scores describe selected cases; retain selection and correction effort."
+  },
+  {
+    "id": "c2plan-projected-vector-2026",
+    "resource_type": "study protocol",
+    "task": "Direct layout generation",
+    "input": "Semantic conditions and structural boundary",
+    "output": "Vector room geometry",
+    "scale": [],
+    "unit": [],
+    "origin": "RPLAN",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "boundary violations",
+      "area deviation",
+      "spatial compatibility"
+    ],
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "CSCWD conference2026-05-13/15;IEEE indexing2026-07-06",
+    "official_url": "https://ieeexplore.ieee.org/document/11582704/",
+    "license_and_access": "",
+    "reported_results": {},
+    "protocol_notes": "The RPLAN evaluation addresses geometric violations, spatial compatibility and generated quality. Projection location, final intersections and inference budget define paired comparisons.",
+    "comparison_design": "Fix the denoiser and conditions; compare stepwise projection, final-only projection and raw outputs for boundary, area, intersection, compatibility and valid-candidate runtime."
+  },
+  {
+    "id": "gan-gat-revit-workflow-2026",
+    "resource_type": "study protocol",
+    "task": "Direct layout generation",
+    "input": "Layout constraints and room relations",
+    "output": "Vectors, room boundaries and Revit objects",
+    "scale": [],
+    "unit": [],
+    "origin": "RPLAN proof of concept",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "realism-oriented evaluation"
+    ],
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "First online: 2026-04-06 · Publication / issue: 2026",
+    "official_url": "https://doi.org/10.1080/17452007.2026.2651208",
+    "license_and_access": "",
+    "reported_results": {},
+    "protocol_notes": "The RPLAN proof of concept uses realism-oriented evaluation and workflow demonstration. Graph relations, vector geometry and BIM objects have their own validity tests.",
+    "comparison_design": "Fix input graphs and retain vectors, room boundaries and Revit objects; compare adjacency, openings and edit retention after each conversion, recording repair effort."
+  },
+  {
+    "id": "gradient-openplan-representation-2026",
+    "resource_type": "study protocol",
+    "task": "Direct layout generation",
+    "input": "Continuous functional fields and geometric conditions",
+    "output": "Vectorized open-plan alternatives",
+    "scale": [],
+    "unit": [],
+    "origin": "Frontiers of Architectural Research",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "Orthogonal/non-orthogonal conditions",
+    "leakage_control": "",
+    "metrics": [
+      "wall fragmentation",
+      "integration",
+      "spatial hierarchy"
+    ],
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "First online: 2026-09-08 · Publication / issue: 2026",
+    "official_url": "https://doi.org/10.1016/j.foar.2026.07.013",
+    "license_and_access": "",
+    "reported_results": {},
+    "protocol_notes": "Orthogonal and non-orthogonal conditions are compared through fragmentation, integration and common/private hierarchy. Vectorization thresholds and component realization are evaluation factors.",
+    "comparison_design": "Match generator, data and geometry for discrete labels versus continuous fields; vary vectorization thresholds and measure fragmentation, accessibility and spatial hierarchy."
+  },
+  {
+    "id": "visual-privacy-pix2pix-2026",
+    "resource_type": "study protocol",
+    "task": "Privacy-aware public restroom layouts",
+    "input": "Footprint, walls and entrance",
+    "output": "Functional furnishing-zone masks",
+    "scale": [
+      {
+        "value": 174,
+        "unit": "original restroom plans"
+      },
+      {
+        "value": 4,
+        "unit": "gender/privacy models"
+      },
+      {
+        "value": 300,
+        "unit": "training epochs"
+      },
+      {
+        "value": 1,
+        "unit": "batch size"
+      },
+      {
+        "value": "256×512",
+        "unit": "image resolution pixels"
+      }
+    ],
+    "unit": [
+      "original plans",
+      "models",
+      "epochs",
+      "pixels"
+    ],
+    "origin": "Competition-awarded municipal projects in Türkiye",
+    "annotation": "AHP weights and isovist-based privacy groups",
+    "train_validation_test_split": "Unseen test cases within each privacy dataset",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "isovist privacy score",
+      "expert privacy rating,1–9 scale"
+    ],
+    "baseline_protocol": "",
+    "budget": "300 epochs;batch size1;256×512 images",
+    "version_date": "Paper first online2026-07-11;datasetv1 published2025-08-18",
+    "official_url": "https://data.mendeley.com/datasets/3rsr9jj8wv/1",
+    "license_and_access": "",
+    "reported_results": {
+      "male_high_low_medians": [
+        6.2,
+        4.8
+      ],
+      "female_high_low_medians": [
+        7.1,
+        4.3
+      ],
+      "rating_scale": [
+        1,
+        9
+      ]
+    },
+    "protocol_notes": "At 256×512 pixels, boundary/wall/entrance inputs map to functional furnishing zones; training uses 300 epochs and batch 1. Group sizes, augmentation and label provenance define comparison conditions.",
+    "comparison_design": "Split original projects before augmentation; match group sizes and training budgets, compare geometric privacy with independent expert ratings and test new entrances/boundaries."
+  },
+  {
+    "id": "llm-mip-residential-2026",
+    "resource_type": "study protocol",
+    "task": "Natural-language residential layout solving",
+    "input": "Family briefs, room programs and area conditions",
+    "output": "Feasible layouts and revised structured requirements",
+    "scale": [
+      {
+        "value": 30,
+        "unit": "family scenarios"
+      },
+      {
+        "value": "2–4",
+        "unit": "rooms per scenario"
+      },
+      {
+        "value": "65–137",
+        "unit": "valid floor area m²"
+      },
+      {
+        "value": 7,
+        "unit": "sequential language agents"
+      }
+    ],
+    "unit": [
+      "family scenarios",
+      "rooms per scenario",
+      "valid floor area m²",
+      "sequential language agents"
+    ],
+    "origin": "Study-defined family scenarios",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "OC",
+      "RA",
+      "Adj",
+      "PC",
+      "token usage"
+    ],
+    "baseline_protocol": "Co-Layout; Pure LLM",
+    "budget": "",
+    "version_date": "KTCP 32(9),405–419 (2026); KCI ART003381130",
+    "official_url": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003381130",
+    "license_and_access": "",
+    "reported_results": {
+      "OC_percent": 100,
+      "RA": 1.0,
+      "Adj": 0.967,
+      "PC": 0.933,
+      "PC_gain_vs_CoLayout_percentage_points": 14.4,
+      "PC_gain_vs_PureLLM_percentage_points": 17.0
+    },
+    "protocol_notes": "Thirty family scenarios cover 2–4 rooms and 65–137 m². The abstract reports OC 100%, RA 1.000, Adj 0.967 and PC 0.933 for open-space connectivity, room accessibility, adjacency and prompt compliance.",
+    "comparison_design": "Fix briefs, solver time limits and language-model budgets; cross requirement structuring, MIP and conflict backtracking, measuring first-feasible time, individual requirements and revisions."
+  },
+  {
+    "id": "modular-cascaded-multiperformance-2026",
+    "resource_type": "study protocol",
+    "task": "Modular rural-housing layout and multi-performance optimization",
+    "input": "Standard dimensions, room adjacency and physical design variables",
+    "output": "Modular plans and multi-objective candidate portfolios",
+    "scale": [
+      {
+        "value": 3,
+        "unit": "prototypical residential models"
+      },
+      {
+        "value": [
+          2,
+          3,
+          4
+        ],
+        "unit": "bedrooms per prototype"
+      }
+    ],
+    "unit": [
+      "prototypical residential models",
+      "bedrooms per prototype"
+    ],
+    "origin": "Rural-residential prototypes in China",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "circulation efficiency",
+      "room geometry rationality",
+      "UDI",
+      "PPD",
+      "age of air",
+      "EUI"
+    ],
+    "baseline_protocol": "Original prototypical models",
+    "budget": "",
+    "version_date": "Energy and Buildings 368,117818; issue2026-10-01",
+    "official_url": "https://doi.org/10.1016/j.enbuild.2026.117818",
+    "license_and_access": "",
+    "reported_results": {},
+    "protocol_notes": "Three prototypes have two, three and four bedrooms. Daylight, thermal comfort, age of air and energy are evaluated with both layout and envelope variables participating in the final changes.",
+    "comparison_design": "First vary layouts with weather, operation and materials fixed, then add window and envelope variables. Match high-fidelity simulation calls for surrogate-assisted versus original search and retain objective-wise Pareto sets."
+  },
+  {
+    "id": "homeworld-floorplan-2026",
+    "resource_type": "study protocol",
+    "task": "Whole-home floorplans with opening attachments",
+    "input": "Boundaries, programs, positional/adjacency and opening requirements",
+    "output": "K-D trees, opening attachments and derived geometry",
+    "scale": [
+      {
+        "value": 314000,
+        "unit": "validated plans reported in v1 §3.1"
+      },
+      {
+        "value": 500,
+        "unit": "generated evaluation plans"
+      },
+      {
+        "value": 24,
+        "unit": "floorplan-ranking participants"
+      },
+      {
+        "value": "1–10",
+        "unit": "room-count groups for graph diversity"
+      }
+    ],
+    "unit": [
+      "validated plans reported in v1 §3.1",
+      "generated evaluation plans",
+      "floorplan-ranking participants",
+      "room-count groups for graph diversity"
+    ],
+    "origin": "Real-estate plans processed by detection, OCR and geometric/semantic filtering",
+    "annotation": "Opening/wall detection, OCR labels/dimensions and structured captions",
+    "train_validation_test_split": "v1 §4.1 separately reports 281K/15K/15K train/validation/test samples",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "graph validity",
+      "typed graph diversity",
+      "untyped graph diversity",
+      "reasonability rank",
+      "richness rank"
+    ],
+    "baseline_protocol": "ProcTHOR-10K for graph metrics; FloorPlan-LLaMa and Floorplan-Diffusion for floorplan ranking",
+    "budget": "Qwen3-4B-Instruct; LoRA;500generated plans",
+    "version_date": "Scientific protocol: arXiv2606.06390v1 (2026-06-04); proceedings first online2026-09-13",
+    "official_url": "https://link.springer.com/chapter/10.1007/978-3-032-37335-9_3",
+    "license_and_access": "",
+    "reported_results": {
+      "graph_validity_percent": 87.7,
+      "reference_graph_validity_percent": 72.6,
+      "difference_percentage_points": 15.1,
+      "typed_diversity": 22.4,
+      "untyped_diversity": 6.9,
+      "rank_points": [
+        3,
+        2,
+        1
+      ],
+      "reasonability": 2.2,
+      "richness": 2.34,
+      "disconnected_polygon_percent": 16.2,
+      "disconnected_KD_percent": 12.3
+    },
+    "protocol_notes": "The arXiv v1 floorplan experiment samples 500 outputs and reports 87.7% graph validity, plus typed/untyped graph diversity over 1–10 rooms. Its 24-person floorplan ranking and 30-person furnishing study address separate tasks.",
+    "comparison_design": "Match training projects, prompts and sampling budgets for K-D trees versus room polygons. Measure coverage, overlap, door connectivity and both graph-diversity definitions; evaluate floorplan and furnishing stages separately."
+  },
+  {
+    "id": "corridor-ga-sa-pso-2026",
+    "resource_type": "study protocol",
+    "task": "Corridor-type apartment floor generation and selection",
+    "input": "Capacity, encoded Vietnamese rules, unit mix and preferences",
+    "output": "Feasible floor portfolios and preference rankings",
+    "scale": [
+      {
+        "value": [
+          1000,
+          1400,
+          1800
+        ],
+        "unit": "floorplate-capacity scenario m²"
+      },
+      {
+        "value": 5,
+        "unit": "feasible shortlisted alternatives in 1400m²case"
+      }
+    ],
+    "unit": [
+      "floorplate-capacity scenario m²",
+      "feasible shortlisted alternatives in 1400m²case"
+    ],
+    "origin": "Three computational capacity scenarios",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "feasibility rate",
+      "floor efficiency",
+      "premium-unit placement",
+      "core accessibility",
+      "floorplate utilization",
+      "unit-mix satisfaction",
+      "CoCoSo rank"
+    ],
+    "baseline_protocol": "Repeated GA–SA–PSO computational experiments; SWARA–CoCoSo preference sensitivity",
+    "budget": "",
+    "version_date": "First online2026-10-16",
+    "official_url": "https://doi.org/10.1108/ECAM-06-2026-1251",
+    "license_and_access": "",
+    "reported_results": {
+      "preferred_baseline_unit_mix": "A2",
+      "preferred_more_1BR_target": "A3"
+    },
+    "protocol_notes": "Repeated experiments cover 1,000, 1,400 and 1,800 m² capacity scenarios. Five feasible alternatives enter the 1,400 m² ranking; a changed developer unit-mix target shifts preference from A2 to A3.",
+    "comparison_design": "Retain a fixed feasible portfolio while varying preference weights and unit-mix targets, measuring rank stability. Match evaluations for hybrid versus component searches and compare feasibility and solution coverage."
+  },
+  {
+    "id": "multiagent-llm-bubble-diffusion-2026",
+    "resource_type": "study protocol",
+    "task": "Multiagent briefs to bubble diagrams and floorplans",
+    "input": "Language, boundaries and optional reference layouts",
+    "output": "Bubble diagrams, complete architectural plans and feedback",
+    "scale": [],
+    "unit": [],
+    "origin": "Tell2Design plus office and multi-apartment cases",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "geometric quality",
+      "semantic alignment"
+    ],
+    "baseline_protocol": "LLM-only baseline",
+    "budget": "",
+    "version_date": "First online2026-08-07; print2026-11-01",
+    "official_url": "https://doi.org/10.1061/JCCEE5.CPENG-7723",
+    "license_and_access": "",
+    "reported_results": {},
+    "protocol_notes": "Tell2Design experiments compare geometry and semantic alignment, with office and multi-apartment cases extending the input context. Retrieval, specialist planning, diagrams and diffusion occupy distinct transformation stages.",
+    "comparison_design": "Fix the base model, precedent pool and total calls while crossing retrieval, specialist planning and feedback. Retain requirements, bubble diagrams and final geometry to measure stagewise constraint retention."
+  },
+  {
+    "id": "multistage-accessible-openings-2026",
+    "resource_type": "study protocol",
+    "task": "Multi-apartment layouts, openings and accessibility editing",
+    "input": "Boundaries, structural walls, room masks, anchors and type lists",
+    "output": "Layouts, openings, local revisions and IFC models",
+    "scale": [],
+    "unit": [],
+    "origin": "MSD-derived spatial-constraint and opening annotations",
+    "annotation": "Rule-assisted opening placement and spatial conditions",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "layout quality",
+      "room-type accuracy",
+      "opening-placement accuracy",
+      "encoded ADA/IBC access checks"
+    ],
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "Computers in Industry181,104527; issue2026-12",
+    "official_url": "https://doi.org/10.1016/j.compind.2026.104527",
+    "license_and_access": "",
+    "reported_results": {},
+    "protocol_notes": "The multi-apartment task uses MSD-derived annotations with rule-assisted opening labels. Layout quality, room-type and opening-placement accuracy accompany encoded ADA/IBC access checks.",
+    "comparison_design": "Hold room geometry fixed for learned versus rule-based openings, then fix opening conditions for local regeneration. Measure door connectivity, paths and clearances, retention outside edits, and geometry after IFC conversion."
+  },
+  {
+    "id": "graph-ga-sa-stagnation-2026",
+    "resource_type": "study protocol",
+    "task": "Spatial-programme graph generation and local repair",
+    "input": "55 spaces,64 weighted adjacencies,area/width requirements",
+    "output": "Candidate adjacency graphs and space attributes",
+    "scale": [
+      {
+        "value": 55,
+        "unit": "spaces in one reference graph"
+      },
+      {
+        "value": 64,
+        "unit": "weighted reference adjacencies"
+      },
+      {
+        "value": 30,
+        "unit": "independent runs per method"
+      },
+      {
+        "value": 100,
+        "unit": "generations per run"
+      }
+    ],
+    "unit": [
+      "spaces in one reference graph",
+      "weighted reference adjacencies",
+      "independent runs per method",
+      "generations per run"
+    ],
+    "origin": "Autism-friendly educational/therapeutic spatial brief",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "composite graph fitness",
+      "area-bound compliance",
+      "required-adjacency compliance"
+    ],
+    "baseline_protocol": "Shared graph encoding and objective schedule; baseline GA versus stagnation-triggered GA–SA",
+    "budget": "100generations/run;reported about17minutes/run on Intel i7/16GB RAM",
+    "version_date": "eCAADe2026,Vol1,21–30;conference2026-09-07/11",
+    "official_url": "https://orca.cardiff.ac.uk/id/eprint/187075/",
+    "license_and_access": "",
+    "reported_results": {
+      "mean_final_fitness_GASA": 0.751,
+      "mean_final_fitness_GA": 0.472,
+      "best_area_compliance_percent_GASA_GA": [
+        96,
+        78
+      ],
+      "best_adjacency_compliance_percent_GASA_GA": [
+        83,
+        62
+      ]
+    },
+    "protocol_notes": "One educational/therapeutic reference graph has 55 spaces and 64 adjacencies. Each method uses 30 runs of 100 generations; mean final fitness is 0.751 for GA–SA and 0.472 for GA. Best-individual compliance is a separate statistic.",
+    "comparison_design": "Fix the reference graph and weight schedule; match evaluations for periodic versus stagnation-triggered local search. Report run distributions, best graphs and subsequent geometric realization separately."
+  },
+  {
+    "id": "gymnasium-generation-assessment-2026",
+    "resource_type": "study protocol",
+    "task": "Gymnasium block-to-detailed-plan generation assessment",
+    "input": "Boundary,block,LoRA and ControlNet conditions",
+    "output": "Selected blocks,detailed plans and stagewise scores",
+    "scale": [
+      {
+        "value": 200,
+        "unit": "initial collected built cases"
+      },
+      {
+        "value": 149,
+        "unit": "selected original plan cases"
+      },
+      {
+        "value": 434,
+        "unit": "augmented items in each of three representation sets"
+      },
+      {
+        "value": 120,
+        "unit": "first-stage application candidates"
+      },
+      {
+        "value": [
+          124,
+          68
+        ],
+        "unit": "application boundary dimensions m"
+      }
+    ],
+    "unit": [
+      "initial collected built cases",
+      "selected original plan cases",
+      "augmented items in each of three representation sets",
+      "first-stage application candidates",
+      "application boundary dimensions m"
+    ],
+    "origin": "Built medium/large gymnasiums,3000–10000seats,at least5functions",
+    "annotation": "Built-precedent topology labeled Good;defective generated graphs Bad;functional colors and area-coded nodes",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "CNN Good-class probability",
+      "functional/area consistency",
+      "CIEDE2000"
+    ],
+    "baseline_protocol": "Rule screening→CNN ranking→architect selection;block and detail stages",
+    "budget": "SD1.5;LoRA100epochs;selected epoch80;DPM++2M35steps;CNN20epochs",
+    "version_date": "First online2026-03-12",
+    "official_url": "https://doi.org/10.1007/s44223-026-00114-w",
+    "license_and_access": "",
+    "reported_results": {},
+    "protocol_notes": "Two hundred collected cases yield 149 original plans; augmentation produces three sets of 434 items. The application generates 120 block candidates. CNN probabilities classify precedent-source labels; functional, area and color-consistency checks occupy separate evaluation stages.",
+    "comparison_design": "Split original projects before augmentation. Within a shared generation source, cross functional defects with valid examples, compare rule/CNN/architect selection and retain pre/post-selection coverage and edit effort."
+  },
+  {
+    "id": "ppo-functional-renovation-2026",
+    "resource_type": "study protocol",
+    "task": "Functional reassignment in an existing educational building",
+    "input": "Fixed25-room geometry,function counts and activity model",
+    "output": "Functional allocations and energy/flow evaluation",
+    "scale": [
+      {
+        "value": 1,
+        "unit": "standard floor of an existing building"
+      },
+      {
+        "value": 25,
+        "unit": "rooms"
+      },
+      {
+        "value": 6,
+        "unit": "functional types"
+      }
+    ],
+    "unit": [
+      "standard floor of an existing building",
+      "rooms",
+      "functional types"
+    ],
+    "origin": "Fifth floor of a2013Hong Kong educational building",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "mean annual cooling load kWh",
+      "mean annual total load kWh",
+      "mean total flow m",
+      "noise-adjacency proxy",
+      "nearest-restroom center distance"
+    ],
+    "baseline_protocol": "Original layout;GA population50/generations500/mutation0.2/elites4;single-agent PPO",
+    "budget": "GA population50×500generations;PPO action masking;matched simulation-call comparison proposed separately",
+    "version_date": "First online2026-03-12;issue2026-04;typeset2026-04-07",
+    "official_url": "https://doi.org/10.1093/jcde/qwag024",
+    "license_and_access": "",
+    "reported_results": {
+      "annual_total_load_kWh_original_GA_PPO": [
+        377976.22,
+        376041.04,
+        374577.67
+      ],
+      "total_flow_m_original_GA_PPO": [
+        108824.5,
+        93349.95,
+        89868.0
+      ],
+      "annual_cooling_kWh_original_GA_PPO": [
+        193684.57,
+        191710.55,
+        190289.16
+      ]
+    },
+    "protocol_notes": "One standard floor in a Hong Kong educational building has 25 rooms and six function types, with boundaries and function counts fixed. Table 3 reports PPO total annual load of 374,577.67 kWh and total flow distance of 89,868.00 m against the original and GA layouts.",
+    "comparison_design": "Fix room geometry, function counts and activity rules; match PPO/GA simulation calls and measure allocations, noise-adjacency proxies, center-distance proxies, energy and routed travel distances separately."
+  },
+  {
+    "id": "graph-rules-dimensioned-housing-2026",
+    "resource_type": "study protocol",
+    "task": "Constraint graphs to dimensioned housing plans",
+    "input": "Rooms,required/prohibited adjacency and interior/exterior positions",
+    "output": "Graphs and dimensioned rectangular/orthogonal plans",
+    "scale": [
+      {
+        "value": [
+          "1BHK",
+          "2BHK",
+          "3BHK"
+        ],
+        "unit": "demonstrated housing programme types"
+      }
+    ],
+    "unit": [
+      "demonstrated housing programme types"
+    ],
+    "origin": "User constraints and built-in graph rules",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "required adjacency",
+      "prohibited adjacency",
+      "dimension feasibility",
+      "circulation"
+    ],
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "Computers & Graphics134,104506;issue2026-02",
+    "official_url": "https://doi.org/10.1016/j.cag.2025.104506",
+    "license_and_access": "",
+    "reported_results": {},
+    "protocol_notes": "Examples cover 1BHK, 2BHK and 3BHK programmes with rectangular outer boundaries and potentially nonrectangular rooms. Manual customization participates in later boundary and room-shape changes.",
+    "comparison_design": "Match room lists, dimensions and allowed adjacencies; report enumerated-graph coverage, geometric realization rate, first-feasible time and manual revisions, grouped by constraint conflict."
+  },
+  {
+    "id": "climate-aware-ageing-regeneration-2026",
+    "resource_type": "study protocol",
+    "task": "Residential regeneration under retained-structure conditions",
+    "input": "Existing structure,service cores,room requirements and weather",
+    "output": "Regenerated plans and daylight/energy Pareto alternatives",
+    "scale": [
+      {
+        "value": 1,
+        "unit": "1987Shanghai residential-building case"
+      },
+      {
+        "value": 2,
+        "unit": "adjacent original units merged"
+      },
+      {
+        "value": 4,
+        "unit": "functional-requirement programmes"
+      },
+      {
+        "value": 23,
+        "unit": "reported Pareto alternatives for programme3"
+      }
+    ],
+    "unit": [
+      "1987Shanghai residential-building case",
+      "adjacent original units merged",
+      "functional-requirement programmes",
+      "reported Pareto alternatives for programme3"
+    ],
+    "origin": "Merged neighboring units in Shanghai Tongji Xincun",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "sDA",
+      "annual heating load",
+      "annual cooling load",
+      "aspect ratio",
+      "circulation"
+    ],
+    "baseline_protocol": "Original layout and four programme demonstrations;multi-objective optimization of programme3",
+    "budget": "NSGA-II population50,generations30,reported24.25hours;Shanghai EPW;fixed envelope/operation assumptions",
+    "version_date": "CAADRIA2026,Vol3,459–468;conference2026-04-26/2026-05-02",
+    "official_url": "https://www.researchgate.net/publication/404030040_Climate-Aware_Adaptive_Regeneration_of_Ageing_Housing_Stock_An_Agent-based_Framework_for_Residential_Layout_Design_and_Optimisation",
+    "license_and_access": "",
+    "reported_results": {
+      "Pareto_alternatives": 23,
+      "reported_runtime_hours": 24.25,
+      "population": 50,
+      "generations": 30
+    },
+    "protocol_notes": "A merged pair of units in a 1987 Shanghai building tests four programmes. Programme 3 uses population 50 for 30 generations, reporting 23 Pareto alternatives and about 24.25 hours. Structural retention and local interventions define the renovation setting.",
+    "comparison_design": "Fix structure, service cores, weather and operation; compare functional reassignment, boundary changes and local structural interventions, retaining demolition quantities, access, sDA and heating/cooling loads."
+  },
+  {
+    "id": "textplan",
+    "resource_type": "study protocol",
+    "task": "Irregular floorplans from partial multimodal conditions",
+    "input": "Structured text,partial graphs/sketches and boundary masks",
+    "output": "Semantic plan images and extracted room-vector graphs",
+    "scale": [
+      {
+        "value": ">50000",
+        "unit": "apartments in source SwissDwellings corpus"
+      },
+      {
+        "value": 512,
+        "unit": "pixels per image side"
+      },
+      {
+        "value": 20,
+        "unit": "metres represented by512pixels"
+      },
+      {
+        "value": 1000,
+        "unit": "free-speak/structured-prompt evaluation pairs"
+      }
+    ],
+    "unit": [
+      "apartments in source SwissDwellings corpus",
+      "pixels per image side",
+      "metres represented by512pixels",
+      "free-speak/structured-prompt evaluation pairs"
+    ],
+    "origin": "SwissDwellings-derived apartments;Tell2Design for language conversion",
+    "annotation": "Fixed north,function colors,room-center graphs and randomly masked conditions",
+    "train_validation_test_split": "SwissDwellings-derived plans and Tell2Design instructions each use 80/10/10",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "image FID",
+      "vector KL room types",
+      "vector KL sizes",
+      "vector KL adjacencies",
+      "vector novelty",
+      "Acc:more than half input conditions realized"
+    ],
+    "baseline_protocol": "Distinguish text-only,given-full-graph,and partial-multimodal inputs across baselines;TextPLAN component ablations",
+    "budget": "SDXL1Msteps,reported global batch1,accumulation4,RTX4090,about730GPUh;about2000GPUh including ablations;language50epochs",
+    "version_date": "Publisher version;first online2026-06-05;issue2026-10",
+    "official_url": "https://doi.org/10.1016/j.autcon.2026.107037",
+    "license_and_access": "",
+    "reported_results": {
+      "full_FID": 5.84,
+      "full_vector_KL_type_size_adjacency": [
+        0.025,
+        0.086,
+        0.052
+      ],
+      "full_vector_novelty": 0.513,
+      "full_Acc_thresholded_case_success": 0.87,
+      "structured_input_percent": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100
+      ],
+      "structured_input_FID": [
+        7.81,
+        6.44,
+        5.86,
+        5.39,
+        5.72,
+        5.84
+      ]
+    },
+    "protocol_notes": "The SwissDwellings-derived data use an 80/10/10 split. Acc counts a case as successful when more than half of its input conditions are realized. Full-model FID 5.84 and Acc 0.87 describe image distribution and success at that threshold.",
+    "comparison_design": "Cross text, graph, and sketch availability under fixed briefs; report per-condition satisfaction, protected-region preservation, and region-level conflicts."
+  },
+  {
+    "id": "complyscan-regulated-creativity-2026",
+    "resource_type": "study protocol",
+    "task": "Hierarchical parametric housing layouts with rule feedback",
+    "input": "Spatial relations,dimensions,containment and rule configuration",
+    "output": "Edited layouts and element-level rule feedback",
+    "scale": [
+      {
+        "value": 1,
+        "unit": "Quarto Palazzo adaptive-reuse demonstration"
+      }
+    ],
+    "unit": [
+      "Quarto Palazzo adaptive-reuse demonstration"
+    ],
+    "origin": "Existing office-to-housing reuse case",
+    "annotation": "Implemented RGEU rules for area,openings and accessibility",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "case rule feedback",
+      "element violation localization"
+    ],
+    "baseline_protocol": "Interactive demonstrations and rule-trigger examples",
+    "budget": "",
+    "version_date": "eCAADe2026Vol1pp101–110;conference2026-09-07/11",
+    "official_url": "https://researchportal.ulisboa.pt/en/publications/regulated-creativity-a-hierarchical-parametric-graph-for-regulati/",
+    "license_and_access": "",
+    "reported_results": {
+      "demonstration_kitchen_min_m2": 6,
+      "demonstration_bathroom_min_m2": 3.5
+    },
+    "protocol_notes": "A modular housing-reuse demonstration uses the existing Quarto Palazzo office building in Italy with a Portuguese RGEU rule configuration. Kitchen 6 m² and bathroom 3.5 m² are implemented study thresholds. Evaluation takes the form of interactive case demonstrations.",
+    "comparison_design": "Fix the structural grid and rule version; vary area, openings and wheelchair-turning spaces separately and jointly. Measure feedback latency, rule triggers, revision counts and edit preservation for continuous versus end-stage checking."
+  },
+  {
+    "id": "grammar-pix2pix-fpvi-2026",
+    "resource_type": "study protocol",
+    "task": "Direct/staged generation on grammar-consistent synthetic plans",
+    "input": "Parti or wall–door–window diagrams",
+    "output": "WDW and furnished floorplans",
+    "scale": [
+      {
+        "value": 71334,
+        "unit": "sequences in source corpus"
+      },
+      {
+        "value": [
+          500,
+          1000,
+          2000,
+          5000,
+          10000
+        ],
+        "unit": "training pairs per subset"
+      },
+      {
+        "value": 10,
+        "unit": "expert-reviewed outputs per condition"
+      },
+      {
+        "value": 2,
+        "unit": "expert reviewers"
+      },
+      {
+        "value": 1024,
+        "unit": "pixels per image side"
+      }
+    ],
+    "unit": [
+      "sequences in source corpus",
+      "training pairs per subset",
+      "expert-reviewed outputs per condition",
+      "expert reviewers",
+      "pixels per image side"
+    ],
+    "origin": "Ernst–Hong shape-grammar sequences",
+    "annotation": "Shared grammar produces parti/WDW/furnished plans;six expert categories scored0–5",
+    "train_validation_test_split": "Five training sizes;fixed disjoint validation/test splits;shared indices across mappings",
+    "generalization_split": "",
+    "leakage_control": "Training subsampling without replacement,fixed seeds/preprocessing;test used for final evaluation",
+    "metrics": [
+      "SSIM mean/std",
+      "FPR",
+      "DPR",
+      "FPVI=0.8FPR+0.2DPR",
+      "epochs-to-best-validation"
+    ],
+    "baseline_protocol": "Shared U-Net/PatchGAN;direct parti→furnished and two-stage;StageB uses oracle and predicted WDW",
+    "budget": "Adam lr2e-4 beta1=0.5;GAN BCE+L1(lambda100);batch4;maximum100epochs;validation-L1 early stopping patience10",
+    "version_date": "CAADRIA2026Vol1pp519–528;conference2026-04-26/2026-05-02",
+    "official_url": "https://www.researchgate.net/publication/403581693_Benchmarking_pix2pix_on_Floor_Plans_Shape_Grammar_as_a_Deterministic_Standard_for_Model_Limits",
+    "license_and_access": "",
+    "reported_results": {
+      "SSIM_saturation_training_pairs_approx": 1000,
+      "FPVI_reviewed_training_sizes": [
+        500,
+        1000,
+        2000,
+        5000
+      ],
+      "FPVI_functional_drafting_weights": [
+        0.8,
+        0.2
+      ]
+    },
+    "protocol_notes": "The source corpus has 71,334 sequences, with training subsets of 500/1,000/2,000/5,000/10,000 pairs and fixed disjoint validation/test splits. Two reviewers adjudicate FPVI on ten outputs per condition at four training sizes through 5,000. SSIM saturation near 1,000 pairs applies to the fixed pix2pix architecture and training protocol.",
+    "comparison_design": "Lock grammar, splits, rendering and optimization. Compare direct mapping, ground-truth wall–door–window input and predicted intermediate cascades across data sizes, retaining SSIM, FPR, DPR, FPVI, convergence epochs and total training cost."
+  },
+  {
+    "id": "valgen-stakeholder-values-2026",
+    "resource_type": "study protocol",
+    "task": "Stakeholder-value-driven layout generation and selection",
+    "input": "Layout requirements and stakeholder weights",
+    "output": "Force-based candidates,performance indicators and value scores",
+    "scale": [
+      {
+        "value": 7,
+        "unit": "geometric design performance indicators"
+      }
+    ],
+    "unit": [
+      "geometric design performance indicators"
+    ],
+    "origin": "Building-layout and human-reference cases in the study",
+    "annotation": "Geometric indicators mapped to stakeholder-weighted value scores",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "layout uniqueness",
+      "geometric indicators",
+      "stakeholder-weighted value scores"
+    ],
+    "baseline_protocol": "Publisher abstract compares automated/human case layouts;weights map indicators to values",
+    "budget": "",
+    "version_date": "Firstonline2026-05-26;print2026-09-01;32(3)04026022",
+    "official_url": "https://research.aalto.fi/en/publications/automated-building-layout-generation-and-evaluation-through-stake/",
+    "license_and_access": "",
+    "reported_results": {
+      "unique_candidate_percent_publisher_abstract": 90
+    },
+    "protocol_notes": "The publisher abstract reports hundreds of candidates with 90% uniqueness and case comparisons with human layouts. Physical indicators, stakeholder weights and value scores form three distinct layers; candidate uniqueness describes coverage, while performance indicators and preference ranking occupy distinct evaluation stages.",
+    "comparison_design": "Fix the candidate pool and geometric-indicator matrix, vary stakeholder weights and report rank changes, Pareto coverage and selection stability. In a separate experiment, change the generator and compare feasible-candidate coverage under the same preferences."
+  },
+  {
+    "id": "roomagent-crossmodal-boundary-2026",
+    "resource_type": "study protocol",
+    "task": "Bubble-diagram/boundary/text to room-wall layouts",
+    "input": "Functional bubble diagrams,building boundary and language edits",
+    "output": "Grid wall categories and 3D room partitions",
+    "scale": [],
+    "unit": [],
+    "origin": "Housegan-Grid (derived from Housegan)",
+    "annotation": "Grid nodes carry coordinates,boundary/room types;edges encode wall types",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "wall-type reconstruction cross-entropy",
+      "Room Accessibility Index (RAI)",
+      "Room Enclosure Index (REI)"
+    ],
+    "baseline_protocol": "Separate test reconstruction,bubble×boundary cases and two language-edit examples",
+    "budget": "",
+    "version_date": "Firstonline2026-01-22;CDAC2024proceedings,pp19–30",
+    "official_url": "https://link.springer.com/chapter/10.1007/978-981-95-0974-4_2",
+    "license_and_access": "Chapter CC BY-NC-ND4.0;dataset terms separate",
+    "reported_results": {
+      "mean_test_reconstruction_cross_entropy": 0.41,
+      "Fig2_8_case8_RAI_percent": 57,
+      "Fig2_8_case8_REI_percent": 43,
+      "Fig2_8_cases3_6_REI_percent": 100
+    },
+    "protocol_notes": "Housegan-Grid-derived graphs train wall-category prediction; mean test graph-reconstruction cross-entropy is 0.41. Illustrated generated cases have RAI above 50%; Fig. 2.8(8) has RAI 57% and REI 43%. The chapter was published in 2026 in the CDAC 2024 proceedings.",
+    "comparison_design": "Fix room programmes and boundaries; vary boundary complexity and edit instructions. Measure wall-category errors, room enclosure, door-route connectivity and changes to protected rooms, separating test reconstruction from new-layout generation."
+  },
+  {
+    "id": "graph-beta-single-stage-2026",
+    "resource_type": "study protocol",
+    "task": "Joint wall-graph generation conditioned on junction count",
+    "input": "Wall-junction count and noisy graph",
+    "output": "Wall-junction coordinates,connections and room-type rendering",
+    "scale": [
+      {
+        "value": 74000,
+        "unit": "training floorplans"
+      },
+      {
+        "value": 3000,
+        "unit": "validation floorplans"
+      },
+      {
+        "value": 3000,
+        "unit": "test floorplans"
+      },
+      {
+        "value": 3000,
+        "unit": "generated evaluation graphs"
+      },
+      {
+        "value": 52,
+        "unit": "maximum graph nodes"
+      },
+      {
+        "value": 512,
+        "unit": "pixels per rendered side"
+      }
+    ],
+    "unit": [
+      "training floorplans",
+      "validation floorplans",
+      "test floorplans",
+      "generated evaluation graphs",
+      "maximum graph nodes",
+      "pixels per rendered side"
+    ],
+    "origin": "RPLAN;GSDiff graph preprocessing",
+    "annotation": "Wall-junction nodes/wall-segment edges;preprocessing extracts8room types",
+    "train_validation_test_split": "74000/3000/3000",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "FID",
+      "disconnected graph percent",
+      "crossing-sample percent",
+      "crossing penetration distance",
+      "seconds per sample",
+      "parameters"
+    ],
+    "baseline_protocol": "Staged GSDiff;HouseGAN++ uses bubble-diagram conditioning,recorded as a distinct task input",
+    "budget": "6-layer GraphTransformer hidden256/8heads;1Mtraining steps,batch128,AdamWlr1e-3,weightdecay1e-4;RTX3090~72h;1000samplingsteps;timingbatch1",
+    "version_date": "Publication2026-07-13;currentversion2026-07-24;IEEEAccess14pp111227–111239",
+    "official_url": "https://doi.org/10.1109/ACCESS.2026.3712766",
+    "license_and_access": "",
+    "reported_results": {
+      "FID_ours_GSDiff_HouseGANpp": [
+        19.14,
+        4.83,
+        48.4
+      ],
+      "FID_no_alignment": 149.86,
+      "parameters_M_ours_GSDiff": [
+        5,
+        29
+      ],
+      "seconds_per_sample_ours_GSDiff": [
+        13.25,
+        12.65
+      ],
+      "disconnected_graph_percent_ours_GSDiff": [
+        9.5,
+        18.2
+      ],
+      "crossing_sample_percent_ours_GSDiff": [
+        36.6,
+        2.3
+      ]
+    },
+    "protocol_notes": "RPLAN uses a 74,000/3,000/3,000 split and 3,000 generated evaluation graphs. The 5M-parameter model has FID 19.14, versus 149.86 without alignment; GSDiff is 29M/FID 4.83. Disconnected-graph rates are 9.5%/18.2% and crossing-sample rates 36.6%/2.3% for this method/GSDiff.",
+    "comparison_design": "Match node-count distributions, splits, rendering and sampling steps for joint versus staged generation. Report FID, connectivity, crossing severity, alignment error, memory and per-sample latency, retaining paired pre/post-repair outputs."
+  },
+  {
+    "id": "seoul-multiobjective",
+    "resource_type": "study protocol",
+    "task": "Floorplan/window optimization under a fixed brief",
+    "input": "Three-bedroom apartment, window parameters and Seoul weather",
+    "output": "Candidate layouts and three performance objectives",
+    "scale": [
+      {
+        "value": 48156,
+        "unit": "unique evaluated alternatives"
+      },
+      {
+        "value": 1,
+        "unit": "Seoul apartment case"
+      }
+    ],
+    "unit": [
+      "unique evaluated alternatives",
+      "Seoul apartment case"
+    ],
+    "origin": "Cases, drawings or layouts in the original study",
+    "annotation": "One Seoul apartment yields 48156 unique alternatives;23.32% improve all three objectives against its baseline. Objective priorities select different windows; daylight gains accompany reduced excessive exposure.",
+    "train_validation_test_split": "",
+    "generalization_split": "Retain reported tasks/cases; proposed project holdouts follow the comparison design",
+    "leakage_control": "Proposed grouping by source project, occupant and related drawings before augmentation or multi-turn tasks",
+    "metrics": [
+      "annual energy use",
+      "thermal comfort",
+      "useful daylight illuminance",
+      "Pareto tradeoffs"
+    ],
+    "baseline_protocol": "Retain each reported comparator and its input information",
+    "budget": "",
+    "version_date": "Publication / issue: 2026-12-01",
+    "official_url": "https://yonsei.elsevierpure.com/en/publications/multi-objective-generative-design-of-floor-plans-and-windows-for-/",
+    "license_and_access": "Paper, code and data retain their original resource terms",
+    "reported_results": {},
+    "protocol_notes": "One Seoul apartment yields 48156 unique alternatives;23.32% improve all three objectives against its baseline. Objective priorities select different windows; daylight gains accompany reduced excessive exposure.",
+    "comparison_design": "Compare room-only, window-only, and joint optimization with equal simulations; report valid-candidate yield and the three-objective Pareto front."
+  },
+  {
+    "id": "freelayout",
+    "resource_type": "study protocol",
+    "task": "Hierarchical generation from partial conditions",
+    "input": "Floor boundaries, text, relations and sketches",
+    "output": "Apartment segmentation and room layouts",
+    "scale": [],
+    "unit": [],
+    "origin": "Cases, drawings or layouts in the original study",
+    "annotation": "SwissDwellings, MSD and RPLAN support full/sparse-input experiments, with hierarchical consistency, adjacency, boundaries and program semantics evaluated separately.",
+    "train_validation_test_split": "",
+    "generalization_split": "Retain reported tasks/cases; proposed project holdouts follow the comparison design",
+    "leakage_control": "Proposed grouping by source project, occupant and related drawings before augmentation or multi-turn tasks",
+    "metrics": [
+      "constraint adherence",
+      "layout coherence",
+      "boundary adherence",
+      "sparse-input robustness"
+    ],
+    "baseline_protocol": "Retain each reported comparator and its input information",
+    "budget": "",
+    "version_date": "Publication / issue: 2026-11",
+    "official_url": "https://www.sciencedirect.com/science/article/pii/S1474034626008025",
+    "license_and_access": "Paper, code and data retain their original resource terms",
+    "reported_results": {},
+    "protocol_notes": "SwissDwellings, MSD and RPLAN support full/sparse-input experiments, with hierarchical consistency, adjacency, boundaries and program semantics evaluated separately.",
+    "comparison_design": "Fix the disclosed conditions and evaluate large-to-small consistency, local requirement satisfaction, and repair cost at each scale."
+  },
+  {
+    "id": "masklayout",
+    "resource_type": "study protocol",
+    "task": "Irregular layouts from partial attributes",
+    "input": "Irregular boundaries and partial room attributes",
+    "output": "Room vectors and aligned polygons",
+    "scale": [
+      {
+        "value": ">43000",
+        "unit": "apartment layouts"
+      },
+      {
+        "value": 6,
+        "unit": "modeled attribute types"
+      }
+    ],
+    "unit": [
+      "apartment layouts",
+      "modeled attribute types"
+    ],
+    "origin": "Cases, drawings or layouts in the original study",
+    "annotation": "The benchmark contains over 43000 apartments with irregular contexts. Post-alignment refines vectors into room polygons, providing paired raw/aligned evaluation stages.",
+    "train_validation_test_split": "",
+    "generalization_split": "Retain reported tasks/cases; proposed project holdouts follow the comparison design",
+    "leakage_control": "Proposed grouping by source project, occupant and related drawings before augmentation or multi-turn tasks",
+    "metrics": [
+      "semantic consistency",
+      "partial-condition adherence",
+      "polygon quality",
+      "decoding cost"
+    ],
+    "baseline_protocol": "Retain each reported comparator and its input information",
+    "budget": "",
+    "version_date": "Publication / issue: 2026-10",
+    "official_url": "https://www.sciencedirect.com/science/article/pii/S0926580526003614",
+    "license_and_access": "Paper, code and data retain their original resource terms",
+    "reported_results": {},
+    "protocol_notes": "The benchmark contains over 43000 apartments with irregular contexts. Post-alignment refines vectors into room polygons, providing paired raw/aligned evaluation stages.",
+    "comparison_design": "Use shared masks and boundaries, varying missing regions systematically; report completion quality together with changes to the supplied geometry."
+  },
+  {
+    "id": "a-arch-reuse",
+    "resource_type": "study protocol",
+    "task": "Coordinated spatial/structural adaptive reuse",
+    "input": "Existing masonry, housing needs and intervention constraints",
+    "output": "Apartment allocations and structural interventions",
+    "scale": [],
+    "unit": [],
+    "origin": "Cases, drawings or layouts in the original study",
+    "annotation": "A historic-masonry reuse case demonstrates performance/cost tradeoffs among intervention strategies. Spatial alternatives, structural alternatives and their combinations remain distinct evaluation objects.",
+    "train_validation_test_split": "",
+    "generalization_split": "Retain reported tasks/cases; proposed project holdouts follow the comparison design",
+    "leakage_control": "Proposed grouping by source project, occupant and related drawings before augmentation or multi-turn tasks",
+    "metrics": [
+      "static eccentricity",
+      "construction/demolition cost",
+      "spatial quality",
+      "intervention tradeoffs"
+    ],
+    "baseline_protocol": "Retain each reported comparator and its input information",
+    "budget": "",
+    "version_date": "Publication / issue: 2026-07",
+    "official_url": "https://www.epfl.ch/labs/sxl/publications/",
+    "license_and_access": "Paper, code and data retain their original resource terms",
+    "reported_results": {},
+    "protocol_notes": "A historic-masonry reuse case demonstrates performance/cost tradeoffs among intervention strategies. Spatial alternatives, structural alternatives and their combinations remain distinct evaluation objects.",
+    "comparison_design": "Add a joint-search control under equal budgets and report spatial validity, structural objectives, intervention cost, and incompatible candidate pairings."
+  },
+  {
+    "id": "room-multiagent-drl-layout-2026",
+    "resource_type": "study protocol",
+    "task": "Room-agent goal-driven layouts",
+    "input": "Room brief and environmental conditions",
+    "output": "Multi-objective spatial alternatives",
+    "scale": [
+      {
+        "value": 74,
+        "unit": "reported post-training generation seconds upper bound"
+      }
+    ],
+    "unit": [
+      "reported post-training generation seconds upper bound"
+    ],
+    "origin": "Cases, drawings or layouts in the original study",
+    "annotation": "The residential case reports generation within 74 seconds after training. Generation latency, adaptation training and energy evaluation retain separate budgets.",
+    "train_validation_test_split": "",
+    "generalization_split": "Retain reported tasks/cases; proposed project holdouts follow the comparison design",
+    "leakage_control": "Proposed grouping by source project, occupant and related drawings before augmentation or multi-turn tasks",
+    "metrics": [
+      "adjacency",
+      "orientation",
+      "energy objective",
+      "generation time",
+      "adaptation cost"
+    ],
+    "baseline_protocol": "Retain each reported comparator and its input information",
+    "budget": "",
+    "version_date": "Publication / issue: 2026-07-15",
+    "official_url": "https://www.sciencedirect.com/science/article/pii/S2352710226020206",
+    "license_and_access": "Paper, code and data retain their original resource terms",
+    "reported_results": {},
+    "protocol_notes": "The residential case reports generation within 74 seconds after training. Generation latency, adaptation training and energy evaluation retain separate budgets.",
+    "comparison_design": "Compare zero-update transfer, fixed-budget adaptation, and retraining, measuring retained brief conditions and independently simulated outcomes."
+  },
+  {
+    "id": "adjacency-pix2pix-2026",
+    "resource_type": "study protocol",
+    "task": "Symbolic adjacency feedback with image generation",
+    "input": "Adjacency matrices, privacy zones and sketches",
+    "output": "Layout images, rule feedback and user revisions",
+    "scale": [
+      {
+        "value": 100,
+        "unit": "paired residential images"
+      },
+      {
+        "value": 8,
+        "unit": "exploratory participants"
+      },
+      {
+        "value": 500,
+        "unit": "training epochs"
+      },
+      {
+        "value": 256,
+        "unit": "pixels per image side"
+      }
+    ],
+    "unit": [
+      "paired residential images",
+      "exploratory participants",
+      "training epochs",
+      "pixels per image side"
+    ],
+    "origin": "Cases, drawings or layouts in the original study",
+    "annotation": "Image translation uses 100 residential pairs at 256² for 500 epochs. An eight-person exploratory study compares two successive rounds; adjacency Jaccard, area deviation, privacy and center distances are separate scores.",
+    "train_validation_test_split": "",
+    "generalization_split": "Retain reported tasks/cases; proposed project holdouts follow the comparison design",
+    "leakage_control": "Proposed grouping by source project, occupant and related drawings before augmentation or multi-turn tasks",
+    "metrics": [
+      "adjacency Jaccard",
+      "size deviation",
+      "privacy consistency",
+      "center-distance circulation proxy",
+      "task time"
+    ],
+    "baseline_protocol": "Retain each reported comparator and its input information",
+    "budget": "",
+    "version_date": "First online: 2026-06-03 · Publication / issue: 2026-06-03",
+    "official_url": "https://link.springer.com/article/10.1007/s44223-026-00123-9",
+    "license_and_access": "Paper, code and data retain their original resource terms",
+    "reported_results": {},
+    "protocol_notes": "Image translation uses 100 residential pairs at 256² for 500 epochs. An eight-person exploratory study compares two successive rounds; adjacency Jaccard, area deviation, privacy and center distances are separate scores.",
+    "comparison_design": "Counterbalance task order and compare rules, generation, and their combination while checking matrix requirements after image and vector conversion."
+  },
+  {
+    "id": "chatassistdesign",
+    "resource_type": "study protocol",
+    "task": "Language-interactive iterative vector generation",
+    "input": "Dialogue, initial plan and edit region",
+    "output": "Updated vector layout",
+    "scale": [],
+    "unit": [],
+    "origin": "Cases, drawings or layouts in the original study",
+    "annotation": "Dialogue, initial layouts and edit regions jointly define iterative tasks. Track new requirements, compatible conditions and preserved regions per turn. The formal issue is June 2026.",
+    "train_validation_test_split": "",
+    "generalization_split": "Retain reported tasks/cases; proposed project holdouts follow the comparison design",
+    "leakage_control": "Proposed grouping by source project, occupant and related drawings before augmentation or multi-turn tasks",
+    "metrics": [
+      "text/layout alignment",
+      "local edit quality",
+      "condition preservation",
+      "interaction cost"
+    ],
+    "baseline_protocol": "Retain each reported comparator and its input information",
+    "budget": "",
+    "version_date": "Publication / issue: 2026-06",
+    "official_url": "https://www.sciencedirect.com/science/article/abs/pii/S1566253525011534",
+    "license_and_access": "Paper, code and data retain their original resource terms",
+    "reported_results": {},
+    "protocol_notes": "Dialogue, initial layouts and edit regions jointly define iterative tasks. Track new requirements, compatible conditions and preserved regions per turn. The formal issue is June 2026.",
+    "comparison_design": "Keep starting plans and edit sequences fixed, measuring requested-change success, preservation of earlier compatible requirements, and total dialogue cost."
+  },
+  {
+    "id": "space-layout-energy",
+    "resource_type": "study protocol",
+    "task": "Thermal-zone topology optimization under fixed contours",
+    "input": "Mixed-use spaces and fixed envelopes",
+    "output": "Topology alternatives and simulated loads",
+    "scale": [],
+    "unit": [],
+    "origin": "Cases, drawings or layouts in the original study",
+    "annotation": "With fixed contours/envelopes, the case reports up to 5.5% energy reduction, mainly from cooling. Editable spatial variables and load components define the result conditions.",
+    "train_validation_test_split": "",
+    "generalization_split": "Retain reported tasks/cases; proposed project holdouts follow the comparison design",
+    "leakage_control": "Proposed grouping by source project, occupant and related drawings before augmentation or multi-turn tasks",
+    "metrics": [
+      "energy use",
+      "cooling/heating components",
+      "Pareto performance",
+      "feature attribution"
+    ],
+    "baseline_protocol": "Retain each reported comparator and its input information",
+    "budget": "",
+    "version_date": "First online: 2026-02-22 · Publication / issue: 2026-05-01",
+    "official_url": "https://scholars.cityu.edu.hk/en/publications/space-layout-automation-and-optimization-for-energy-efficient-bui/",
+    "license_and_access": "Paper, code and data retain their original resource terms",
+    "reported_results": {},
+    "protocol_notes": "With fixed contours/envelopes, the case reports up to 5.5% energy reduction, mainly from cooling. Editable spatial variables and load components define the result conditions.",
+    "comparison_design": "Compare topology-only and geometry-inclusive optimization under equal simulations, retaining annual and component loads and each permitted design variable."
+  },
+  {
+    "id": "small-residential-generation-evaluation-2026",
+    "resource_type": "study protocol",
+    "task": "Quantitative evaluation of small-residential generation",
+    "input": "Small-residential plans, candidates and resident assessments",
+    "output": "Component scores and rankings",
+    "scale": [
+      {
+        "value": 14373,
+        "unit": "analyzed floorplans"
+      },
+      {
+        "value": 30,
+        "unit": "m² in the resident-evaluation case"
+      }
+    ],
+    "unit": [
+      "analyzed floorplans",
+      "m² in the resident-evaluation case"
+    ],
+    "origin": "Cases, drawings or layouts in the original study",
+    "annotation": "Drawing analysis covers 14373 plans; a 30 m² case supplies resident evaluation. Spearman 0.92 describes ranking correlation, with drawing and resident units kept separate.",
+    "train_validation_test_split": "",
+    "generalization_split": "Retain reported tasks/cases; proposed project holdouts follow the comparison design",
+    "leakage_control": "Proposed grouping by source project, occupant and related drawings before augmentation or multi-turn tasks",
+    "metrics": [
+      "spatial openness",
+      "circulation",
+      "functional adaptation",
+      "Spearman rank correlation"
+    ],
+    "baseline_protocol": "Retain each reported comparator and its input information",
+    "budget": "",
+    "version_date": "Publication / issue: 2026-05-15",
+    "official_url": "https://www.sciencedirect.com/science/article/pii/S2352710226009654",
+    "license_and_access": "Paper, code and data retain their original resource terms",
+    "reported_results": {},
+    "protocol_notes": "Drawing analysis covers 14373 plans; a 30 m² case supplies resident evaluation. Spearman 0.92 describes ranking correlation, with drawing and resident units kept separate.",
+    "comparison_design": "Hold out layouts and evaluators separately; fix the generator when comparing scoring models and report component correlations and worst-group outcomes."
+  },
+  {
+    "id": "health-madrl",
+    "resource_type": "study protocol",
+    "task": "Controllable generation with health-oriented spatial rewards",
+    "input": "Residential constraints and spatial objectives",
+    "output": "Goal-driven residential layouts",
+    "scale": [],
+    "unit": [],
+    "origin": "Cases, drawings or layouts in the original study",
+    "annotation": "The study examines reward design through geometric compliance, room connectivity, health-oriented habitability indicators and expert evaluation, retaining each spatial target separately.",
+    "train_validation_test_split": "",
+    "generalization_split": "Retain reported tasks/cases; proposed project holdouts follow the comparison design",
+    "leakage_control": "Proposed grouping by source project, occupant and related drawings before augmentation or multi-turn tasks",
+    "metrics": [
+      "geometric compliance",
+      "room connectivity",
+      "habitability proxies",
+      "expert evaluation"
+    ],
+    "baseline_protocol": "Retain each reported comparator and its input information",
+    "budget": "",
+    "version_date": "Publication / issue: 2026-04",
+    "official_url": "https://www.sciencedirect.com/science/article/pii/S266616592600092X",
+    "license_and_access": "Paper, code and data retain their original resource terms",
+    "reported_results": {},
+    "protocol_notes": "The study examines reward design through geometric compliance, room connectivity, health-oriented habitability indicators and expert evaluation, retaining each spatial target separately.",
+    "comparison_design": "Ablate the reward components under fixed briefs and measure geometry, movement opportunities, and independent behavioural outcomes as separate stages."
+  },
+  {
+    "id": "geometry-semantics",
+    "resource_type": "study protocol",
+    "task": "Alternating geometry/semantics optimization",
+    "input": "Boundary, topology or bubble graph",
+    "output": "Room boxes, semantic image and vector plan",
+    "scale": [],
+    "unit": [],
+    "origin": "Cases, drawings or layouts in the original study",
+    "annotation": "Geometry and semantic partitioning enter separate refinement steps, supporting matched-condition evaluation of diversity, shape and relations. First published March 30,2026.",
+    "train_validation_test_split": "",
+    "generalization_split": "Retain reported tasks/cases; proposed project holdouts follow the comparison design",
+    "leakage_control": "Proposed grouping by source project, occupant and related drawings before augmentation or multi-turn tasks",
+    "metrics": [
+      "layout diversity",
+      "geometric quality",
+      "topological consistency"
+    ],
+    "baseline_protocol": "Retain each reported comparator and its input information",
+    "budget": "",
+    "version_date": "First online: 2026-03-30 · Publication / issue: 2026-03-30",
+    "official_url": "https://onlinelibrary.wiley.com/doi/10.1111/cgf.70370",
+    "license_and_access": "Paper, code and data retain their original resource terms",
+    "reported_results": {},
+    "protocol_notes": "Geometry and semantic partitioning enter separate refinement steps, supporting matched-condition evaluation of diversity, shape and relations. First published March 30,2026.",
+    "comparison_design": "Match correction budgets and compare fixed versus alternating semantic updates, measuring geometry, labels, relations, and repairs after each iteration."
+  },
+  {
+    "id": "tlc-plan",
+    "resource_type": "study protocol",
+    "task": "Boundary-conditioned two-level vector generation",
+    "input": "Building boundary and entrance",
+    "output": "Semantic boxes and room polygons",
+    "scale": [
+      {
+        "value": 2,
+        "unit": "codebook levels"
+      }
+    ],
+    "unit": [
+      "codebook levels"
+    ],
+    "origin": "Cases, drawings or layouts in the original study",
+    "annotation": "RPLAN and LIFULL evaluate hierarchical generation separately; abstract RPLAN FID1.84/MSE2.06 retain their definitions. First arXiv February 6 and formal online March 30,2026.",
+    "train_validation_test_split": "",
+    "generalization_split": "Retain reported tasks/cases; proposed project holdouts follow the comparison design",
+    "leakage_control": "Proposed grouping by source project, occupant and related drawings before augmentation or multi-turn tasks",
+    "metrics": [
+      "FID",
+      "MSE",
+      "vector geometry",
+      "topological consistency"
+    ],
+    "baseline_protocol": "Retain each reported comparator and its input information",
+    "budget": "",
+    "version_date": "First arXiv: 2026-02-06 · First online: 2026-03-30 · Publication / issue: 2026-03-30",
+    "official_url": "https://onlinelibrary.wiley.com/doi/10.1111/cgf.70360",
+    "license_and_access": "Paper, code and data retain their original resource terms",
+    "reported_results": {},
+    "protocol_notes": "RPLAN and LIFULL evaluate hierarchical generation separately; abstract RPLAN FID1.84/MSE2.06 retain their definitions. First arXiv February 6 and formal online March 30,2026.",
+    "comparison_design": "Hold code capacity and sampling budget fixed, decomposing reconstruction, room placement, polygon shape, and joint-condition errors."
+  },
+  {
+    "id": "housetune",
+    "resource_type": "study protocol",
+    "task": "Language initialization and diffusion refinement",
+    "input": "Language, prompt examples and initial layout",
+    "output": "Refined residential floorplan",
+    "scale": [
+      {
+        "value": 10000,
+        "unit": "LLM-extracted initial solutions"
+      },
+      {
+        "value": 6,
+        "unit": "rooms in ablation task"
+      }
+    ],
+    "unit": [
+      "LLM-extracted initial solutions",
+      "rooms in ablation task"
+    ],
+    "origin": "Cases, drawings or layouts in the original study",
+    "annotation": "The formal AAAI paper uses GPT-4o to extract 10000 initial solutions, with six-room ablations. FID, graph-edit compatibility and IoU are separate; one/two-stage comparisons retain their own table context.",
+    "train_validation_test_split": "",
+    "generalization_split": "Retain reported tasks/cases; proposed project holdouts follow the comparison design",
+    "leakage_control": "Proposed grouping by source project, occupant and related drawings before augmentation or multi-turn tasks",
+    "metrics": [
+      "FID/diversity",
+      "graph-edit compatibility",
+      "subjective realism",
+      "macro/micro IoU"
+    ],
+    "baseline_protocol": "Retain each reported comparator and its input information",
+    "budget": "",
+    "version_date": "First arXiv: 2024-11-19 · Publication / issue: 2026",
+    "official_url": "https://ojs.aaai.org/index.php/AAAI/article/download/38417/42379",
+    "license_and_access": "Paper, code and data retain their original resource terms",
+    "reported_results": {},
+    "protocol_notes": "The formal AAAI paper uses GPT-4o to extract 10000 initial solutions, with six-room ablations. FID, graph-edit compatibility and IoU are separate; one/two-stage comparisons retain their own table context.",
+    "comparison_design": "Cross shared initial layouts with alternative refiners, then fix the refiner when comparing language models; report brief retention and end-to-end time."
+  },
+  {
+    "id": "residential-ecg",
+    "resource_type": "study protocol",
+    "task": "Energy-conditioned one-step residential generation",
+    "input": "Residential layouts and energy conditions",
+    "output": "Energy-conditioned candidate plans",
+    "scale": [],
+    "unit": [],
+    "origin": "Cases, drawings or layouts in the original study",
+    "annotation": "Prediction R², candidate-selection gains and generated-layout energy changes belong to different stages; retain original candidates, selected records and generated alternatives separately.",
+    "train_validation_test_split": "",
+    "generalization_split": "Retain reported tasks/cases; proposed project holdouts follow the comparison design",
+    "leakage_control": "Proposed grouping by source project, occupant and related drawings before augmentation or multi-turn tasks",
+    "metrics": [
+      "surrogate R²",
+      "candidate selection gain",
+      "generated-layout energy change"
+    ],
+    "baseline_protocol": "Retain each reported comparator and its input information",
+    "budget": "",
+    "version_date": "Publication / issue: 2026-02-01",
+    "official_url": "https://www.sciencedirect.com/science/article/abs/pii/S2210670726000211",
+    "license_and_access": "Paper, code and data retain their original resource terms",
+    "reported_results": {},
+    "protocol_notes": "Prediction R², candidate-selection gains and generated-layout energy changes belong to different stages; retain original candidates, selected records and generated alternatives separately.",
+    "comparison_design": "Fix weather, schedules, and plan origins, then independently simulate random and optimized outputs while reporting offline and online costs."
+  },
+  {
+    "id": "fp-mae",
+    "resource_type": "study protocol",
+    "task": "Self-supervised completion of incomplete plan images",
+    "input": "Partially visible line/color plans",
+    "output": "Completed 2D plan images",
+    "scale": [
+      {
+        "value": 7000,
+        "unit": "training images"
+      },
+      {
+        "value": 500,
+        "unit": "validation images"
+      },
+      {
+        "value": 500,
+        "unit": "test images"
+      }
+    ],
+    "unit": [
+      "training images",
+      "validation images",
+      "test images"
+    ],
+    "origin": "Cases, drawings or layouts in the original study",
+    "annotation": "The method uses 7000/500/500 training/validation/test images, distinguishing semantic color coding from geometric augmentation. Visible-patch distribution and missing-region geometry shape reconstruction.",
+    "train_validation_test_split": "",
+    "generalization_split": "Retain reported tasks/cases; proposed project holdouts follow the comparison design",
+    "leakage_control": "Proposed grouping by source project, occupant and related drawings before augmentation or multi-turn tasks",
+    "metrics": [
+      "image reconstruction",
+      "visible-region preservation",
+      "mask-pattern sensitivity"
+    ],
+    "baseline_protocol": "Retain each reported comparator and its input information",
+    "budget": "",
+    "version_date": "First online: 2026-01-29 · Publication / issue: 2026-01-29",
+    "official_url": "https://www.mdpi.com/2075-5309/16/3/558",
+    "license_and_access": "Paper, code and data retain their original resource terms",
+    "reported_results": {},
+    "protocol_notes": "The method uses 7000/500/500 training/validation/test images, distinguishing semantic color coding from geometric augmentation. Visible-patch distribution and missing-region geometry shape reconstruction.",
+    "comparison_design": "Keep masks and visible information fixed, testing retained regions, reconstructed room connections, and the effect of different missing-area fractions."
+  },
+  {
+    "id": "climate-adaptive-grid-layout-2026",
+    "resource_type": "study protocol",
+    "task": "Climate-adaptive building design through explainable AI: 3D spatial layout automation and evolutionary optimization across climate zones",
+    "input": "Grid/geometric constraints, office prototype and climate",
+    "output": "3D spatial layouts and heating/cooling outcomes",
+    "scale": [
+      {
+        "unit": "office prototype floors",
+        "value": 8
+      },
+      {
+        "unit": "city climates",
+        "value": 5
+      }
+    ],
+    "unit": [
+      "office prototype floors",
+      "city climates"
+    ],
+    "origin": "",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "Heating load",
+      "Cooling load",
+      "Re-simulation",
+      "Climate/prototype transfer"
+    ],
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "First online: 2025-12-23 · Publication / issue: 2026-01-15",
+    "official_url": "https://doi.org/10.1016/j.jobe.2025.115028",
+    "license_and_access": "",
+    "reported_results": {},
+    "protocol_notes": "One eight-storey office prototype is evaluated in five city climates, with heating and cooling loads reported separately. Fixed operation supports climate comparisons, followed by prototype holdout and re-simulation of SHAP-guided changes.",
+    "paper_url": "https://doi.org/10.1016/j.jobe.2025.115028",
+    "comparison_design": "First vary weather with geometry and operation fixed, then hold out a building type and re-simulate SHAP-motivated spatial changes."
+  },
+  {
+    "id": "boundary-diffusion",
+    "resource_type": "study protocol",
+    "task": "Boundary-Constrained Diffusion Models for Floorplan Generation: Balancing Realism and Diversity",
+    "input": "Building boundaries and room conditions",
+    "output": "Conditional floorplan distributions",
+    "scale": [],
+    "unit": [],
+    "origin": "",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "Boundary adherence",
+      "FID",
+      "Diversity Score",
+      "Outline holdout"
+    ],
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "First arXiv: 2026-02-02 · Publication / issue: 2026",
+    "official_url": "https://doi.org/10.14428/esann/2026.es2026-75",
+    "license_and_access": "",
+    "reported_results": {},
+    "protocol_notes": "Boundary adherence, FID and Diversity Score are reported under fixed boundaries, with comparisons by training duration and guidance. Held-out outlines test the influence of dataset priors on generated distributions.",
+    "paper_url": "https://doi.org/10.14428/esann/2026.es2026-75",
+    "comparison_design": "Fix boundary and room conditions, sweep guidance strength, and jointly report validity, FID, diversity, and held-out-outline performance."
+  },
+  {
+    "id": "cg-floor",
+    "resource_type": "study protocol",
+    "task": "CG-Floor: Centroid-Guided Diffusion for Large-Scale Floorplan Generation",
+    "input": "Scene graphs and structural images",
+    "output": "Large-scale room layouts and openings",
+    "scale": [],
+    "unit": [],
+    "origin": "",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "Semantic/connection agreement",
+      "FID",
+      "Geometry",
+      "Edit preservation"
+    ],
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "",
+    "official_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Lian_CG-Floor_Centroid-Guided_Diffusion_for_Large-Scale_Floorplan_Generation_CVPR_2026_paper.html",
+    "license_and_access": "",
+    "reported_results": {},
+    "protocol_notes": "Centroids/sizes, complex room shapes, openings and 3D conversion receive stage-specific evaluation. Matched room counts and structural conditions support SASCH, codebook and latent-diffusion ablations with connectivity, geometry and edit-preservation metrics.",
+    "paper_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Lian_CG-Floor_Centroid-Guided_Diffusion_for_Large-Scale_Floorplan_Generation_CVPR_2026_paper.html",
+    "comparison_design": "Fix room counts and input information, comparing coupled and decoupled position/shape generation, then test geometric scale and conversion sensitivity."
+  },
+  {
+    "id": "ce2eplan",
+    "resource_type": "study protocol",
+    "task": "Directly from Alpha to Omega: Controllable End-to-End Vector Floor Plan Generation",
+    "input": "Outer boundaries and topology/geometry conditions",
+    "output": "Controllable vector floorplans",
+    "scale": [],
+    "unit": [],
+    "origin": "",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "Topology",
+      "Geometry",
+      "Dimension error",
+      "Diversity"
+    ],
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "First arXiv: 2026-02-23 · Publication / issue: 2026-07",
+    "official_url": "https://doi.org/10.1109/tvcg.2026.3665422",
+    "license_and_access": "",
+    "reported_results": {},
+    "protocol_notes": "Topology, geometry and user control are evaluated for boundary-conditioned generation. Matched parameters, conditions and inference budgets support joint-versus-staged comparisons through dimensions, door connections, coverage and diversity.",
+    "paper_url": "https://doi.org/10.1109/tvcg.2026.3665422",
+    "comparison_design": "Compare joint and staged models under shared parameter and inference budgets, decomposing errors by relation and geometric requirement."
+  },
+  {
+    "id": "floorplan-rlvr",
+    "resource_type": "study protocol",
+    "task": "Generative Floor Plan Design with LLMs via Reinforcement Learning with Verifiable Rewards",
+    "input": "Numerical room requirements and connectivity briefs",
+    "output": "Structured-text floorplans",
+    "scale": [],
+    "unit": [],
+    "origin": "",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "Numerical adherence",
+      "Connectivity",
+      "Overlap",
+      "Joint success"
+    ],
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "First arXiv: 2026-05-13 · Publication / issue: 2026-07",
+    "official_url": "https://aclanthology.org/2026.findings-acl.1326/",
+    "license_and_access": "",
+    "reported_results": {},
+    "protocol_notes": "Area, dimensions, connectivity and overlap receive separate scores, alongside joint constraint success. Fixed sampling/filtering budgets separate SFT and verifiable-reward contributions, with complexity evaluated by room count.",
+    "paper_url": "https://aclanthology.org/2026.findings-acl.1326/",
+    "comparison_design": "Add rewards individually at fixed sampling budgets, reporting each condition, joint validity, raw-candidate yield, and post-selection outcomes."
+  },
+  {
+    "id": "greenplanner",
+    "resource_type": "study protocol",
+    "task": "GreenPlanner: Practical Floorplan Layout Generation via an Energy-Aware and Function-Feasible Generative Framework",
+    "input": "Functional/performance requirements and layout conditions",
+    "output": "Performance-guided candidate floorplans",
+    "scale": [],
+    "unit": [],
+    "origin": "",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "Evaluator regression",
+      "Rationality",
+      "Delta EUI",
+      "Independent simulation"
+    ],
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "First arXiv: 2025-11-29",
+    "official_url": "https://openaccess.thecvf.com/content/CVPR2026F/html/Zeng_GreenPlanner_Practical_Floorplan_Layout_Generation_via_an_Energy-Aware_and_Function-Feasible_CVPRF_2026_paper.html",
+    "license_and_access": "",
+    "reported_results": {},
+    "protocol_notes": "Functional evaluation, energy surrogates and generated candidates receive separate metrics. PDE regression agreement, training-set filtering, generated Rationality and delta-EUI are distinguished, followed by independent simulation of selected/random plans under matched candidate budgets.",
+    "paper_url": "https://openaccess.thecvf.com/content/CVPR2026F/html/Zeng_GreenPlanner_Practical_Floorplan_Layout_Generation_via_an_Energy-Aware_and_Function-Feasible_CVPRF_2026_paper.html",
+    "comparison_design": "Match opening treatment and candidate budgets, report energy/function Pareto curves, and independently simulate selected and random plans."
+  },
+  {
+    "id": "layoutbridge",
+    "resource_type": "study protocol",
+    "task": "LayoutBridge: Anisotropic Brownian Bridges for Public Indoor Floorplan Generation",
+    "input": "Structural conditions and spatial-layout requirements",
+    "output": "Public indoor floorplans",
+    "scale": [
+      {
+        "unit": "public indoor floorplans",
+        "value": 3517
+      }
+    ],
+    "unit": [
+      "public indoor floorplans"
+    ],
+    "origin": "",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "BIoU",
+      "FID",
+      "Connectivity",
+      "Geometry"
+    ],
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "",
+    "official_url": "https://neurips.cc/virtual/2026/poster/152710",
+    "license_and_access": "",
+    "reported_results": {},
+    "protocol_notes": "The 3,517 PISF public-space plans and residential benchmarks receive separate evaluation. Corridor openness, room count and non-Manhattan geometry define groups under matched conditions/sampling, using BIoU, FID, connectivity and geometry.",
+    "paper_url": "https://neurips.cc/virtual/2026/poster/152710",
+    "comparison_design": "Stratify by corridor openness, room count, and non-axis alignment, tracking connectivity and geometry under equal conditioning information."
+  },
+  {
+    "id": "housemind",
+    "resource_type": "study protocol",
+    "task": "Tokenization Allows Multimodal Large Language Models to Understand, Generate and Edit Architectural Floor Plans",
+    "input": "Room-instance tokens, images or text conditions",
+    "output": "Understanding outputs, layouts and local edits",
+    "scale": [],
+    "unit": [],
+    "origin": "",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "Parsing",
+      "Geometry before/after processing",
+      "Edit preservation"
+    ],
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "First arXiv: 2026-03-12",
+    "official_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Qin_Tokenization_Allows_Multimodal_Large_Language_Models_to_Understand_Generate_and_CVPR_2026_paper.html",
+    "license_and_access": "",
+    "reported_results": {},
+    "protocol_notes": "Room-instance token understanding, generation and editing receive separate evaluations. Matched conditions/edit scopes support parsing, raw/postprocessed geometry and unchanged-instance preservation, grouped by text and completion tasks.",
+    "paper_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Qin_Tokenization_Allows_Multimodal_Large_Language_Models_to_Understand_Generate_and_CVPR_2026_paper.html",
+    "comparison_design": "Use shared room edits and completion masks; measure token interpretation, raw geometry, repaired geometry, and preservation of untouched instances."
+  },
+  {
+    "id": "fmlm",
+    "resource_type": "study protocol",
+    "task": "Unified Vector Floorplan Generation via Markup Representation",
+    "input": "Boundary/room/door markup and partial conditions",
+    "output": "Variable-length vector floorplan sequences",
+    "scale": [],
+    "unit": [],
+    "origin": "",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "Parsing validity",
+      "Condition adherence",
+      "Topology",
+      "Geometry"
+    ],
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "First arXiv: 2026-04-06",
+    "official_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Shiohara_Unified_Vector_Floorplan_Generation_via_Markup_Representation_CVPR_2026_paper.html",
+    "license_and_access": "",
+    "reported_results": {},
+    "protocol_notes": "Boundaries, rooms and doors share a markup grammar for single-floor layouts. Unconditional, boundary, graph and completion tasks receive separate tests with matched visible attributes, covering variable-length parsing, relations and new condition combinations.",
+    "paper_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Shiohara_Unified_Vector_Floorplan_Generation_via_Markup_Representation_CVPR_2026_paper.html",
+    "comparison_design": "Match input attributes across tasks and test parsing, relation preservation, geometry, and transfer to new combinations of conditions."
+  },
+  {
+    "id": "comfortableworld",
+    "resource_type": "study protocol",
+    "task": "What a Comfortable World: Ergonomic Principles Guided Apartment Layout Generation",
+    "input": "Boundaries, entrances and room sequences",
+    "output": "Ergonomically guided apartment layouts",
+    "scale": [],
+    "unit": [],
+    "origin": "",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "Ergonomic cost m",
+      "Full coverage",
+      "Proximity",
+      "Door paths"
+    ],
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "First arXiv: 2026-04-09",
+    "official_url": "https://diglib.eg.org/handle/10.2312/egs20261019",
+    "license_and_access": "",
+    "reported_results": {},
+    "protocol_notes": "The reported case changes ergonomic cost from 0.502 to 0.353 m and full coverage from 79.83% to 74.19%; both are retained. Loss-weight sweeps with fixed reference boundaries/entrances support coverage, proximity and door-path comparisons.",
+    "paper_url": "https://diglib.eg.org/handle/10.2312/egs20261019",
+    "comparison_design": "Sweep loss weights and jointly evaluate coverage, proximity, valid door-connected paths, and independent architectural preferences."
+  },
+  {
+    "id": "nestwork-joint-room-furniture-2026",
+    "resource_type": "study protocol",
+    "task": "Nestwork: Conditional 3D Furnished House Layout Generation through Latent Heterogeneous Graph Diffusion",
+    "input": "Heterogeneous room/furniture graphs and masked conditions",
+    "output": "Furnished 3D house layouts",
+    "scale": [],
+    "unit": [],
+    "origin": "",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "Placement",
+      "Accessibility",
+      "Edit preservation",
+      "Geometry conversion"
+    ],
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "Publication / issue: 2026-06",
+    "official_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Miao_Nestwork_Conditional_3D_Furnished_House_Layout_Generation_through_Latent_Heterogeneous_CVPR_2026_paper.html",
+    "license_and_access": "",
+    "reported_results": {},
+    "protocol_notes": "Room/furniture generation is evaluated by condition completeness in the 3D-FRONT indoor domain. Matched visible attributes support room-first, furniture-first and joint comparisons through placement, accessibility, edit preservation and conversion to building solids.",
+    "paper_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Miao_Nestwork_Conditional_3D_Furnished_House_Layout_Generation_through_Latent_Heterogeneous_CVPR_2026_paper.html",
+    "comparison_design": "Compare room-first, furniture-first, and joint generation under the same disclosed attributes, measuring placement, access, and edit preservation."
+  },
+  {
+    "id": "housebench",
+    "resource_type": "study protocol",
+    "task": "HouseBench: Would You Live in a Generated Floor Plan?",
+    "input": "Residential briefs with hidden references",
+    "output": "Defect-level reviews and model comparisons",
+    "scale": [
+      {
+        "unit": "reference dwellings",
+        "value": 300
+      },
+      {
+        "unit": "evaluated models",
+        "value": 32
+      }
+    ],
+    "unit": [
+      "reference dwellings",
+      "evaluated models"
+    ],
+    "origin": "",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "Requirement/defect scores",
+      "Connectivity",
+      "Human agreement"
+    ],
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "First arXiv: 2026-12-01",
+    "official_url": "https://arxiv.org/abs/2612.01873",
+    "license_and_access": "",
+    "reported_results": {},
+    "protocol_notes": "The 300 dwellings provide hidden-reference briefs; 32 models are compared by input condition and complexity. Fixed evaluator versions support five-dimensional defect, deterministic geometry/topology and human-preference comparisons, including regional stability.",
+    "paper_url": "https://arxiv.org/abs/2612.01873",
+    "comparison_design": "Keep briefs and reviewer versions fixed, stratify by room and constraint counts, and compare defect locations with independent architect review."
+  },
+  {
+    "id": "spatial-precedent",
+    "resource_type": "study protocol",
+    "task": "Spatial Precedent as Generative Resource: A Retrieval and Adaptation Framework for Residential Floor Plan Design",
+    "input": "Target boundaries and precedent corpus",
+    "output": "Adapted plans with traceable precedents",
+    "scale": [
+      {
+        "unit": "evaluation cases",
+        "value": 100
+      },
+      {
+        "unit": "descriptor dimensions",
+        "value": 64
+      }
+    ],
+    "unit": [
+      "evaluation cases",
+      "descriptor dimensions"
+    ],
+    "origin": "",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "Adaptation score",
+      "Entrance alignment",
+      "Geometry",
+      "Editing time"
+    ],
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "First arXiv: 2026-11-30",
+    "official_url": "https://arxiv.org/abs/2612.00528",
+    "license_and_access": "",
+    "reported_results": {},
+    "protocol_notes": "Adaptation is evaluated on 100 cases using a 64-dimensional boundary/entrance/room descriptor. A fixed retrieval corpus supports coverage-grouped matching, ARAP adaptation, refinement, room preservation and editing-time comparisons.",
+    "paper_url": "https://arxiv.org/abs/2612.00528",
+    "comparison_design": "Hold the retrieval collection fixed and report relation matching, feasibility after adaptation, preserved rooms, and total modification time."
+  },
+  {
+    "id": "floorsight",
+    "resource_type": "study protocol",
+    "task": "FloorSight: Constraint-Guided Generation of Floorplan Room Graphs",
+    "input": "Partial room graphs and user graph requirements",
+    "output": "Room graphs satisfying defined requirements",
+    "scale": [],
+    "unit": [],
+    "origin": "",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "Brief success",
+      "Repair edits",
+      "Filtering draws",
+      "Geometry-stage adherence"
+    ],
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "First arXiv: 2026-11-28",
+    "official_url": "https://arxiv.org/abs/2611.38814",
+    "license_and_access": "",
+    "reported_results": {},
+    "protocol_notes": "Exact feasibility status and certification concern room-graph requirements. Rare-brief success, repair edits and filtering draws are reported separately, followed by tracking certified relations after diffusion-based geometric realization.",
+    "paper_url": "https://arxiv.org/abs/2611.38814",
+    "comparison_design": "Recheck each certified relation after geometric realization and compare graph-stage, final-only, and transition-wise checking at equal sampling budgets."
+  },
+  {
+    "id": "renolayout",
+    "resource_type": "study protocol",
+    "task": "RenoLayout: Unified Floorplan Renovation and Furniture Layout for Constraint-Aware Residential Design",
+    "input": "Existing residential state and design-point sets",
+    "output": "Renovation/furniture geometry programs",
+    "scale": [
+      {
+        "unit": "real renovation cases",
+        "value": 200
+      },
+      {
+        "unit": "design points",
+        "value": 123
+      }
+    ],
+    "unit": [
+      "real renovation cases",
+      "design points"
+    ],
+    "origin": "",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "Execution",
+      "Immutable-structure preservation",
+      "Placement",
+      "Request completion"
+    ],
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "First arXiv: 2026-10-15",
+    "official_url": "https://arxiv.org/abs/2610.21366",
+    "license_and_access": "",
+    "reported_results": {},
+    "protocol_notes": "The 200 real before/after cases and 123 design points have separate units. Matched immutable structures/design-point sets support geometry-code execution, structural preservation, furniture placement and per-request completion metrics.",
+    "paper_url": "https://arxiv.org/abs/2610.21366",
+    "comparison_design": "Compare room-first, furniture-first, and joint editing while tracking protected-element preservation and successful execution of each requested change."
+  },
+  {
+    "id": "domain-shift",
+    "resource_type": "study protocol",
+    "task": "Mitigating Domain Shift in Conditioned Floor Plan Generation: Synthetic Pre-training for Data-Efficient Adaptation",
+    "input": "Source corpora, synthetic pretraining and target adaptation examples",
+    "output": "Cross-domain conditional floorplans",
+    "scale": [
+      {
+        "unit": "source corpora",
+        "value": 3
+      }
+    ],
+    "unit": [
+      "source corpora"
+    ],
+    "origin": "",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "Geometry validity",
+      "Architectural preference",
+      "Target-label efficiency"
+    ],
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "First arXiv: 2026-07-07",
+    "official_url": "https://arxiv.org/abs/2607.06483",
+    "license_and_access": "",
+    "reported_results": {},
+    "protocol_notes": "Three source corpora define domain-transfer comparisons, separating geometric validity and architectural preference. Fixed target-label budgets compare real/synthetic initialization with source-building splits and directional transfer tests.",
+    "paper_url": "https://arxiv.org/abs/2607.06483",
+    "comparison_design": "Hold the real adaptation budget fixed, separate buildings and origins across splits, and evaluate geometric validity and architectural preference independently."
+  },
+  {
+    "id": "dplan",
+    "resource_type": "study protocol",
+    "task": "DPLAN: Minimal Connectivity to Floorplan Generation",
+    "input": "Rectangular plots, door connections and forbidden adjacencies",
+    "output": "Rectangular or orthogonal subdivisions",
+    "scale": [],
+    "unit": [],
+    "origin": "",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "Door/non-adjacency adherence",
+      "Overlap/gaps",
+      "Runtime"
+    ],
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "First arXiv: 2026-06-19",
+    "official_url": "https://arxiv.org/abs/2606.21159",
+    "license_and_access": "",
+    "reported_results": {},
+    "protocol_notes": "Rectangular plots support door/non-adjacency requirements, with rectangular and orthogonal subdivisions recorded separately. Matched feasible/infeasible briefs support door-path, overlap, gap and runtime tests with explicit scale conditions.",
+    "paper_url": "https://arxiv.org/abs/2606.21159",
+    "comparison_design": "Use matched feasible and infeasible briefs; test required doors, forbidden adjacency, geometric overlap, and time to a realizable partition."
+  },
+  {
+    "id": "hypergraphformer",
+    "resource_type": "study protocol",
+    "task": "HypergraphFormer: Learning Hypergraphs from LLMs for Editable Floor Plan Generation",
+    "input": "Room-hypergraph text and irregular boundaries",
+    "output": "Editable conditional floorplans",
+    "scale": [],
+    "unit": [],
+    "origin": "",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "Hypergraph consistency",
+      "Geometry",
+      "Data efficiency",
+      "Edit preservation"
+    ],
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "First arXiv: 2026-05-18",
+    "official_url": "https://arxiv.org/abs/2605.18932",
+    "license_and_access": "",
+    "reported_results": {},
+    "protocol_notes": "Hypergraph relations, geometric realization and local edits receive separate evaluation. Matched room relations, irregular boundaries and supervision/sampling budgets support relational, geometric, out-of-domain efficiency and edit-preservation metrics.",
+    "paper_url": "https://arxiv.org/abs/2605.18932",
+    "comparison_design": "Match room relations and boundary information, then measure hypergraph consistency, geometric realization, and preservation after a local edit."
+  },
+  {
+    "id": "space-syntax",
+    "resource_type": "study protocol",
+    "task": "Rethinking Floorplan Generation with Space Syntax: From Design Theory to Model Improvement",
+    "input": "Floorplan access graphs and space-syntax feedback",
+    "output": "Theory-guided evaluation and post-trained layouts",
+    "scale": [
+      {
+        "unit": "residential corpora",
+        "value": 4
+      },
+      {
+        "unit": "countries",
+        "value": 15
+      },
+      {
+        "unit": "diffusion backbones",
+        "value": 5
+      }
+    ],
+    "unit": [
+      "residential corpora",
+      "countries",
+      "diffusion backbones"
+    ],
+    "origin": "",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "IPD",
+      "PIAD",
+      "Door paths",
+      "Independent use evaluation"
+    ],
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "First arXiv: 2026-02-26",
+    "official_url": "https://arxiv.org/abs/2602.22507",
+    "license_and_access": "",
+    "reported_results": {},
+    "protocol_notes": "Version 4 analyzes functional distributions across four residential corpora and 15 countries, evaluating post-training on five diffusion backbones. Matched briefs/reward sweeps support IPD, PIAD, door-path and independent-use comparisons.",
+    "paper_url": "https://arxiv.org/abs/2602.22507",
+    "comparison_design": "Sweep theory-guided reward weights on shared briefs, pairing graph integration with actual door-connected routes and independent use judgments."
+  },
+  {
+    "id": "floorplanqa",
+    "resource_type": "study protocol",
+    "task": "FloorplanQA: A Benchmark for Spatial Reasoning in LLMs using Structured Representations",
+    "input": "Structured indoor layouts and spatial queries",
+    "output": "Spatial-reasoning answers and diagnostic scores",
+    "scale": [],
+    "unit": [],
+    "origin": "",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "Execution",
+      "Numerical accuracy",
+      "Physical-constraint adherence",
+      "Cost"
+    ],
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "First arXiv: 2025-07-10",
+    "official_url": "https://proceedings.mlr.press/v306/rodionov26a.html",
+    "license_and_access": "",
+    "reported_results": {},
+    "protocol_notes": "JSON/XML layouts diagnose distance, visibility, path and placement reasoning. Matched layouts/queries support free-code versus validated-geometry-tool comparisons through execution, numerical correctness, physical constraints and call cost.",
+    "paper_url": "https://proceedings.mlr.press/v306/rodionov26a.html",
+    "comparison_design": "Compare free Python with verified geometry/solver interfaces using shared layouts, reporting execution, numerical correctness, planning correctness, and cost."
+  },
+  {
+    "id": "fpds",
+    "resource_type": "study protocol",
+    "task": "FloorPlan-DeepSeek (FPDS): A multimodal approach to floorplan generation using vector-based next room prediction",
+    "input": "Existing rooms and subsequent conditions",
+    "output": "Autoregressive room-by-room floorplans",
+    "scale": [],
+    "unit": [],
+    "origin": "",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "FID",
+      "PSNR",
+      "SSIM",
+      "Room preservation",
+      "Geometry"
+    ],
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "First arXiv: 2025-06-12",
+    "official_url": "https://conf.dap.tuwien.ac.at/preprints/ecaade2025/ecaade2025_128.pdf",
+    "license_and_access": "",
+    "reported_results": {},
+    "protocol_notes": "The eCAADe study connects next-room vector prediction to progressive design. Fixed intermediate conditions and existing rooms support separate generation, preservation, image-metric and geometric checks.",
+    "paper_url": "https://conf.dap.tuwien.ac.at/preprints/ecaade2025/ecaade2025_128.pdf",
+    "comparison_design": "Insert conditions midway through generation and measure subsequent-room success, completed-room preservation, repairs, and interaction time."
+  },
+  {
+    "id": "maskplan",
+    "resource_type": "study protocol",
+    "task": "MaskPLAN: Masked Generative Layout Planning from Partial Input",
+    "input": "Partial room attributes, adjacency and masks",
+    "output": "Completed layouts",
+    "scale": [],
+    "unit": [],
+    "origin": "",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "Geometry",
+      "Input preservation",
+      "Relation adherence",
+      "Missingness sensitivity"
+    ],
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "",
+    "official_url": "https://openaccess.thecvf.com/content/CVPR2024/html/Zhang_MaskPLAN_Masked_Generative_Layout_Planning_from_Partial_Input_CVPR_2024_paper.html",
+    "license_and_access": "",
+    "reported_results": {},
+    "protocol_notes": "Partial attributes and adjacency conditions define visible inputs. Fixed masks, attribute types and room counts support missingness-grouped geometry, input-preservation and relation metrics, with completion and free generation reported separately.",
+    "paper_url": "https://openaccess.thecvf.com/content/CVPR2024/html/Zhang_MaskPLAN_Masked_Generative_Layout_Planning_from_Partial_Input_CVPR_2024_paper.html",
+    "comparison_design": "Use identical masks and attributes across models, reporting reconstructed geometry, preserved input, and relation satisfaction by missingness level."
+  },
+  {
+    "id": "coguide-spatial-inverse-2026",
+    "resource_type": "study protocol",
+    "task": "Contrastive Diffusion Guidance for Spatial Inverse Problems",
+    "input": "Human movement trajectories and observation conditions",
+    "output": "Posterior floorplan samples",
+    "scale": [],
+    "unit": [],
+    "origin": "",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "Trajectory consistency",
+      "Posterior diversity",
+      "Uncertainty",
+      "Geometry"
+    ],
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "First arXiv: 2025-09-30 · Publication / issue: 2026",
+    "official_url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/895c0e207b1935768bf0187a48947fa5-Abstract-Conference.html",
+    "license_and_access": "",
+    "reported_results": {},
+    "protocol_notes": "Movement trajectories are observations. Fixed forward processes and coverage budgets support trajectory consistency, posterior diversity, unobserved-region uncertainty and sample-geometry tests, including surrogate-likelihood ablation.",
+    "paper_url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/895c0e207b1935768bf0187a48947fa5-Abstract-Conference.html",
+    "comparison_design": "Report trajectory consistency and posterior variation separately, with matched observation coverage and geometric checks on sampled layouts."
+  },
+  {
+    "id": "waffle-in-the-wild-2025",
+    "resource_type": "study protocol",
+    "task": "WAFFLE: Multimodal Floorplan Understanding in the Wild",
+    "input": "Multi-type floorplan images and textual metadata",
+    "output": "Understanding, segmentation and conditional images",
+    "scale": [],
+    "unit": [],
+    "origin": "",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": [
+      "Semantic understanding",
+      "Segmentation",
+      "Text agreement",
+      "Geometry/topology"
+    ],
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "First arXiv: 2024-12-01 · Publication / issue: 2025-02",
+    "official_url": "https://openaccess.thecvf.com/content/WACV2025/html/Ganon_WAFFLE_Multimodal_Floorplan_Understanding_in_the_Wild_WACV_2025_paper.html",
+    "license_and_access": "",
+    "reported_results": {},
+    "protocol_notes": "Cross-type images and automatically curated text retain distinct provenance. Building/region holdouts support understanding, segmentation, image generation, text agreement and geometric/topological checks, with source rights and dataset versions tracked separately.",
+    "paper_url": "https://openaccess.thecvf.com/content/WACV2025/html/Ganon_WAFFLE_Multimodal_Floorplan_Understanding_in_the_Wild_WACV_2025_paper.html",
+    "comparison_design": "Hold out building identities and regions, and evaluate type/text consistency, geometric validity, and topology under style transfer."
+  }
+]

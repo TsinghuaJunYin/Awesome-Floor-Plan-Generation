@@ -1,0 +1,1865 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{max-width:1080px;margin:32px auto;padding:0 24px;font:16px/1.7 system-ui,sans-serif}a{color:#0969da}</style></head><body><main><h1 id="study-data-and-evaluation-protocols">Study Data and Evaluation Protocols</h1>
+<p><a href="../data/protocol-register.json">Protocol JSON</a> · <a href="../data/protocol-register.csv">Protocol CSV</a> · <a href="../data/comparison-designs.json">Comparison designs</a></p>
+<h2 id="exploration-of-early-stage-floor-plan-design-for-university-research-buildings-based-on-a-conditional-diffusion-model">Exploration of Early-Stage Floor Plan Design for University Research Buildings Based on a Conditional Diffusion Model</h2>
+<p><a href="https://www.mdpi.com/2075-5309/16/12/2348">Paper</a></p>
+<p>Footprint mask and functional-area proportions → Semantic layouts and layered DXF</p>
+<p>Ten test projects excluded from training; within-distribution target domain</p>
+<p>Joint success uses area&lt;6%,boundary&gt;90%,connectivity&gt;80%; four candidates selected from 200 per project for expert review.</p>
+<p><strong>Budget.</strong> 500 epochs, batch 4,RTX 3090</p>
+<h2 id="floora-a-human-aligned-domain-specific-language-model-for-architectural-design">FLOORA: A Human-Aligned Domain-Specific Language Model for Architectural Design</h2>
+<p><a href="https://arxiv.org/abs/2609.36064">Paper</a></p>
+<p>Building massing encoded in a DSL → Labelled geometric spaces</p>
+<p>Separate synthetic/OSM evaluations; human 100=50+50</p>
+<p>Human uncertainty clusters votes by prompt; fourplan candidates perannotation task and reward normalization are distinct protocol elements.</p>
+<p><strong>Budget.</strong> Three post-training seeds and five evaluation seeds; frontier API baselines one run</p>
+<h2 id="coplan-interactive-floorplan-co-design-with-structured-spatial-reasoning-and-adaptive-memory">CoPlan: Interactive Floorplan Co-Design with Structured Spatial Reasoning and Adaptive Memory</h2>
+<p><a href="https://arxiv.org/abs/2612.05197">Paper</a></p>
+<p>Starting plan, active requirements, and one edit → Revised plan with retained compatible requirements</p>
+<p>Source/building identifiers separate retrieval and evaluation; 20/180 memory partition</p>
+<p>Acceptability=(request+retention+2*geometry)/4; usability separate; Table 2 uses 200 cases, Table 3 uses 20 held-out tests per dataset.</p>
+<p><strong>Budget.</strong> Same edit and workflow interfaces; cross-task checkpoints 0/60/120/180</p>
+<h2 id="an-evaluation-guided-multiagent-framework-for-generating-floor-plans-that-comply-with-municipal-building-regulations">An evaluation guided multiagent framework for generating floor plans that comply with municipal building regulations</h2>
+<p><a href="https://link.springer.com/article/10.1007/s44163-026-02481-9">Paper</a></p>
+<p>Residential brief and structured municipal rules → SVG room geometry</p>
+<p>Studio–3 BHK; reference inputs and native graph-conditioned results separate</p>
+<p>Cumulative ablations establish order-conditioned increments; broader rule portability requires separate tests.</p>
+<p><strong>Budget.</strong> Backbone comparison:8192 tokens per invocation, 3 refinements; general procedure cap 3–5</p>
+<h2 id="ai-assisted-residential-layout-generation-a-comparative-study-of-planfinder-and-human-designed-apartment-plans-in-polish-multi-family-housing">AI-Assisted Residential Layout Generation: A Comparative Study of PlanFinder and Human-Designed Apartment Plans in Polish Multi-Family Housing</h2>
+<p><a href="https://www.mdpi.com/2075-5309/16/13/2502">Paper</a></p>
+<p>Apartment geometry and fixed structural/opening elements → Generated plans and criterion scores</p>
+<p>Selected generated output versus human reference per unit</p>
+<p>Scores describe selected cases; retain selection and correction effort.</p>
+<p><strong>Budget.</strong> Selection from 2–3 variants per unit; default size controls</p>
+<p><a href="benchmarks.html">Dataset and metric overview</a></p>
+<h2 id="c²plan-vector-floorplan-generation-via-conditional-constrained-diffusion-model">C²Plan: Vector Floorplan Generation via Conditional Constrained Diffusion Model</h2>
+<p><a href="https://ieeexplore.ieee.org/document/11582704/">Paper</a></p>
+<p>The RPLAN evaluation addresses geometric violations, spatial compatibility and generated quality. Projection location, final intersections and inference budget define paired comparisons.</p>
+<p><strong>Comparison.</strong> Fix the denoiser and conditions; compare stepwise projection, final-only projection and raw outputs for boundary, area, intersection, compatibility and valid-candidate runtime.</p>
+<h2 id="a-hybrid-gangat-workflow-to-automate-floor-plan-generation-and-improve-early-stage-building-design-processes">A hybrid GAN–GAT workflow to automate floor plan generation and improve early-stage building design processes</h2>
+<p><a href="https://doi.org/10.1080/17452007.2026.2651208">Paper</a></p>
+<p>The RPLAN proof of concept uses realism-oriented evaluation and workflow demonstration. Graph relations, vector geometry and BIM objects have their own validity tests.</p>
+<p><strong>Comparison.</strong> Fix input graphs and retain vectors, room boundaries and Revit objects; compare adjacency, openings and edit retention after each conversion, recording repair effort.</p>
+<h2 id="gradient-based-representation-for-open-plan-residential-layout-generation-with-architectural-evaluation">Gradient-based representation for open-plan residential layout generation with architectural evaluation</h2>
+<p><a href="https://doi.org/10.1016/j.foar.2026.07.013">Paper</a></p>
+<p>Orthogonal and non-orthogonal conditions are compared through fragmentation, integration and common/private hierarchy. Vectorization thresholds and component realization are evaluation factors.</p>
+<p><strong>Comparison.</strong> Match generator, data and geometry for discrete labels versus continuous fields; vary vectorization thresholds and measure fragmentation, accessibility and spatial hierarchy.</p>
+<h2 id="a-visual-privacy-aware-plan-layout-generation-framework">A visual privacy-aware plan layout generation framework</h2>
+<p><a href="https://doi.org/10.1080/13467581.2026.2686914">Paper</a> · <a href="https://data.mendeley.com/datasets/3rsr9jj8wv/1">Data</a></p>
+<p>At 256×512 pixels, boundary/wall/entrance inputs map to functional furnishing zones; training uses 300 epochs and batch 1. Group sizes, augmentation and label provenance define comparison conditions.</p>
+<p><strong>Comparison.</strong> Split original projects before augmentation; match group sizes and training budgets, compare geometric privacy with independent expert ratings and test new entrances/boundaries.</p>
+<h2 id="automatic-residential-floorplan-generation-combining-llm-multi-agent-pipeline-and-mixed-integer-programming">Automatic Residential Floorplan Generation Combining LLM Multi-Agent Pipeline and Mixed-Integer Programming</h2>
+<p><a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003381130">Paper</a></p>
+<p>Thirty family scenarios cover 2–4 rooms and 65–137 m². The abstract reports OC 100%, RA 1.000, Adj 0.967 and PC 0.933 for open-space connectivity, room accessibility, adjacency and prompt compliance.</p>
+<p><strong>Observed protocol.</strong> Family briefs, room programs and area conditions → Feasible layouts and revised structured requirements</p>
+<p><strong>Comparison design.</strong> Fix briefs, solver time limits and language-model budgets; cross requirement structuring, MIP and conflict backtracking, measuring first-feasible time, individual requirements and revisions.</p>
+<h2 id="cascaded-generative-design-framework-for-modular-prefabricated-buildings-involving-multi-performance-response">Cascaded generative design framework for modular prefabricated buildings involving multi-performance response</h2>
+<p><a href="https://doi.org/10.1016/j.enbuild.2026.117818">Paper</a></p>
+<p>Three prototypes have two, three and four bedrooms. Daylight, thermal comfort, age of air and energy are evaluated with both layout and envelope variables participating in the final changes.</p>
+<p><strong>Observed protocol.</strong> Standard dimensions, room adjacency and physical design variables → Modular plans and multi-objective candidate portfolios</p>
+<p><strong>Comparison design.</strong> First vary layouts with weather, operation and materials fixed, then add window and envelope variables. Match high-fidelity simulation calls for surrogate-assisted versus original search and retain objective-wise Pareto sets.</p>
+<h2 id="homeworld-a-unified-floorplan-to-furnished-framework-for-generating-controllable-densely-interactive-whole-home-scenes">HomeWorld: A Unified Floorplan-to-Furnished Framework for Generating Controllable, Densely Interactive Whole-Home Scenes</h2>
+<p><a href="https://link.springer.com/chapter/10.1007/978-3-032-37335-9_3">Paper</a> · <a href="https://github.com/Kairos-HomeWorld/HomeWorld">Code</a> · <a href="https://kairos-homeworld.github.io/">Project</a> · <a href="https://huggingface.co/datasets/Kairos-HomeWorld/HomeWorld-Data">Data</a></p>
+<p>The arXiv v1 floorplan experiment samples 500 outputs and reports 87.7% graph validity, plus typed/untyped graph diversity over 1–10 rooms. Its 24-person floorplan ranking and 30-person furnishing study address separate tasks.</p>
+<p><strong>Observed protocol.</strong> Boundaries, programs, positional/adjacency and opening requirements → K-D trees, opening attachments and derived geometry</p>
+<p><strong>Comparison design.</strong> Match training projects, prompts and sampling budgets for K-D trees versus room polygons. Measure coverage, overlap, door connectivity and both graph-diversity definitions; evaluate floorplan and furnishing stages separately.</p>
+<h2 id="optimizing-corridor-type-apartment-floor-layouts-under-regulatory-constraints-a-hybrid-gasapso-and-swaracocoso-approach">Optimizing corridor-type apartment floor layouts under regulatory constraints: a hybrid GA–SA–PSO and SWARA–CoCoSo approach</h2>
+<p><a href="https://doi.org/10.1108/ECAM-06-2026-1251">Paper</a></p>
+<p>Repeated experiments cover 1,000, 1,400 and 1,800 m² capacity scenarios. Five feasible alternatives enter the 1,400 m² ranking; a changed developer unit-mix target shifts preference from A2 to A3.</p>
+<p><strong>Observed protocol.</strong> Capacity, encoded Vietnamese rules, unit mix and preferences → Feasible floor portfolios and preference rankings</p>
+<p><strong>Comparison design.</strong> Retain a fixed feasible portfolio while varying preference weights and unit-mix targets, measuring rank stability. Match evaluations for hybrid versus component searches and compare feasibility and solution coverage.</p>
+<h2 id="a-multiagent-large-language-modelbased-system-for-early-stage-building-layout-planning">A Multiagent Large Language Model–Based System for Early-Stage Building Layout Planning</h2>
+<p><a href="https://doi.org/10.1061/JCCEE5.CPENG-7723">Paper</a></p>
+<p>Tell2Design experiments compare geometry and semantic alignment, with office and multi-apartment cases extending the input context. Retrieval, specialist planning, diagrams and diffusion occupy distinct transformation stages.</p>
+<p><strong>Observed protocol.</strong> Language, boundaries and optional reference layouts → Bubble diagrams, complete architectural plans and feedback</p>
+<p><strong>Comparison design.</strong> Fix the base model, precedent pool and total calls while crossing retrieval, specialist planning and feedback. Retain requirements, bubble diagrams and final geometry to measure stagewise constraint retention.</p>
+<h2 id="multi-stage-diffusion-models-for-accessible-multi-occupancy-layout-generation-and-human-in-the-loop-refinement">Multi-stage diffusion models for accessible multi-occupancy layout generation and human-in-the-loop refinement</h2>
+<p><a href="https://doi.org/10.1016/j.compind.2026.104527">Paper</a></p>
+<p>The multi-apartment task uses MSD-derived annotations with rule-assisted opening labels. Layout quality, room-type and opening-placement accuracy accompany encoded ADA/IBC access checks.</p>
+<p><strong>Observed protocol.</strong> Boundaries, structural walls, room masks, anchors and type lists → Layouts, openings, local revisions and IFC models</p>
+<p><strong>Comparison design.</strong> Hold room geometry fixed for learned versus rule-based openings, then fix opening conditions for local regeneration. Measure door connectivity, paths and clearances, retention outside edits, and geometry after IFC conversion.</p>
+<h2 id="enhancing-generative-graph-based-optimisation-evaluating-the-impact-of-simulated-annealing-on-genetic-algorithm-efficiency">Enhancing generative graph-based optimisation: evaluating the impact of simulated annealing on genetic algorithm efficiency</h2>
+<p><a href="https://orca.cardiff.ac.uk/id/eprint/187075/">Paper</a></p>
+<p>One educational/therapeutic reference graph has 55 spaces and 64 adjacencies. Each method uses 30 runs of 100 generations; mean final fitness is 0.751 for GA–SA and 0.472 for GA. Best-individual compliance is a separate statistic.</p>
+<p><strong>Observed protocol.</strong> 55 spaces,64 weighted adjacencies,area/width requirements → Candidate adjacency graphs and space attributes</p>
+<p><strong>Comparison design.</strong> Fix the reference graph and weight schedule; match evaluations for periodic versus stagnation-triggered local search. Report run distributions, best graphs and subsequent geometric realization separately.</p>
+<h2 id="intelligence-assessment-for-diffusion-based-generation-of-gymnasium-field-level-plans-using-deep-learning">Intelligence assessment for diffusion-based generation of gymnasium field-level plans using deep learning</h2>
+<p><a href="https://doi.org/10.1007/s44223-026-00114-w">Paper</a></p>
+<p>Two hundred collected cases yield 149 original plans; augmentation produces three sets of 434 items. The application generates 120 block candidates. CNN probabilities classify precedent-source labels; functional, area and color-consistency checks occupy separate evaluation stages.</p>
+<p><strong>Observed protocol.</strong> Boundary,block,LoRA and ControlNet conditions → Selected blocks,detailed plans and stagewise scores</p>
+<p><strong>Comparison design.</strong> Split original projects before augmentation. Within a shared generation source, cross functional defects with valid examples, compare rule/CNN/architect selection and retain pre/post-selection coverage and edit effort.</p>
+<h2 id="the-application-of-a-deep-reinforcement-learning-method-in-performance-based-building-renovation">The application of a deep reinforcement learning method in performance-based building renovation</h2>
+<p><a href="https://doi.org/10.1093/jcde/qwag024">Paper</a></p>
+<p>One standard floor in a Hong Kong educational building has 25 rooms and six function types, with boundaries and function counts fixed. Table 3 reports PPO total annual load of 374,577.67 kWh and total flow distance of 89,868.00 m against the original and GA layouts.</p>
+<p><strong>Observed protocol.</strong> Fixed25-room geometry,function counts and activity model → Functional allocations and energy/flow evaluation</p>
+<p><strong>Comparison design.</strong> Fix room geometry, function counts and activity rules; match PPO/GA simulation calls and measure allocations, noise-adjacency proxies, center-distance proxies, energy and routed travel distances separately.</p>
+<h2 id="automated-generation-of-housing-layouts-using-graph-rules">Automated generation of housing layouts using graph-rules</h2>
+<p><a href="https://doi.org/10.1016/j.cag.2025.104506">Paper</a></p>
+<p>Examples cover 1BHK, 2BHK and 3BHK programmes with rectangular outer boundaries and potentially nonrectangular rooms. Manual customization participates in later boundary and room-shape changes.</p>
+<p><strong>Observed protocol.</strong> Rooms,required/prohibited adjacency and interior/exterior positions → Graphs and dimensioned rectangular/orthogonal plans</p>
+<p><strong>Comparison design.</strong> Match room lists, dimensions and allowed adjacencies; report enumerated-graph coverage, geometric realization rate, first-feasible time and manual revisions, grouped by constraint conflict.</p>
+<h2 id="climate-aware-adaptive-regeneration-of-ageing-housing-stock-an-agent-based-framework-for-residential-layout-design-and-optimisation">Climate-Aware Adaptive Regeneration of Ageing Housing Stock: An Agent-Based Framework for Residential Layout Design and Optimisation</h2>
+<p><a href="https://www.researchgate.net/publication/404030040_Climate-Aware_Adaptive_Regeneration_of_Ageing_Housing_Stock_An_Agent-based_Framework_for_Residential_Layout_Design_and_Optimisation">Paper</a></p>
+<p>A merged pair of units in a 1987 Shanghai building tests four programmes. Programme 3 uses population 50 for 30 generations, reporting 23 Pareto alternatives and about 24.25 hours. Structural retention and local interventions define the renovation setting.</p>
+<p><strong>Observed protocol.</strong> Existing structure,service cores,room requirements and weather → Regenerated plans and daylight/energy Pareto alternatives</p>
+<p><strong>Comparison design.</strong> Fix structure, service cores, weather and operation; compare functional reassignment, boundary changes and local structural interventions, retaining demolition quantities, access, sDA and heating/cooling loads.</p>
+<h2 id="text-conditioned-irregular-floorplan-generation-via-composable-inpainting-diffusion">Text-conditioned irregular floorplan generation via composable inpainting diffusion</h2>
+<p><a href="https://doi.org/10.1016/j.autcon.2026.107037">Paper</a> · <a href="https://github.com/HangZhangZ/TextPLAN">Code</a></p>
+<p>The SwissDwellings-derived data use an 80/10/10 split. Acc counts a case as successful when more than half of its input conditions are realized. Full-model FID 5.84 and Acc 0.87 describe image distribution and success at that threshold.</p>
+<p><strong>Observed protocol.</strong> Structured text,partial graphs/sketches and boundary masks → Semantic plan images and extracted room-vector graphs</p>
+<p><strong>Comparison design.</strong> Cross text, graph, and sketch availability under fixed briefs; report per-condition satisfaction, protected-region preservation, and region-level conflicts.</p>
+<h2 id="regulated-creativity-a-hierarchical-parametric-graph-for-regulation-aware-algorithmic-layout-design">Regulated Creativity: A Hierarchical Parametric Graph for Regulation-Aware Algorithmic Layout Design</h2>
+<p>Publication / issue: 2026 · Conference: 2026-09-07/2026-09-11</p>
+<p><a href="https://researchportal.ulisboa.pt/en/publications/regulated-creativity-a-hierarchical-parametric-graph-for-regulati/">Paper</a> · <a href="https://web.ist.utl.pt/antonio.menezes.leitao/ADA/documents/publications_docs/2026_RegulatedCreativity.pdf">PDF</a></p>
+<p>A modular housing-reuse demonstration uses the existing Quarto Palazzo office building in Italy with a Portuguese RGEU rule configuration. Kitchen 6 m² and bathroom 3.5 m² are implemented study thresholds. Evaluation takes the form of interactive case demonstrations.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>Hierarchical parametric housing layouts with rule feedback</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Spatial relations,dimensions,containment and rule configuration</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Edited layouts and element-level rule feedback</td>
+</tr>
+<tr>
+<td>Origin</td>
+<td>Existing office-to-housing reuse case</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>case rule feedback; element violation localization</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>eCAADe2026Vol1pp101–110;conference2026-09-07/11</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparison design.</strong> Fix the structural grid and rule version; vary area, openings and wheelchair-turning spaces separately and jointly. Measure feedback latency, rule triggers, revision counts and edit preservation for continuous versus end-stage checking.</p>
+<h2 id="benchmarking-pix2pix-on-floor-plans-shape-grammar-as-a-deterministic-standard-for-model-limits">Benchmarking pix2pix on Floor Plans: Shape Grammar as a Deterministic Standard for Model Limits</h2>
+<p>Publication / issue: 2026 · Conference: 2026-04-26/2026-05-02</p>
+<p><a href="https://www.researchgate.net/publication/403581693_Benchmarking_pix2pix_on_Floor_Plans_Shape_Grammar_as_a_Deterministic_Standard_for_Model_Limits">Paper</a></p>
+<p>The source corpus has 71,334 sequences, with training subsets of 500/1,000/2,000/5,000/10,000 pairs and fixed disjoint validation/test splits. Two reviewers adjudicate FPVI on ten outputs per condition at four training sizes through 5,000. SSIM saturation near 1,000 pairs applies to the fixed pix2pix architecture and training protocol.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>Direct/staged generation on grammar-consistent synthetic plans</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Parti or wall–door–window diagrams</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>WDW and furnished floorplans</td>
+</tr>
+<tr>
+<td>Origin</td>
+<td>Ernst–Hong shape-grammar sequences</td>
+</tr>
+<tr>
+<td>Train/validation/test</td>
+<td>Five training sizes;fixed disjoint validation/test splits;shared indices across mappings</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>SSIM mean/std; FPR; DPR; FPVI=0.8FPR+0.2DPR; epochs-to-best-validation</td>
+</tr>
+<tr>
+<td>Budget</td>
+<td>Adam lr2e-4 beta1=0.5;GAN BCE+L1(lambda100);batch4;maximum100epochs;validation-L1 early stopping patience10</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>CAADRIA2026Vol1pp519–528;conference2026-04-26/2026-05-02</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparison design.</strong> Lock grammar, splits, rendering and optimization. Compare direct mapping, ground-truth wall–door–window input and predicted intermediate cascades across data sizes, retaining SSIM, FPR, DPR, FPVI, convergence epochs and total training cost.</p>
+<h2 id="automated-building-layout-generation-and-evaluation-through-stakeholder-values">Automated Building Layout Generation and Evaluation through Stakeholder Values</h2>
+<p>First online: 2026-05-26 · Publication / issue: 2026-09-01</p>
+<p><a href="https://research.aalto.fi/en/publications/automated-building-layout-generation-and-evaluation-through-stake/">Paper</a> · <a href="https://github.com/svijaya16/Values-driven-Automated-Layout-Generation-and-Evaluation-VALGEN-">Code</a></p>
+<p>The publisher abstract reports hundreds of candidates with 90% uniqueness and case comparisons with human layouts. Physical indicators, stakeholder weights and value scores form three distinct layers; candidate uniqueness describes coverage, while performance indicators and preference ranking occupy distinct evaluation stages.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>Stakeholder-value-driven layout generation and selection</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Layout requirements and stakeholder weights</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Force-based candidates,performance indicators and value scores</td>
+</tr>
+<tr>
+<td>Origin</td>
+<td>Building-layout and human-reference cases in the study</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>layout uniqueness; geometric indicators; stakeholder-weighted value scores</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>Firstonline2026-05-26;print2026-09-01;32(3)04026022</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparison design.</strong> Fix the candidate pool and geometric-indicator matrix, vary stakeholder weights and report rank changes, Pareto coverage and selection stability. In a separate experiment, change the generator and compare feasible-candidate coverage under the same preferences.</p>
+<h2 id="a-cross-modal-ai-approach-to-spatial-layout-generation-fusing-graph-text-and-boundary">A Cross-Modal AI Approach to Spatial Layout Generation: Fusing Graph, Text, and Boundary</h2>
+<p>First online: 2026-01-22 · Publication / issue: 2026-01-22</p>
+<p><a href="https://link.springer.com/chapter/10.1007/978-981-95-0974-4_2">Paper</a> · <a href="https://link.springer.com/content/pdf/10.1007/978-981-95-0974-4_2.pdf?pdf=inline+link">PDF</a></p>
+<p>Housegan-Grid-derived graphs train wall-category prediction; mean test graph-reconstruction cross-entropy is 0.41. Illustrated generated cases have RAI above 50%; Fig. 2.8(8) has RAI 57% and REI 43%. The chapter was published in 2026 in the CDAC 2024 proceedings.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>Bubble-diagram/boundary/text to room-wall layouts</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Functional bubble diagrams,building boundary and language edits</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Grid wall categories and 3D room partitions</td>
+</tr>
+<tr>
+<td>Origin</td>
+<td>Housegan-Grid (derived from Housegan)</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>wall-type reconstruction cross-entropy; Room Accessibility Index (RAI); Room Enclosure Index (REI)</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>Firstonline2026-01-22;CDAC2024proceedings,pp19–30</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparison design.</strong> Fix room programmes and boundaries; vary boundary complexity and edit instructions. Measure wall-category errors, room enclosure, door-route connectivity and changes to protected rooms, separating test reconstruction from new-layout generation.</p>
+<h2 id="single-stage-graph-based-floorplan-generation">Single-Stage Graph-Based Floorplan Generation</h2>
+<p>First online: 2026-07-13 · Publication / issue: 2026-07-13</p>
+<p><a href="https://doi.org/10.1109/ACCESS.2026.3712766">Paper</a></p>
+<p>RPLAN uses a 74,000/3,000/3,000 split and 3,000 generated evaluation graphs. The 5M-parameter model has FID 19.14, versus 149.86 without alignment; GSDiff is 29M/FID 4.83. Disconnected-graph rates are 9.5%/18.2% and crossing-sample rates 36.6%/2.3% for this method/GSDiff.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>Joint wall-graph generation conditioned on junction count</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Wall-junction count and noisy graph</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Wall-junction coordinates,connections and room-type rendering</td>
+</tr>
+<tr>
+<td>Origin</td>
+<td>RPLAN;GSDiff graph preprocessing</td>
+</tr>
+<tr>
+<td>Train/validation/test</td>
+<td>74000/3000/3000</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>FID; disconnected graph percent; crossing-sample percent; crossing penetration distance; seconds per sample; parameters</td>
+</tr>
+<tr>
+<td>Budget</td>
+<td>6-layer GraphTransformer hidden256/8heads;1Mtraining steps,batch128,AdamWlr1e-3,weightdecay1e-4;RTX3090~72h;1000samplingsteps;timingbatch1</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>Publication2026-07-13;currentversion2026-07-24;IEEEAccess14pp111227–111239</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparison design.</strong> Match node-count distributions, splits, rendering and sampling steps for joint versus staged generation. Report FID, connectivity, crossing severity, alignment error, memory and per-sample latency, retaining paired pre/post-repair outputs.</p>
+<h2 id="multi-objective-generative-design-of-floor-plans-and-windows-for-energy-use-thermal-comfort-and-daylight-performance-in-a-seoul-apartment-unit">Multi-objective generative design of floor plans and windows for energy use, thermal comfort, and daylight performance in a Seoul apartment unit</h2>
+<p>Publication / issue: 2026-12-01</p>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.115357">Paper</a></p>
+<p>One Seoul apartment yields 48156 unique alternatives;23.32% improve all three objectives against its baseline. Objective priorities select different windows; daylight gains accompany reduced excessive exposure.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>Floorplan/window optimization under a fixed brief</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Three-bedroom apartment, window parameters and Seoul weather</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Candidate layouts and three performance objectives</td>
+</tr>
+<tr>
+<td>Origin</td>
+<td>Cases, drawings or layouts in the original study</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>annual energy use; thermal comfort; useful daylight illuminance; Pareto tradeoffs</td>
+</tr>
+<tr>
+<td>Generalization</td>
+<td>Retain reported tasks/cases; proposed project holdouts follow the comparison design</td>
+</tr>
+<tr>
+<td>Grouping</td>
+<td>Proposed grouping by source project, occupant and related drawings before augmentation or multi-turn tasks</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>Publication / issue: 2026-12-01</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Scale.</strong> 48156 unique evaluated alternatives; 1 Seoul apartment case</p>
+<p><strong>Comparison design.</strong> Compare room-only, window-only, and joint optimization with equal simulations; report valid-candidate yield and the three-objective Pareto front.</p>
+<h2 id="freelayout-free-range-multi-modal-input-to-free-form-floorplan-generation">FreeLayout: Free range multi-modal input to free form floorplan generation</h2>
+<p>Publication / issue: 2026-11</p>
+<p><a href="https://doi.org/10.1016/j.aei.2026.105110">Paper</a></p>
+<p>SwissDwellings, MSD and RPLAN support full/sparse-input experiments, with hierarchical consistency, adjacency, boundaries and program semantics evaluated separately.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>Hierarchical generation from partial conditions</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Floor boundaries, text, relations and sketches</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Apartment segmentation and room layouts</td>
+</tr>
+<tr>
+<td>Origin</td>
+<td>Cases, drawings or layouts in the original study</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>constraint adherence; layout coherence; boundary adherence; sparse-input robustness</td>
+</tr>
+<tr>
+<td>Generalization</td>
+<td>Retain reported tasks/cases; proposed project holdouts follow the comparison design</td>
+</tr>
+<tr>
+<td>Grouping</td>
+<td>Proposed grouping by source project, occupant and related drawings before augmentation or multi-turn tasks</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>Publication / issue: 2026-11</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparison design.</strong> Fix the disclosed conditions and evaluate large-to-small consistency, local requirement satisfaction, and repair cost at each scale.</p>
+<h2 id="masked-irregular-layout-planning-from-partial-input-with-fused-modalities">Masked irregular layout planning from partial input with fused modalities</h2>
+<p>Publication / issue: 2026-10</p>
+<p><a href="https://doi.org/10.1016/j.autcon.2026.107120">Paper</a> · <a href="https://github.com/HangZhangZ/MaskLayout">Code</a></p>
+<p>The benchmark contains over 43000 apartments with irregular contexts. Post-alignment refines vectors into room polygons, providing paired raw/aligned evaluation stages.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>Irregular layouts from partial attributes</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Irregular boundaries and partial room attributes</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Room vectors and aligned polygons</td>
+</tr>
+<tr>
+<td>Origin</td>
+<td>Cases, drawings or layouts in the original study</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>semantic consistency; partial-condition adherence; polygon quality; decoding cost</td>
+</tr>
+<tr>
+<td>Generalization</td>
+<td>Retain reported tasks/cases; proposed project holdouts follow the comparison design</td>
+</tr>
+<tr>
+<td>Grouping</td>
+<td>Proposed grouping by source project, occupant and related drawings before augmentation or multi-turn tasks</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>Publication / issue: 2026-10</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Scale.</strong> &gt;43000 apartment layouts; 6 modeled attribute types</p>
+<p><strong>Comparison design.</strong> Use shared masks and boundaries, varying missing regions systematically; report completion quality together with changes to the supplied geometry.</p>
+<h2 id="integrating-spatial-and-structural-considerations-in-floor-plan-transformations-of-historic-masonry-buildings">Integrating spatial and structural considerations in floor plan transformations of historic masonry buildings</h2>
+<p>Publication / issue: 2026-07</p>
+<p><a href="https://doi.org/10.1016/j.autcon.2026.106878">Paper</a></p>
+<p>A historic-masonry reuse case demonstrates performance/cost tradeoffs among intervention strategies. Spatial alternatives, structural alternatives and their combinations remain distinct evaluation objects.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>Coordinated spatial/structural adaptive reuse</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Existing masonry, housing needs and intervention constraints</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Apartment allocations and structural interventions</td>
+</tr>
+<tr>
+<td>Origin</td>
+<td>Cases, drawings or layouts in the original study</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>static eccentricity; construction/demolition cost; spatial quality; intervention tradeoffs</td>
+</tr>
+<tr>
+<td>Generalization</td>
+<td>Retain reported tasks/cases; proposed project holdouts follow the comparison design</td>
+</tr>
+<tr>
+<td>Grouping</td>
+<td>Proposed grouping by source project, occupant and related drawings before augmentation or multi-turn tasks</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>Publication / issue: 2026-07</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparison design.</strong> Add a joint-search control under equal budgets and report spatial validity, structural objectives, intervention cost, and incompatible candidate pairings.</p>
+<h2 id="a-deep-reinforcement-learning-driven-method-for-generating-alternative-architectural-spatial-layouts">A deep reinforcement learning-driven method for generating alternative architectural spatial layouts</h2>
+<p>Publication / issue: 2026-07-15</p>
+<p><a href="https://doi.org/10.1016/j.jobe.2026.117198">Paper</a></p>
+<p>The residential case reports generation within 74 seconds after training. Generation latency, adaptation training and energy evaluation retain separate budgets.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>Room-agent goal-driven layouts</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Room brief and environmental conditions</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Multi-objective spatial alternatives</td>
+</tr>
+<tr>
+<td>Origin</td>
+<td>Cases, drawings or layouts in the original study</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>adjacency; orientation; energy objective; generation time; adaptation cost</td>
+</tr>
+<tr>
+<td>Generalization</td>
+<td>Retain reported tasks/cases; proposed project holdouts follow the comparison design</td>
+</tr>
+<tr>
+<td>Grouping</td>
+<td>Proposed grouping by source project, occupant and related drawings before augmentation or multi-turn tasks</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>Publication / issue: 2026-07-15</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Scale.</strong> 74 reported post-training generation seconds upper bound</p>
+<p><strong>Comparison design.</strong> Compare zero-update transfer, fixed-budget adaptation, and retraining, measuring retained brief conditions and independently simulated outcomes.</p>
+<h2 id="adjacency-driven-floor-plan-generation-with-pix2pix-a-hybrid-user-centered-workflow">Adjacency-driven floor plan generation with Pix2Pix: a hybrid user-centered workflow</h2>
+<p>First online: 2026-06-03 · Publication / issue: 2026-06-03</p>
+<p><a href="https://doi.org/10.1007/s44223-026-00123-9">Paper</a></p>
+<p>Image translation uses 100 residential pairs at 256² for 500 epochs. An eight-person exploratory study compares two successive rounds; adjacency Jaccard, area deviation, privacy and center distances are separate scores.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>Symbolic adjacency feedback with image generation</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Adjacency matrices, privacy zones and sketches</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Layout images, rule feedback and user revisions</td>
+</tr>
+<tr>
+<td>Origin</td>
+<td>Cases, drawings or layouts in the original study</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>adjacency Jaccard; size deviation; privacy consistency; center-distance circulation proxy; task time</td>
+</tr>
+<tr>
+<td>Generalization</td>
+<td>Retain reported tasks/cases; proposed project holdouts follow the comparison design</td>
+</tr>
+<tr>
+<td>Grouping</td>
+<td>Proposed grouping by source project, occupant and related drawings before augmentation or multi-turn tasks</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>First online: 2026-06-03 · Publication / issue: 2026-06-03</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Scale.</strong> 100 paired residential images; 8 exploratory participants; 500 training epochs; 256 pixels per image side</p>
+<p><strong>Comparison design.</strong> Counterbalance task order and compare rules, generation, and their combination while checking matrix requirements after image and vector conversion.</p>
+<h2 id="chatassistdesign-a-language-interactive-framework-for-iterative-vector-floorplan-generation-via-conditional-diffusion">ChatAssistDesign: A language-interactive framework for iterative vector floorplan generation via conditional diffusion</h2>
+<p>Publication / issue: 2026-06</p>
+<p><a href="https://doi.org/10.1016/j.inffus.2025.104091">Paper</a></p>
+<p>Dialogue, initial layouts and edit regions jointly define iterative tasks. Track new requirements, compatible conditions and preserved regions per turn. The formal issue is June 2026.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>Language-interactive iterative vector generation</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Dialogue, initial plan and edit region</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Updated vector layout</td>
+</tr>
+<tr>
+<td>Origin</td>
+<td>Cases, drawings or layouts in the original study</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>text/layout alignment; local edit quality; condition preservation; interaction cost</td>
+</tr>
+<tr>
+<td>Generalization</td>
+<td>Retain reported tasks/cases; proposed project holdouts follow the comparison design</td>
+</tr>
+<tr>
+<td>Grouping</td>
+<td>Proposed grouping by source project, occupant and related drawings before augmentation or multi-turn tasks</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>Publication / issue: 2026-06</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparison design.</strong> Keep starting plans and edit sequences fixed, measuring requested-change success, preservation of earlier compatible requirements, and total dialogue cost.</p>
+<h2 id="space-layout-automation-and-optimization-for-energy-efficient-buildings-a-multi-objective-evolutionary-approach-with-machine-learning-analytics">Space layout automation and optimization for energy-efficient buildings: A multi-objective evolutionary approach with machine learning analytics</h2>
+<p>First online: 2026-02-22 · Publication / issue: 2026-05-01</p>
+<p><a href="https://doi.org/10.1016/j.enbuild.2026.117213">Paper</a></p>
+<p>With fixed contours/envelopes, the case reports up to 5.5% energy reduction, mainly from cooling. Editable spatial variables and load components define the result conditions.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>Thermal-zone topology optimization under fixed contours</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Mixed-use spaces and fixed envelopes</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Topology alternatives and simulated loads</td>
+</tr>
+<tr>
+<td>Origin</td>
+<td>Cases, drawings or layouts in the original study</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>energy use; cooling/heating components; Pareto performance; feature attribution</td>
+</tr>
+<tr>
+<td>Generalization</td>
+<td>Retain reported tasks/cases; proposed project holdouts follow the comparison design</td>
+</tr>
+<tr>
+<td>Grouping</td>
+<td>Proposed grouping by source project, occupant and related drawings before augmentation or multi-turn tasks</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>First online: 2026-02-22 · Publication / issue: 2026-05-01</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparison design.</strong> Compare topology-only and geometry-inclusive optimization under equal simulations, retaining annual and component loads and each permitted design variable.</p>
+<h2 id="deep-learning-and-computer-vision-for-small-residential-space-layout-generation-and-quantitative-evaluation">Deep learning and computer vision for small residential space layout generation and quantitative evaluation</h2>
+<p>Publication / issue: 2026-05-15</p>
+<p><a href="https://doi.org/10.1016/j.jobe.2026.116144">Paper</a></p>
+<p>Drawing analysis covers 14373 plans; a 30 m² case supplies resident evaluation. Spearman 0.92 describes ranking correlation, with drawing and resident units kept separate.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>Quantitative evaluation of small-residential generation</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Small-residential plans, candidates and resident assessments</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Component scores and rankings</td>
+</tr>
+<tr>
+<td>Origin</td>
+<td>Cases, drawings or layouts in the original study</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>spatial openness; circulation; functional adaptation; Spearman rank correlation</td>
+</tr>
+<tr>
+<td>Generalization</td>
+<td>Retain reported tasks/cases; proposed project holdouts follow the comparison design</td>
+</tr>
+<tr>
+<td>Grouping</td>
+<td>Proposed grouping by source project, occupant and related drawings before augmentation or multi-turn tasks</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>Publication / issue: 2026-05-15</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Scale.</strong> 14373 analyzed floorplans; 30 m² in the resident-evaluation case</p>
+<p><strong>Comparison design.</strong> Hold out layouts and evaluators separately; fix the generator when comparing scoring models and report component correlations and worst-group outcomes.</p>
+<h2 id="proactive-health-oriented-residential-floor-plan-generation-via-controllable-multi-agent-deep-reinforcement-learning">Proactive health oriented residential floor plan generation via controllable multi agent deep reinforcement learning</h2>
+<p>Publication / issue: 2026-04</p>
+<p><a href="https://doi.org/10.1016/j.dibe.2026.100934">Paper</a></p>
+<p>The study examines reward design through geometric compliance, room connectivity, health-oriented habitability indicators and expert evaluation, retaining each spatial target separately.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>Controllable generation with health-oriented spatial rewards</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Residential constraints and spatial objectives</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Goal-driven residential layouts</td>
+</tr>
+<tr>
+<td>Origin</td>
+<td>Cases, drawings or layouts in the original study</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>geometric compliance; room connectivity; habitability proxies; expert evaluation</td>
+</tr>
+<tr>
+<td>Generalization</td>
+<td>Retain reported tasks/cases; proposed project holdouts follow the comparison design</td>
+</tr>
+<tr>
+<td>Grouping</td>
+<td>Proposed grouping by source project, occupant and related drawings before augmentation or multi-turn tasks</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>Publication / issue: 2026-04</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparison design.</strong> Ablate the reward components under fixed briefs and measure geometry, movement opportunities, and independent behavioural outcomes as separate stages.</p>
+<h2 id="floorplan-generation-by-alternating-geometry-and-semantics-optimization">Floorplan Generation by Alternating Geometry and Semantics Optimization</h2>
+<p>First online: 2026-03-30 · Publication / issue: 2026-03-30</p>
+<p><a href="https://doi.org/10.1111/cgf.70370">Paper</a> · <a href="https://wutomwu.github.io/publications/2026-FloorplanGSO/paper.pdf">Project</a></p>
+<p>Geometry and semantic partitioning enter separate refinement steps, supporting matched-condition evaluation of diversity, shape and relations. First published March 30,2026.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>Alternating geometry/semantics optimization</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Boundary, topology or bubble graph</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Room boxes, semantic image and vector plan</td>
+</tr>
+<tr>
+<td>Origin</td>
+<td>Cases, drawings or layouts in the original study</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>layout diversity; geometric quality; topological consistency</td>
+</tr>
+<tr>
+<td>Generalization</td>
+<td>Retain reported tasks/cases; proposed project holdouts follow the comparison design</td>
+</tr>
+<tr>
+<td>Grouping</td>
+<td>Proposed grouping by source project, occupant and related drawings before augmentation or multi-turn tasks</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>First online: 2026-03-30 · Publication / issue: 2026-03-30</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparison design.</strong> Match correction budgets and compare fixed versus alternating semantic updates, measuring geometry, labels, relations, and repairs after each iteration.</p>
+<h2 id="tlcplan-a-twolevel-codebook-based-network-for-endtoend-vector-floorplan-generation">TLC‐Plan: A Two‐Level Codebook Based Network for End‐to‐End Vector Floorplan Generation</h2>
+<p>First arXiv: 2026-02-06 · First online: 2026-03-30 · Publication / issue: 2026-03-30</p>
+<p><a href="https://doi.org/10.1111/cgf.70360">Paper</a> · <a href="https://github.com/w695874/TLC-PLAN">Code</a></p>
+<p>RPLAN and LIFULL evaluate hierarchical generation separately; abstract RPLAN FID1.84/MSE2.06 retain their definitions. First arXiv February 6 and formal online March 30,2026.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>Boundary-conditioned two-level vector generation</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Building boundary and entrance</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Semantic boxes and room polygons</td>
+</tr>
+<tr>
+<td>Origin</td>
+<td>Cases, drawings or layouts in the original study</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>FID; MSE; vector geometry; topological consistency</td>
+</tr>
+<tr>
+<td>Generalization</td>
+<td>Retain reported tasks/cases; proposed project holdouts follow the comparison design</td>
+</tr>
+<tr>
+<td>Grouping</td>
+<td>Proposed grouping by source project, occupant and related drawings before augmentation or multi-turn tasks</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>First arXiv: 2026-02-06 · First online: 2026-03-30 · Publication / issue: 2026-03-30</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Scale.</strong> 2 codebook levels</p>
+<p><strong>Comparison design.</strong> Hold code capacity and sampling budget fixed, decomposing reconstruction, room placement, polygon shape, and joint-condition errors.</p>
+<h2 id="housetune-two-stage-floorplan-generation-with-llm-assistance">HouseTune: Two-Stage Floorplan Generation with LLM Assistance</h2>
+<p>First arXiv: 2024-11-19 · Publication / issue: 2026</p>
+<p><a href="https://doi.org/10.1609/aaai.v40i16.38417">Paper</a> · <a href="https://ojs.aaai.org/index.php/AAAI/article/download/38417/42379">PDF</a></p>
+<p>The formal AAAI paper uses GPT-4o to extract 10000 initial solutions, with six-room ablations. FID, graph-edit compatibility and IoU are separate; one/two-stage comparisons retain their own table context.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>Language initialization and diffusion refinement</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Language, prompt examples and initial layout</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Refined residential floorplan</td>
+</tr>
+<tr>
+<td>Origin</td>
+<td>Cases, drawings or layouts in the original study</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>FID/diversity; graph-edit compatibility; subjective realism; macro/micro IoU</td>
+</tr>
+<tr>
+<td>Generalization</td>
+<td>Retain reported tasks/cases; proposed project holdouts follow the comparison design</td>
+</tr>
+<tr>
+<td>Grouping</td>
+<td>Proposed grouping by source project, occupant and related drawings before augmentation or multi-turn tasks</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>First arXiv: 2024-11-19 · Publication / issue: 2026</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Scale.</strong> 10000 LLM-extracted initial solutions; 6 rooms in ablation task</p>
+<p><strong>Comparison design.</strong> Cross shared initial layouts with alternative refiners, then fix the refiner when comparing language models; report brief retention and end-to-end time.</p>
+<h2 id="residential-ecg-ai-driven-one-step-generation-of-low-energy-residential-floor-plans">Residential-ECG: AI-driven one-step generation of low-energy residential floor plans</h2>
+<p>Publication / issue: 2026-02-01</p>
+<p><a href="https://doi.org/10.1016/j.scs.2026.107134">Paper</a></p>
+<p>Prediction R², candidate-selection gains and generated-layout energy changes belong to different stages; retain original candidates, selected records and generated alternatives separately.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>Energy-conditioned one-step residential generation</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Residential layouts and energy conditions</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Energy-conditioned candidate plans</td>
+</tr>
+<tr>
+<td>Origin</td>
+<td>Cases, drawings or layouts in the original study</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>surrogate R²; candidate selection gain; generated-layout energy change</td>
+</tr>
+<tr>
+<td>Generalization</td>
+<td>Retain reported tasks/cases; proposed project holdouts follow the comparison design</td>
+</tr>
+<tr>
+<td>Grouping</td>
+<td>Proposed grouping by source project, occupant and related drawings before augmentation or multi-turn tasks</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>Publication / issue: 2026-02-01</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparison design.</strong> Fix weather, schedules, and plan origins, then independently simulate random and optimized outputs while reporting offline and online costs.</p>
+<h2 id="fp-mae-a-self-supervised-model-for-floorplan-generation-with-incomplete-inputs">FP-MAE: A Self-Supervised Model for Floorplan Generation with Incomplete Inputs</h2>
+<p>First online: 2026-01-29 · Publication / issue: 2026-01-29</p>
+<p><a href="https://doi.org/10.3390/buildings16030558">Paper</a></p>
+<p>The method uses 7000/500/500 training/validation/test images, distinguishing semantic color coding from geometric augmentation. Visible-patch distribution and missing-region geometry shape reconstruction.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>Self-supervised completion of incomplete plan images</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Partially visible line/color plans</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Completed 2D plan images</td>
+</tr>
+<tr>
+<td>Origin</td>
+<td>Cases, drawings or layouts in the original study</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>image reconstruction; visible-region preservation; mask-pattern sensitivity</td>
+</tr>
+<tr>
+<td>Generalization</td>
+<td>Retain reported tasks/cases; proposed project holdouts follow the comparison design</td>
+</tr>
+<tr>
+<td>Grouping</td>
+<td>Proposed grouping by source project, occupant and related drawings before augmentation or multi-turn tasks</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>First online: 2026-01-29 · Publication / issue: 2026-01-29</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Scale.</strong> 7000 training images; 500 validation images; 500 test images</p>
+<p><strong>Comparison design.</strong> Keep masks and visible information fixed, testing retained regions, reconstructed room connections, and the effect of different missing-area fractions.</p>
+<h2 id="climate-adaptive-building-design-through-explainable-ai-3d-spatial-layout-automation-and-evolutionary-optimization-across-climate-zones">Climate-adaptive building design through explainable AI: 3D spatial layout automation and evolutionary optimization across climate zones</h2>
+<p>First online: 2025-12-23 · Publication / issue: 2026-01-15</p>
+<p><a href="https://doi.org/10.1016/j.jobe.2025.115028">Paper</a> · <a href="https://www.cribelab.org/publications/climate-adaptive-building-design-through-explainable-ai-3d-spatial-layout-automation-and-evolutionary-optimization-across-climate-zones">Project</a></p>
+<p>One eight-storey office prototype is evaluated in five city climates, with heating and cooling loads reported separately. Fixed operation supports climate comparisons, followed by prototype holdout and re-simulation of SHAP-guided changes.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>Climate-adaptive building design through explainable AI: 3D spatial layout automation and evolutionary optimization across climate zones</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Grid/geometric constraints, office prototype and climate</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>3D spatial layouts and heating/cooling outcomes</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>Heating load; Cooling load; Re-simulation; Climate/prototype transfer</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>First online: 2025-12-23 · Publication / issue: 2026-01-15</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Scale.</strong> 8 office prototype floors; 5 city climates</p>
+<p><strong>Comparison design.</strong> First vary weather with geometry and operation fixed, then hold out a building type and re-simulate SHAP-motivated spatial changes.</p>
+<h2 id="boundary-constrained-diffusion-models-for-floorplan-generation-balancing-realism-and-diversity">Boundary-Constrained Diffusion Models for Floorplan Generation: Balancing Realism and Diversity</h2>
+<p>First arXiv: 2026-02-02 · Publication / issue: 2026</p>
+<p><a href="https://doi.org/10.14428/esann/2026.es2026-75">Paper</a></p>
+<p>Boundary adherence, FID and Diversity Score are reported under fixed boundaries, with comparisons by training duration and guidance. Held-out outlines test the influence of dataset priors on generated distributions.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>Boundary-Constrained Diffusion Models for Floorplan Generation: Balancing Realism and Diversity</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Building boundaries and room conditions</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Conditional floorplan distributions</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>Boundary adherence; FID; Diversity Score; Outline holdout</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>First arXiv: 2026-02-02 · Publication / issue: 2026</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparison design.</strong> Fix boundary and room conditions, sweep guidance strength, and jointly report validity, FID, diversity, and held-out-outline performance.</p>
+<h2 id="cg-floor-centroid-guided-diffusion-for-large-scale-floorplan-generation">CG-Floor: Centroid-Guided Diffusion for Large-Scale Floorplan Generation</h2>
+<p><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Lian_CG-Floor_Centroid-Guided_Diffusion_for_Large-Scale_Floorplan_Generation_CVPR_2026_paper.html">Paper</a> · <a href="https://github.com/franklhj/CG-Floor">Code</a> · <a href="https://cic.tju.edu.cn/faculty/likun/projects/CG-Floor/index.html">Project</a></p>
+<p>Centroids/sizes, complex room shapes, openings and 3D conversion receive stage-specific evaluation. Matched room counts and structural conditions support SASCH, codebook and latent-diffusion ablations with connectivity, geometry and edit-preservation metrics.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>CG-Floor: Centroid-Guided Diffusion for Large-Scale Floorplan Generation</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Scene graphs and structural images</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Large-scale room layouts and openings</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>Semantic/connection agreement; FID; Geometry; Edit preservation</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparison design.</strong> Fix room counts and input information, comparing coupled and decoupled position/shape generation, then test geometric scale and conversion sensitivity.</p>
+<h2 id="directly-from-alpha-to-omega-controllable-end-to-end-vector-floor-plan-generation">Directly from Alpha to Omega: Controllable End-to-End Vector Floor Plan Generation</h2>
+<p>First arXiv: 2026-02-23 · Publication / issue: 2026-07</p>
+<p><a href="https://doi.org/10.1109/tvcg.2026.3665422">Paper</a></p>
+<p>Topology, geometry and user control are evaluated for boundary-conditioned generation. Matched parameters, conditions and inference budgets support joint-versus-staged comparisons through dimensions, door connections, coverage and diversity.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>Directly from Alpha to Omega: Controllable End-to-End Vector Floor Plan Generation</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Outer boundaries and topology/geometry conditions</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Controllable vector floorplans</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>Topology; Geometry; Dimension error; Diversity</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>First arXiv: 2026-02-23 · Publication / issue: 2026-07</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparison design.</strong> Compare joint and staged models under shared parameter and inference budgets, decomposing errors by relation and geometric requirement.</p>
+<h2 id="generative-floor-plan-design-with-llms-via-reinforcement-learning-with-verifiable-rewards">Generative Floor Plan Design with LLMs via Reinforcement Learning with Verifiable Rewards</h2>
+<p>First arXiv: 2026-05-13 · Publication / issue: 2026-07</p>
+<p><a href="https://aclanthology.org/2026.findings-acl.1326/">Paper</a> · <a href="https://github.com/ludolara/floor-plan-rlvr">Code</a></p>
+<p>Area, dimensions, connectivity and overlap receive separate scores, alongside joint constraint success. Fixed sampling/filtering budgets separate SFT and verifiable-reward contributions, with complexity evaluated by room count.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>Generative Floor Plan Design with LLMs via Reinforcement Learning with Verifiable Rewards</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Numerical room requirements and connectivity briefs</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Structured-text floorplans</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>Numerical adherence; Connectivity; Overlap; Joint success</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>First arXiv: 2026-05-13 · Publication / issue: 2026-07</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparison design.</strong> Add rewards individually at fixed sampling budgets, reporting each condition, joint validity, raw-candidate yield, and post-selection outcomes.</p>
+<h2 id="greenplanner-practical-floorplan-layout-generation-via-an-energy-aware-and-function-feasible-generative-framework">GreenPlanner: Practical Floorplan Layout Generation via an Energy-Aware and Function-Feasible Generative Framework</h2>
+<p>First arXiv: 2025-11-29</p>
+<p><a href="https://openaccess.thecvf.com/content/CVPR2026F/html/Zeng_GreenPlanner_Practical_Floorplan_Layout_Generation_via_an_Energy-Aware_and_Function-Feasible_CVPRF_2026_paper.html">Paper</a></p>
+<p>Functional evaluation, energy surrogates and generated candidates receive separate metrics. PDE regression agreement, training-set filtering, generated Rationality and delta-EUI are distinguished, followed by independent simulation of selected/random plans under matched candidate budgets.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>GreenPlanner: Practical Floorplan Layout Generation via an Energy-Aware and Function-Feasible Generative Framework</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Functional/performance requirements and layout conditions</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Performance-guided candidate floorplans</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>Evaluator regression; Rationality; Delta EUI; Independent simulation</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>First arXiv: 2025-11-29</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparison design.</strong> Match opening treatment and candidate budgets, report energy/function Pareto curves, and independently simulate selected and random plans.</p>
+<h2 id="layoutbridge-anisotropic-brownian-bridges-for-public-indoor-floorplan-generation">LayoutBridge: Anisotropic Brownian Bridges for Public Indoor Floorplan Generation</h2>
+<p><a href="https://neurips.cc/virtual/2026/poster/152710">Paper</a> · <a href="https://github.com/lalalalaxxx/LayoutBridge">Code</a></p>
+<p>The 3,517 PISF public-space plans and residential benchmarks receive separate evaluation. Corridor openness, room count and non-Manhattan geometry define groups under matched conditions/sampling, using BIoU, FID, connectivity and geometry.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>LayoutBridge: Anisotropic Brownian Bridges for Public Indoor Floorplan Generation</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Structural conditions and spatial-layout requirements</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Public indoor floorplans</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>BIoU; FID; Connectivity; Geometry</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Scale.</strong> 3517 public indoor floorplans</p>
+<p><strong>Comparison design.</strong> Stratify by corridor openness, room count, and non-axis alignment, tracking connectivity and geometry under equal conditioning information.</p>
+<h2 id="tokenization-allows-multimodal-large-language-models-to-understand-generate-and-edit-architectural-floor-plans">Tokenization Allows Multimodal Large Language Models to Understand, Generate and Edit Architectural Floor Plans</h2>
+<p>First arXiv: 2026-03-12</p>
+<p><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Qin_Tokenization_Allows_Multimodal_Large_Language_Models_to_Understand_Generate_and_CVPR_2026_paper.html">Paper</a> · <a href="https://housemind.github.io/">Project</a> · <a href="https://cloud.tsinghua.edu.cn/f/7cbe9e7039f843e78236/">Data</a></p>
+<p>Room-instance token understanding, generation and editing receive separate evaluations. Matched conditions/edit scopes support parsing, raw/postprocessed geometry and unchanged-instance preservation, grouped by text and completion tasks.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>Tokenization Allows Multimodal Large Language Models to Understand, Generate and Edit Architectural Floor Plans</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Room-instance tokens, images or text conditions</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Understanding outputs, layouts and local edits</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>Parsing; Geometry before/after processing; Edit preservation</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>First arXiv: 2026-03-12</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparison design.</strong> Use shared room edits and completion masks; measure token interpretation, raw geometry, repaired geometry, and preservation of untouched instances.</p>
+<h2 id="unified-vector-floorplan-generation-via-markup-representation">Unified Vector Floorplan Generation via Markup Representation</h2>
+<p>First arXiv: 2026-04-06</p>
+<p><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Shiohara_Unified_Vector_Floorplan_Generation_via_Markup_Representation_CVPR_2026_paper.html">Paper</a> · <a href="https://mapooon.github.io/FMLPage/">Project</a></p>
+<p>Boundaries, rooms and doors share a markup grammar for single-floor layouts. Unconditional, boundary, graph and completion tasks receive separate tests with matched visible attributes, covering variable-length parsing, relations and new condition combinations.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>Unified Vector Floorplan Generation via Markup Representation</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Boundary/room/door markup and partial conditions</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Variable-length vector floorplan sequences</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>Parsing validity; Condition adherence; Topology; Geometry</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>First arXiv: 2026-04-06</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparison design.</strong> Match input attributes across tasks and test parsing, relation preservation, geometry, and transfer to new combinations of conditions.</p>
+<h2 id="what-a-comfortable-world-ergonomic-principles-guided-apartment-layout-generation">What a Comfortable World: Ergonomic Principles Guided Apartment Layout Generation</h2>
+<p>First arXiv: 2026-04-09</p>
+<p><a href="https://diglib.eg.org/handle/10.2312/egs20261019">Paper</a> · <a href="https://github.com/Musialski-Research-Group/WhatAComfortableWorld">Code</a> · <a href="https://comfortableworld.github.io/">Project</a></p>
+<p>The reported case changes ergonomic cost from 0.502 to 0.353 m and full coverage from 79.83% to 74.19%; both are retained. Loss-weight sweeps with fixed reference boundaries/entrances support coverage, proximity and door-path comparisons.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>What a Comfortable World: Ergonomic Principles Guided Apartment Layout Generation</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Boundaries, entrances and room sequences</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Ergonomically guided apartment layouts</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>Ergonomic cost m; Full coverage; Proximity; Door paths</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>First arXiv: 2026-04-09</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparison design.</strong> Sweep loss weights and jointly evaluate coverage, proximity, valid door-connected paths, and independent architectural preferences.</p>
+<h2 id="nestwork-conditional-3d-furnished-house-layout-generation-through-latent-heterogeneous-graph-diffusion">Nestwork: Conditional 3D Furnished House Layout Generation through Latent Heterogeneous Graph Diffusion</h2>
+<p>Publication / issue: 2026-06</p>
+<p><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Miao_Nestwork_Conditional_3D_Furnished_House_Layout_Generation_through_Latent_Heterogeneous_CVPR_2026_paper.html">Paper</a></p>
+<p>Room/furniture generation is evaluated by condition completeness in the 3D-FRONT indoor domain. Matched visible attributes support room-first, furniture-first and joint comparisons through placement, accessibility, edit preservation and conversion to building solids.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>Nestwork: Conditional 3D Furnished House Layout Generation through Latent Heterogeneous Graph Diffusion</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Heterogeneous room/furniture graphs and masked conditions</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Furnished 3D house layouts</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>Placement; Accessibility; Edit preservation; Geometry conversion</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>Publication / issue: 2026-06</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparison design.</strong> Compare room-first, furniture-first, and joint generation under the same disclosed attributes, measuring placement, access, and edit preservation.</p>
+<h2 id="housebench-would-you-live-in-a-generated-floor-plan">HouseBench: Would You Live in a Generated Floor Plan?</h2>
+<p>First arXiv: 2026-12-01</p>
+<p><a href="https://arxiv.org/abs/2612.01873">Paper</a> · <a href="https://github.com/floorplan-benchmark/HouseBench_PlanGrader">Code</a> · <a href="https://github.com/floorplan-benchmark/HouseBench_PlanGrader">Data</a></p>
+<p>The 300 dwellings provide hidden-reference briefs; 32 models are compared by input condition and complexity. Fixed evaluator versions support five-dimensional defect, deterministic geometry/topology and human-preference comparisons, including regional stability.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>HouseBench: Would You Live in a Generated Floor Plan?</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Residential briefs with hidden references</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Defect-level reviews and model comparisons</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>Requirement/defect scores; Connectivity; Human agreement</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>First arXiv: 2026-12-01</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Scale.</strong> 300 reference dwellings; 32 evaluated models</p>
+<p><strong>Comparison design.</strong> Keep briefs and reviewer versions fixed, stratify by room and constraint counts, and compare defect locations with independent architect review.</p>
+<h2 id="spatial-precedent-as-generative-resource-a-retrieval-and-adaptation-framework-for-residential-floor-plan-design">Spatial Precedent as Generative Resource: A Retrieval and Adaptation Framework for Residential Floor Plan Design</h2>
+<p>First arXiv: 2026-11-30</p>
+<p><a href="https://arxiv.org/abs/2612.00528">Paper</a></p>
+<p>Adaptation is evaluated on 100 cases using a 64-dimensional boundary/entrance/room descriptor. A fixed retrieval corpus supports coverage-grouped matching, ARAP adaptation, refinement, room preservation and editing-time comparisons.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>Spatial Precedent as Generative Resource: A Retrieval and Adaptation Framework for Residential Floor Plan Design</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Target boundaries and precedent corpus</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Adapted plans with traceable precedents</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>Adaptation score; Entrance alignment; Geometry; Editing time</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>First arXiv: 2026-11-30</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Scale.</strong> 100 evaluation cases; 64 descriptor dimensions</p>
+<p><strong>Comparison design.</strong> Hold the retrieval collection fixed and report relation matching, feasibility after adaptation, preserved rooms, and total modification time.</p>
+<h2 id="floorsight-constraint-guided-generation-of-floorplan-room-graphs">FloorSight: Constraint-Guided Generation of Floorplan Room Graphs</h2>
+<p>First arXiv: 2026-11-28</p>
+<p><a href="https://arxiv.org/abs/2611.38814">Paper</a></p>
+<p>Exact feasibility status and certification concern room-graph requirements. Rare-brief success, repair edits and filtering draws are reported separately, followed by tracking certified relations after diffusion-based geometric realization.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>FloorSight: Constraint-Guided Generation of Floorplan Room Graphs</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Partial room graphs and user graph requirements</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Room graphs satisfying defined requirements</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>Brief success; Repair edits; Filtering draws; Geometry-stage adherence</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>First arXiv: 2026-11-28</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparison design.</strong> Recheck each certified relation after geometric realization and compare graph-stage, final-only, and transition-wise checking at equal sampling budgets.</p>
+<h2 id="renolayout-unified-floorplan-renovation-and-furniture-layout-for-constraint-aware-residential-design">RenoLayout: Unified Floorplan Renovation and Furniture Layout for Constraint-Aware Residential Design</h2>
+<p>First arXiv: 2026-10-15</p>
+<p><a href="https://arxiv.org/abs/2610.21366">Paper</a></p>
+<p>The 200 real before/after cases and 123 design points have separate units. Matched immutable structures/design-point sets support geometry-code execution, structural preservation, furniture placement and per-request completion metrics.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>RenoLayout: Unified Floorplan Renovation and Furniture Layout for Constraint-Aware Residential Design</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Existing residential state and design-point sets</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Renovation/furniture geometry programs</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>Execution; Immutable-structure preservation; Placement; Request completion</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>First arXiv: 2026-10-15</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Scale.</strong> 200 real renovation cases; 123 design points</p>
+<p><strong>Comparison design.</strong> Compare room-first, furniture-first, and joint editing while tracking protected-element preservation and successful execution of each requested change.</p>
+<h2 id="mitigating-domain-shift-in-conditioned-floor-plan-generation-synthetic-pre-training-for-data-efficient-adaptation">Mitigating Domain Shift in Conditioned Floor Plan Generation: Synthetic Pre-training for Data-Efficient Adaptation</h2>
+<p>First arXiv: 2026-07-07</p>
+<p><a href="https://arxiv.org/abs/2607.06483">Paper</a></p>
+<p>Three source corpora define domain-transfer comparisons, separating geometric validity and architectural preference. Fixed target-label budgets compare real/synthetic initialization with source-building splits and directional transfer tests.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>Mitigating Domain Shift in Conditioned Floor Plan Generation: Synthetic Pre-training for Data-Efficient Adaptation</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Source corpora, synthetic pretraining and target adaptation examples</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Cross-domain conditional floorplans</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>Geometry validity; Architectural preference; Target-label efficiency</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>First arXiv: 2026-07-07</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Scale.</strong> 3 source corpora</p>
+<p><strong>Comparison design.</strong> Hold the real adaptation budget fixed, separate buildings and origins across splits, and evaluate geometric validity and architectural preference independently.</p>
+<h2 id="dplan-minimal-connectivity-to-floorplan-generation">DPLAN: Minimal Connectivity to Floorplan Generation</h2>
+<p>First arXiv: 2026-06-19</p>
+<p><a href="https://arxiv.org/abs/2606.21159">Paper</a></p>
+<p>Rectangular plots support door/non-adjacency requirements, with rectangular and orthogonal subdivisions recorded separately. Matched feasible/infeasible briefs support door-path, overlap, gap and runtime tests with explicit scale conditions.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>DPLAN: Minimal Connectivity to Floorplan Generation</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Rectangular plots, door connections and forbidden adjacencies</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Rectangular or orthogonal subdivisions</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>Door/non-adjacency adherence; Overlap/gaps; Runtime</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>First arXiv: 2026-06-19</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparison design.</strong> Use matched feasible and infeasible briefs; test required doors, forbidden adjacency, geometric overlap, and time to a realizable partition.</p>
+<h2 id="hypergraphformer-learning-hypergraphs-from-llms-for-editable-floor-plan-generation">HypergraphFormer: Learning Hypergraphs from LLMs for Editable Floor Plan Generation</h2>
+<p>First arXiv: 2026-05-18</p>
+<p><a href="https://arxiv.org/abs/2605.18932">Paper</a></p>
+<p>Hypergraph relations, geometric realization and local edits receive separate evaluation. Matched room relations, irregular boundaries and supervision/sampling budgets support relational, geometric, out-of-domain efficiency and edit-preservation metrics.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>HypergraphFormer: Learning Hypergraphs from LLMs for Editable Floor Plan Generation</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Room-hypergraph text and irregular boundaries</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Editable conditional floorplans</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>Hypergraph consistency; Geometry; Data efficiency; Edit preservation</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>First arXiv: 2026-05-18</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparison design.</strong> Match room relations and boundary information, then measure hypergraph consistency, geometric realization, and preservation after a local edit.</p>
+<h2 id="rethinking-floorplan-generation-with-space-syntax-from-design-theory-to-model-improvement">Rethinking Floorplan Generation with Space Syntax: From Design Theory to Model Improvement</h2>
+<p>First arXiv: 2026-02-26</p>
+<p><a href="https://arxiv.org/abs/2602.22507">Paper</a></p>
+<p>Version 4 analyzes functional distributions across four residential corpora and 15 countries, evaluating post-training on five diffusion backbones. Matched briefs/reward sweeps support IPD, PIAD, door-path and independent-use comparisons.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>Rethinking Floorplan Generation with Space Syntax: From Design Theory to Model Improvement</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Floorplan access graphs and space-syntax feedback</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Theory-guided evaluation and post-trained layouts</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>IPD; PIAD; Door paths; Independent use evaluation</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>First arXiv: 2026-02-26</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Scale.</strong> 4 residential corpora; 15 countries; 5 diffusion backbones</p>
+<p><strong>Comparison design.</strong> Sweep theory-guided reward weights on shared briefs, pairing graph integration with actual door-connected routes and independent use judgments.</p>
+<h2 id="floorplanqa-a-benchmark-for-spatial-reasoning-in-llms-using-structured-representations">FloorplanQA: A Benchmark for Spatial Reasoning in LLMs using Structured Representations</h2>
+<p>First arXiv: 2025-07-10</p>
+<p><a href="https://proceedings.mlr.press/v306/rodionov26a.html">Paper</a> · <a href="https://github.com/OldDeLorean/FloorplanQA">Code</a></p>
+<p>JSON/XML layouts diagnose distance, visibility, path and placement reasoning. Matched layouts/queries support free-code versus validated-geometry-tool comparisons through execution, numerical correctness, physical constraints and call cost.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>FloorplanQA: A Benchmark for Spatial Reasoning in LLMs using Structured Representations</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Structured indoor layouts and spatial queries</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Spatial-reasoning answers and diagnostic scores</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>Execution; Numerical accuracy; Physical-constraint adherence; Cost</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>First arXiv: 2025-07-10</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparison design.</strong> Compare free Python with verified geometry/solver interfaces using shared layouts, reporting execution, numerical correctness, planning correctness, and cost.</p>
+<h2 id="floorplan-deepseek-fpds-a-multimodal-approach-to-floorplan-generation-using-vector-based-next-room-prediction">FloorPlan-DeepSeek (FPDS): A multimodal approach to floorplan generation using vector-based next room prediction</h2>
+<p>First arXiv: 2025-06-12</p>
+<p><a href="https://conf.dap.tuwien.ac.at/preprints/ecaade2025/ecaade2025_128.pdf">Paper</a></p>
+<p>The eCAADe study connects next-room vector prediction to progressive design. Fixed intermediate conditions and existing rooms support separate generation, preservation, image-metric and geometric checks.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>FloorPlan-DeepSeek (FPDS): A multimodal approach to floorplan generation using vector-based next room prediction</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Existing rooms and subsequent conditions</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Autoregressive room-by-room floorplans</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>FID; PSNR; SSIM; Room preservation; Geometry</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>First arXiv: 2025-06-12</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparison design.</strong> Insert conditions midway through generation and measure subsequent-room success, completed-room preservation, repairs, and interaction time.</p>
+<h2 id="maskplan-masked-generative-layout-planning-from-partial-input">MaskPLAN: Masked Generative Layout Planning from Partial Input</h2>
+<p><a href="https://openaccess.thecvf.com/content/CVPR2024/html/Zhang_MaskPLAN_Masked_Generative_Layout_Planning_from_Partial_Input_CVPR_2024_paper.html">Paper</a></p>
+<p>Partial attributes and adjacency conditions define visible inputs. Fixed masks, attribute types and room counts support missingness-grouped geometry, input-preservation and relation metrics, with completion and free generation reported separately.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>MaskPLAN: Masked Generative Layout Planning from Partial Input</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Partial room attributes, adjacency and masks</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Completed layouts</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>Geometry; Input preservation; Relation adherence; Missingness sensitivity</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparison design.</strong> Use identical masks and attributes across models, reporting reconstructed geometry, preserved input, and relation satisfaction by missingness level.</p>
+<h2 id="contrastive-diffusion-guidance-for-spatial-inverse-problems">Contrastive Diffusion Guidance for Spatial Inverse Problems</h2>
+<p>First arXiv: 2025-09-30 · Publication / issue: 2026</p>
+<p><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/895c0e207b1935768bf0187a48947fa5-Abstract-Conference.html">Paper</a> · <a href="https://github.com/coguide/coguide">Code</a> · <a href="https://coguide.github.io/">Project</a></p>
+<p>Movement trajectories are observations. Fixed forward processes and coverage budgets support trajectory consistency, posterior diversity, unobserved-region uncertainty and sample-geometry tests, including surrogate-likelihood ablation.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>Contrastive Diffusion Guidance for Spatial Inverse Problems</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Human movement trajectories and observation conditions</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Posterior floorplan samples</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>Trajectory consistency; Posterior diversity; Uncertainty; Geometry</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>First arXiv: 2025-09-30 · Publication / issue: 2026</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparison design.</strong> Report trajectory consistency and posterior variation separately, with matched observation coverage and geometric checks on sampled layouts.</p>
+<h2 id="waffle-multimodal-floorplan-understanding-in-the-wild">WAFFLE: Multimodal Floorplan Understanding in the Wild</h2>
+<p>First arXiv: 2024-12-01 · Publication / issue: 2025-02</p>
+<p><a href="https://openaccess.thecvf.com/content/WACV2025/html/Ganon_WAFFLE_Multimodal_Floorplan_Understanding_in_the_Wild_WACV_2025_paper.html">Paper</a> · <a href="https://github.com/TAU-VAILab/WAFFLE">Code</a> · <a href="https://tau-vailab.github.io/WAFFLE/">Project</a> · <a href="https://github.com/TAU-VAILab/WAFFLE#dataset">Data</a></p>
+<p>Cross-type images and automatically curated text retain distinct provenance. Building/region holdouts support understanding, segmentation, image generation, text agreement and geometric/topological checks, with source rights and dataset versions tracked separately.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Study protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>WAFFLE: Multimodal Floorplan Understanding in the Wild</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Multi-type floorplan images and textual metadata</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Understanding, segmentation and conditional images</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>Semantic understanding; Segmentation; Text agreement; Geometry/topology</td>
+</tr>
+<tr>
+<td>Version/date</td>
+<td>First arXiv: 2024-12-01 · Publication / issue: 2025-02</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparison design.</strong> Hold out building identities and regions, and evaluate type/text consistency, geometric validity, and topology under style transfer.</p></main></body></html>
