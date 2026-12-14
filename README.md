@@ -87,7 +87,7 @@ Figure 1 · Zimo Chen et al. · [Paper](https://www.mdpi.com/2075-5309/16/12/234
 
 [![Inspect staged generation through error distributions](assets/figures/university-research-diffusion-2026-fig-05.png)](assets/figures/university-research-diffusion-2026-fig-05.png)
 
-**Inspect staged generation through error distributions.** The research-building diffusion study compares single-stage and two-stage area-ratio errors. Preserve percentage error and image-proportion axes, and interpret the distributions alongside functional-area conditions and sampling settings.
+**Inspect staged generation through error distributions.** The research-building diffusion study compares single-stage and two-stage area-ratio errors. Preserve percentage error and image-proportion axes, and interpret the distributions alongside functional-area conditions and sampling settings. 
 
 Figure 5 · Zimo Chen et al. · [Paper](https://www.mdpi.com/2075-5309/16/12/2348) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
