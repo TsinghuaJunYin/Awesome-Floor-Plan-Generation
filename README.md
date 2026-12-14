@@ -81,12 +81,6 @@ Figure 1 · Zimo Chen et al. · [Paper](https://www.mdpi.com/2075-5309/16/12/234
 - **Constraints must survive representation changes.** [C²Plan](https://ieeexplore.ieee.org/document/11582704/) projects boundary and area constraints during denoising. Conversion from vector layouts to Revit or continuous fields to drawings also needs area, opening and circulation checks. Retain paired generated, converted and repaired outputs.
 
 
-[![Trace vector polygons into walls, doors and engineering semantics](assets/figures/engineering-semantic-cad-bim-fig-04.png)](assets/figures/engineering-semantic-cad-bim-fig-04.png)
-
-**Trace vector polygons into walls, doors and engineering semantics.** PolyPlan parses HouseDiffusion polygons and adjacency, regularizes coordinates and wall axes, and generates openings and engineering–semantic JSON. Track geometry, openings and connectivity through each stage.
-
-Figure 4 · Yujia Xie et al. · [Paper](https://www.mdpi.com/2075-5309/16/17/3422) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-
 ### 2. Rules and solvers: turn violations into specific edits
 
 - **Separate prediction, solving and feedback.** [Neural-Guided Layout](https://doi.org/10.1016/j.autcon.2023.104962) predicts topology/geometry before optimization produces an orthogonal drawing;[Floor-Plan-RLVR](https://aclanthology.org/2026.findings-acl.1326/) encodes connectivity, dimensions and area in verifiable rewards;[LayoutGen](https://link.springer.com/article/10.1007/s44163-026-02481-9) retrieves precedents/rules and revises SVG through deterministic checks. Compare individual and joint constraint satisfaction and time to the first feasible result.
@@ -102,6 +96,13 @@ Figure 5 · Zimo Chen et al. · [Paper](https://www.mdpi.com/2075-5309/16/12/234
 ### 3. Preferences and evaluators: specify what a score improvement means
 
 - **Functional quality and image distribution can move differently.** In [FloorPlan-LLaMa](https://aclanthology.org/2025.acl-long.331/) category-conditioned experiments, RLHF changes FID from 15.92 to 16.72 and the functional score from 6.27 to 7.18. Report geometric checks, reward scores and blinded architect assessments separately on the same candidates.
+
+[![FloorPlan-LLaMa: generation, preference scoring and architect feedback](assets/figures/floorplan-llama-fig-01.png)](assets/figures/floorplan-llama-fig-01.png)
+
+**FloorPlan-LLaMa: generation, preference scoring and architect feedback.** VQ-VAE encodes floor plans as discrete tokens and FloorPlan-LLaMa learns conditional sequence generation. FloorPlan-MPS connects plan images, prompts and professional evaluation dimensions, supplying architect feedback during RLHF. The inference panel compares generation and architectural-rationality evaluation before and after alignment.
+
+Figure 1 · Jun Yin et al. · [Paper](https://aclanthology.org/2025.acl-long.331/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
 
 [![Read design differences by professional sub-indicator](assets/figures/university-research-diffusion-2026-fig-09.png)](assets/figures/university-research-diffusion-2026-fig-09.png)
 
@@ -122,21 +123,9 @@ Figure 8 · Zimo Chen et al. · [Paper](https://www.mdpi.com/2075-5309/16/12/234
 
 - **More input can affect metrics differently.** In [TextPLAN](https://doi.org/10.1016/j.autcon.2026.107037) structured-prompt experiments, 60% input gives FID 5.39 versus 5.84 at 100%. The protocol fixes north orientation and maps 512 pixels to 20 metres. Track condition fulfillment, position accuracy and image distribution alongside the training-mask distribution.
 
-[![Define completion conditions through visible patches](assets/figures/fp-mae-fig-04.png)](assets/figures/fp-mae-fig-04.png)
-
-**Define completion conditions through visible patches.** FP-MAE pairs original plans with randomly masked inputs. Visible-patch locations and counts define the input conditions; retain masking strategy, representation and evaluation regions when comparing completions.
-
-Figure 4 · Jing Zhong et al. · [Paper](https://www.mdpi.com/2075-5309/16/3/558) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-
 - **Intermediate drawings carry supervision.** The [shape-grammar benchmark](https://www.researchgate.net/publication/403581693_Benchmarking_pix2pix_on_Floor_Plans_Shape_Grammar_as_a_Deterministic_Standard_for_Model_Limits) fixes pix2pix and data splits across five training scales, with an SSIM plateau after approximately 1000 pairs. Wall/door/window inputs already specify openings and partitions; evaluate two-stage systems with both reference and predicted intermediate drawings, and report functional quality and cascading errors.
 - **Diversity depends on the equivalence relation.** The [floorplan-clustering study](https://doi.org/10.1016/j.autcon.2017.03.017) compares four descriptors on 72 EPSAP plans while retaining rotation and reflection differences. Fixed-north and alignment-permitted protocols produce different groups; report topology diversity, outline variation and orientation-dependent performance separately.
 
-
-[![Retain room semantics alongside drawing representations](assets/figures/fp-mae-fig-03.png)](assets/figures/fp-mae-fig-03.png)
-
-**Retain room semantics alongside drawing representations.** FP-MAE’s colored subset distinguishes bathrooms, living rooms, kitchens, balconies and bedrooms through a common legend. The examples show room composition and outline variation within the residential representation.
-
-Figure 3 · Jing Zhong et al. · [Paper](https://www.mdpi.com/2075-5309/16/3/558) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ### 5. Performance-driven design: trace layouts into structure, behavior and simulation
 
@@ -248,12 +237,6 @@ Figure 4 · Zimo Chen et al. · [Paper](https://www.mdpi.com/2075-5309/16/12/234
 
 - [2026-01-29 · First online] **[FP-MAE: A Self-Supervised Model for Floorplan Generation with Incomplete Inputs](https://doi.org/10.3390/buildings16030558)** · Buildings · [Paper](https://doi.org/10.3390/buildings16030558)
 
-
-[![Compare masks and reconstructions through aligned columns](assets/figures/fp-mae-fig-05.png)](assets/figures/fp-mae-fig-05.png)
-
-**Compare masks and reconstructions through aligned columns.** FP-MAE aligns original plans, masked inputs, reconstructions and reconstructions combined with visible regions. The columns distinguish preservation of observed content from completion of missing structure across masking patterns.
-
-Figure 5 · Jing Zhong et al. · [Paper](https://www.mdpi.com/2075-5309/16/3/558) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 - [2026 · Publication / issue] **[LayoutBridge: Anisotropic Brownian Bridges for Public Indoor Floorplan Generation](https://neurips.cc/virtual/2026/poster/152710)** · NeurIPS 2026 Main Conference · [Paper](https://neurips.cc/virtual/2026/poster/152710) · [Code](https://github.com/lalalalaxxx/LayoutBridge)
 

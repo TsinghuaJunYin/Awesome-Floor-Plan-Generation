@@ -112,96 +112,6 @@
     "format": "PNG"
   },
   {
-    "paper_id": "engineering-semantic-cad-bim",
-    "title": "A Unified Engineering–Semantic Framework for Transforming AI-Generated Residential Floor Plans into CAD Drawings and BIM Models",
-    "authors": [
-      "Yujia Xie",
-      "Ting Zhou"
-    ],
-    "paper_url": "https://www.mdpi.com/2075-5309/16/17/3422",
-    "figure": 4,
-    "asset_url": "https://mdpi-res.com/buildings/buildings-16-03422/article_deploy/html/images/buildings-16-03422-g004.png",
-    "license": "CC BY4.0",
-    "license_url": "https://creativecommons.org/licenses/by/4.0/",
-    "sha256": "c3095a8cd20ccfff42604ad47e6ac962aed42f475c8380e62ed63273c3a24274",
-    "width": 2977,
-    "height": 4432,
-    "transformations": "Original publisher PNG bytes retained. Display scales proportionally; no cropping,recoloring or generative editing.",
-    "format": "PNG"
-  },
-  {
-    "paper_id": "fp-mae",
-    "title": "FP-MAE: A Self-Supervised Model for Floorplan Generation with Incomplete Inputs",
-    "authors": [
-      "Jing Zhong",
-      "Ran Luo",
-      "Peilin Li",
-      "Tianrui Li",
-      "Pengyu Zeng",
-      "Zhifeng Lei",
-      "Tianjing Feng",
-      "Jun Yin"
-    ],
-    "paper_url": "https://www.mdpi.com/2075-5309/16/3/558",
-    "figure": 3,
-    "asset_url": "https://mdpi-res.com/buildings/buildings-16-00558/article_deploy/html/images/buildings-16-00558-g003.png",
-    "license": "CC BY4.0",
-    "license_url": "https://creativecommons.org/licenses/by/4.0/",
-    "sha256": "d26c98f19d827987a7837fd862f206f08cbc2e370e68d6038f0e3d55710a5614",
-    "width": 3440,
-    "height": 708,
-    "transformations": "Original publisher PNG bytes retained. Display scales proportionally; no cropping,recoloring or generative editing.",
-    "format": "PNG"
-  },
-  {
-    "paper_id": "fp-mae",
-    "title": "FP-MAE: A Self-Supervised Model for Floorplan Generation with Incomplete Inputs",
-    "authors": [
-      "Jing Zhong",
-      "Ran Luo",
-      "Peilin Li",
-      "Tianrui Li",
-      "Pengyu Zeng",
-      "Zhifeng Lei",
-      "Tianjing Feng",
-      "Jun Yin"
-    ],
-    "paper_url": "https://www.mdpi.com/2075-5309/16/3/558",
-    "figure": 4,
-    "asset_url": "https://mdpi-res.com/buildings/buildings-16-00558/article_deploy/html/images/buildings-16-00558-g004.png",
-    "license": "CC BY4.0",
-    "license_url": "https://creativecommons.org/licenses/by/4.0/",
-    "sha256": "a2625d4afcfb4944f34a5d84cc9e04874a48510ff49632fea00ded073c02a66a",
-    "width": 3659,
-    "height": 1320,
-    "transformations": "Original publisher PNG bytes retained. Display scales proportionally; no cropping,recoloring or generative editing.",
-    "format": "PNG"
-  },
-  {
-    "paper_id": "fp-mae",
-    "title": "FP-MAE: A Self-Supervised Model for Floorplan Generation with Incomplete Inputs",
-    "authors": [
-      "Jing Zhong",
-      "Ran Luo",
-      "Peilin Li",
-      "Tianrui Li",
-      "Pengyu Zeng",
-      "Zhifeng Lei",
-      "Tianjing Feng",
-      "Jun Yin"
-    ],
-    "paper_url": "https://www.mdpi.com/2075-5309/16/3/558",
-    "figure": 5,
-    "asset_url": "https://mdpi-res.com/buildings/buildings-16-00558/article_deploy/html/images/buildings-16-00558-g005.png",
-    "license": "CC BY4.0",
-    "license_url": "https://creativecommons.org/licenses/by/4.0/",
-    "sha256": "2ab11e3152ec28f5f4a0b85b0fd6ce5713697fb104dafe98f827229cc7cf1497",
-    "width": 3751,
-    "height": 1766,
-    "transformations": "Original publisher PNG bytes retained. Display scales proportionally; no cropping,recoloring or generative editing.",
-    "format": "PNG"
-  },
-  {
     "paper_id": "planfinder-polish-evaluation-2026",
     "title": "AI-Assisted Residential Layout Generation: A Comparative Study of PlanFinder and Human-Designed Apartment Plans in Polish Multi-Family Housing",
     "authors": [
@@ -297,5 +207,30 @@
     "height": 1472,
     "transformations": "Original publisher PNG bytes retained. Display scales proportionally; no cropping,recoloring or generative editing.",
     "format": "PNG"
+  },
+  {
+    "paper_id": "floorplan-llama",
+    "title": "FloorPlan-LLaMa: Aligning Architects’ Feedback and Domain Knowledge in Architectural Floor Plan Generation",
+    "authors": [
+      "Jun Yin",
+      "Pengyu Zeng",
+      "Haoyuan Sun",
+      "Yuqin Dai",
+      "Han Zheng",
+      "Miao Zhang",
+      "Yachao Zhang",
+      "Shuai Lu"
+    ],
+    "paper_url": "https://aclanthology.org/2025.acl-long.331/",
+    "figure": 1,
+    "asset_url": "https://aclanthology.org/2025.acl-long.331.pdf",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "cad4b2dbd15d2e1c9fe69d44607407ebcbe22a42ee8a7f49132a8cd110bbd95a",
+    "width": 756,
+    "height": 462,
+    "format": "PNG",
+    "transformations": "Figure excerpt retained as supplied; proportional display.",
+    "license_basis": "https://aclanthology.org/faq/copyright/"
   }
 ]
