@@ -2,7 +2,7 @@
 
 Spatial representations, constraint solving, geometric editing, professional preferences, and performance feedback.
 
-[Web edition](index.html) · [Research Insights](docs/insights.md) · [Paper Catalogue](docs/papers.md) · [Publication Index](docs/by-source.md) · [Datasets and Evaluation](docs/benchmarks.md) · [Method Overview](docs/research-brief.md) · [Key Experiments](docs/evidence.md) · [Development](docs/development.md) · [Author Resources](docs/software.md) · [JSON](data/papers.json) · [CSV](data/papers.csv)
+[Web edition](index.html) · [Research Insights](docs/insights.md) · [Paper Catalogue](docs/papers.md) · [Publication Index](docs/by-source.md) · [Datasets and Evaluation](docs/benchmarks.md) · [Method Overview](docs/research-brief.md) · [Key Experiments](docs/evidence.md) · [Development](docs/development.md) · [Author Resources](docs/software.md) · [JSON](data/papers.json) · [CSV](data/papers.csv) 
 
 [![Two-stage diffusion with area constraints](assets/figures/university-research-diffusion-2026-fig-02.png)](assets/figures/university-research-diffusion-2026-fig-02.png)
 
