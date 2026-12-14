@@ -4,6 +4,14 @@ Spatial representations, constraint solving, geometric editing, professional pre
 
 [Web edition](index.html) · [Research Insights](docs/insights.md) · [Paper Catalogue](docs/papers.md) · [Publication Index](docs/by-source.md) · [Datasets and Evaluation](docs/benchmarks.md) · [Method Overview](docs/research-brief.md) · [Key Experiments](docs/evidence.md) · [Development](docs/development.md) · [Author Resources](docs/software.md) · [JSON](data/papers.json) · [CSV](data/papers.csv)
 
+[![Two-stage diffusion with area constraints](assets/figures/university-research-diffusion-2026-fig-02.png)](assets/figures/university-research-diffusion-2026-fig-02.png)
+
+**Two-stage diffusion with area constraints.** A circulation stage precedes functional-space generation, while a statistical network incorporates functional-area proportions.
+
+Figure 2 · Zimo Chen et al. · [Paper](https://www.mdpi.com/2075-5309/16/12/2348) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+**Research resources:** [Data and metrics](docs/benchmarks.md) · [Author code and implementations](docs/software.md) · [Source index](docs/by-source.md)
+
 ## Contents
 
 - [News](#news)
@@ -21,7 +29,26 @@ Spatial representations, constraint solving, geometric editing, professional pre
 
 - [Classics and foundations](#classics-and-foundations)
 
+## Data and metrics
+
+[Datasets and evaluation](docs/benchmarks.md) · [JSON](data/papers.json) · [CSV](data/papers.csv)
+
+[![From architectural drawings to model conditions](assets/figures/university-research-diffusion-2026-fig-01.png)](assets/figures/university-research-diffusion-2026-fig-01.png)
+
+**From architectural drawings to model conditions.** Annotation, augmentation and scale conversion turn drawings into boundary, geometric-proportion and functional-area conditions.
+
+Figure 1 · Zimo Chen et al. · [Paper](https://www.mdpi.com/2075-5309/16/12/2348) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+
+
+## Code and data
+
+[Author implementations and resources](docs/software.md) · [Source index](docs/by-source.md)
+
 ## News
+
+
+- **2026-12-13:** Added 4 attributed paper figures connecting methods, results and evaluation.
 
 - **2026-12-11:** Added 24 study protocols connecting graph requirements, numeric constraints, retrieval adaptation and joint room/furniture editing. Original inputs, sampling budgets and geometry-stage outcomes accompany the comparisons.
 
@@ -53,32 +80,94 @@ Spatial representations, constraint solving, geometric editing, professional pre
 - **Connectivity and planar embedding have different costs.** The 5M-parameter [Graph Beta Diffusion](https://www.researchgate.net/publication/409416620_Single-Stage_Graph-Based_Floorplan_Generation) model reports 9.5% disconnection versus 18.2% for GSDiff, but 36.6% versus 2.3% crossing-edge samples. At 1000 sampling steps, runtimes are 13.25 and 12.65 seconds per sample. Report connectivity, crossings, room enclosure and repaired results together, including sampling and repair costs.
 - **Constraints must survive representation changes.** [C²Plan](https://ieeexplore.ieee.org/document/11582704/) projects boundary and area constraints during denoising. Conversion from vector layouts to Revit or continuous fields to drawings also needs area, opening and circulation checks. Retain paired generated, converted and repaired outputs.
 
+
+[![Trace vector polygons into walls, doors and engineering semantics](assets/figures/engineering-semantic-cad-bim-fig-04.png)](assets/figures/engineering-semantic-cad-bim-fig-04.png)
+
+**Trace vector polygons into walls, doors and engineering semantics.** PolyPlan parses HouseDiffusion polygons and adjacency, regularizes coordinates and wall axes, and generates openings and engineering–semantic JSON. Track geometry, openings and connectivity through each stage.
+
+Figure 4 · Yujia Xie et al. · [Paper](https://www.mdpi.com/2075-5309/16/17/3422) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
 ### 2. Rules and solvers: turn violations into specific edits
 
 - **Separate prediction, solving and feedback.** [Neural-Guided Layout](https://doi.org/10.1016/j.autcon.2023.104962) predicts topology/geometry before optimization produces an orthogonal drawing;[Floor-Plan-RLVR](https://aclanthology.org/2026.findings-acl.1326/) encodes connectivity, dimensions and area in verifiable rewards;[LayoutGen](https://link.springer.com/article/10.1007/s44163-026-02481-9) retrieves precedents/rules and revises SVG through deterministic checks. Compare individual and joint constraint satisfaction and time to the first feasible result.
+
+[![Inspect staged generation through error distributions](assets/figures/university-research-diffusion-2026-fig-05.png)](assets/figures/university-research-diffusion-2026-fig-05.png)
+
+**Inspect staged generation through error distributions.** The research-building diffusion study compares single-stage and two-stage area-ratio errors. Preserve percentage error and image-proportion axes, and interpret the distributions alongside functional-area conditions and sampling settings.
+
+Figure 5 · Zimo Chen et al. · [Paper](https://www.mdpi.com/2075-5309/16/12/2348) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
 - **Conflict feedback should identify what to change.** The [seven-agent/MIP approach](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003381130) traces requirements through minimal infeasible subsets;[ComplyScan](https://web.ist.utl.pt/antonio.menezes.leitao/ADA/documents/publications_docs/2026_RegulatedCreativity.pdf) returns element-level rule feedback. Record the triggering clause, affected spaces and retention of original requirements for each edit to compare solver, agent and manual intervention.
 
 ### 3. Preferences and evaluators: specify what a score improvement means
 
 - **Functional quality and image distribution can move differently.** In [FloorPlan-LLaMa](https://aclanthology.org/2025.acl-long.331/) category-conditioned experiments, RLHF changes FID from 15.92 to 16.72 and the functional score from 6.27 to 7.18. Report geometric checks, reward scores and blinded architect assessments separately on the same candidates.
+
+[![Read design differences by professional sub-indicator](assets/figures/university-research-diffusion-2026-fig-09.png)](assets/figures/university-research-diffusion-2026-fig-09.png)
+
+**Read design differences by professional sub-indicator.** Reference and AI plans are compared across spatial organization, functional-space morphology, and innovation/inspiration. Means, error bars and test annotations connect aggregate assessments to individual design criteria.
+
+Figure 9 · Zimo Chen et al. · [Paper](https://www.mdpi.com/2075-5309/16/12/2348) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
 - **Label provenance shapes selection signals.** [Visual-privacy generation](https://doi.org/10.1080/13467581.2026.2686914) selects training samples through AHP weights and entrance visibility; the [gymnasium evaluator](https://doi.org/10.1007/s44223-026-00114-w) constructs classes from built precedents and generated plans with functional defects. Independent-project tests and source-balanced defect samples help distinguish performance learning from provenance recognition.
 - **Separate feasibility from preference ranking.** [VALGEN](https://research.aalto.fi/en/publications/automated-building-layout-generation-and-evaluation-through-stake/) maps seven geometric measures to stakeholder weights. In the 1400-square-metre [corridor-apartment case](https://doi.org/10.1108/ECAM-06-2026-1251), changing apartment-mix targets switches the preferred A2/A3 solution. Retain feasible candidates before varying weights to distinguish design improvements from changed objectives.
+
+[![Professional evaluation of reference and generated plans](assets/figures/university-research-diffusion-2026-fig-08.png)](assets/figures/university-research-diffusion-2026-fig-08.png)
+
+**Professional evaluation of reference and generated plans.** Score distributions separate spatial organization, functional-space morphology, design inspiration and overall assessment.
+
+Figure 8 · Zimo Chen et al. · [Paper](https://www.mdpi.com/2075-5309/16/12/2348) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ### 4. Data and conditions: vary input information and training scale separately
 
 - **More input can affect metrics differently.** In [TextPLAN](https://doi.org/10.1016/j.autcon.2026.107037) structured-prompt experiments, 60% input gives FID 5.39 versus 5.84 at 100%. The protocol fixes north orientation and maps 512 pixels to 20 metres. Track condition fulfillment, position accuracy and image distribution alongside the training-mask distribution.
+
+[![Define completion conditions through visible patches](assets/figures/fp-mae-fig-04.png)](assets/figures/fp-mae-fig-04.png)
+
+**Define completion conditions through visible patches.** FP-MAE pairs original plans with randomly masked inputs. Visible-patch locations and counts define the input conditions; retain masking strategy, representation and evaluation regions when comparing completions.
+
+Figure 4 · Jing Zhong et al. · [Paper](https://www.mdpi.com/2075-5309/16/3/558) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
 - **Intermediate drawings carry supervision.** The [shape-grammar benchmark](https://www.researchgate.net/publication/403581693_Benchmarking_pix2pix_on_Floor_Plans_Shape_Grammar_as_a_Deterministic_Standard_for_Model_Limits) fixes pix2pix and data splits across five training scales, with an SSIM plateau after approximately 1000 pairs. Wall/door/window inputs already specify openings and partitions; evaluate two-stage systems with both reference and predicted intermediate drawings, and report functional quality and cascading errors.
 - **Diversity depends on the equivalence relation.** The [floorplan-clustering study](https://doi.org/10.1016/j.autcon.2017.03.017) compares four descriptors on 72 EPSAP plans while retaining rotation and reflection differences. Fixed-north and alignment-permitted protocols produce different groups; report topology diversity, outline variation and orientation-dependent performance separately.
+
+
+[![Retain room semantics alongside drawing representations](assets/figures/fp-mae-fig-03.png)](assets/figures/fp-mae-fig-03.png)
+
+**Retain room semantics alongside drawing representations.** FP-MAE’s colored subset distinguishes bathrooms, living rooms, kitchens, balconies and bedrooms through a common legend. The examples show room composition and outline variation within the residential representation.
+
+Figure 3 · Jing Zhong et al. · [Paper](https://www.mdpi.com/2075-5309/16/3/558) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ### 5. Performance-driven design: trace layouts into structure, behavior and simulation
 
 - **Check conversion before interpreting physical gains.** Across three apartment cases,[AURA](https://doi.org/10.1016/j.buildenv.2026.115387) repairs geometry with svg 2plan and builds EnergyPlus models with Airflow Network through plan 2eplus. Check layout, thermal-zone and opening mappings while keeping weather, materials and schedules consistent.
+
+[![Connect generated layouts to CAD/BIM through a shared intermediate layer](assets/figures/engineering-semantic-cad-bim-fig-01.png)](assets/figures/engineering-semantic-cad-bim-fig-01.png)
+
+**Connect generated layouts to CAD/BIM through a shared intermediate layer.** The engineering–semantic framework routes semantic rasters, graphs and polygons through shared JSON into CAD and BIM. The workflow links transformation quality, time and human–machine comparisons to these stages.
+
+Figure 1 · Yujia Xie et al. · [Paper](https://www.mdpi.com/2075-5309/16/17/3422) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
 - **Professional interfaces require different outputs.** [RC-GNN](https://doi.org/10.1016/j.autcon.2026.107189) generates preliminary shear walls from room adjacency, and office ABM adds occupant behavior. The [modular multi-performance workflow](https://doi.org/10.1016/j.enbuild.2026.117818) also varies layouts, window sizes and envelope materials. Separate layout-only gains from joint parameter changes, and retain structural, circulation and physical outcomes individually.
 
 ### 6. Tasks and editing: evaluate shared requirements within explicit change limits
 
 - **Use common briefs and localized defects.** [HouseBench](https://arxiv.org/abs/2612.01873) organizes 300 homes into briefs with hidden reference plans, combining geometric/topological checks and defect-level reviews across requirements, rooms, functional organization, circulation, and daylight/ventilation. Retain defect locations and architect checks so they can become local editing instructions.
+
+[![Map structural elements into tool-readable inputs](assets/figures/planfinder-polish-evaluation-2026-fig-05.png)](assets/figures/planfinder-polish-evaluation-2026-fig-05.png)
+
+**Map structural elements into tool-readable inputs.** The PlanFinder study illustrates Revit wall-reference adjustments, with red lines marking wall paths around structural elements. Retain original elements and the geometry actually supplied to the tool when comparing outputs.
+
+Figure 5 · Jan Szot et al. · [Paper](https://www.mdpi.com/2075-5309/16/13/2502) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
 - **Renovation freedom determines comparison difficulty.** The [educational-building PPO study](https://doi.org/10.1093/jcde/qwag024) reallocates functions among 25 existing rooms. Moving boundaries or allowing local demolition creates a larger design space. Specify permitted actions, and report room-center distance, door-route distance, total occupant travel and the actual extent of changes separately.
+
+
+[![Ground comparisons in the same reference apartments](assets/figures/planfinder-polish-evaluation-2026-fig-02.png)](assets/figures/planfinder-polish-evaluation-2026-fig-02.png)
+
+**Ground comparisons in the same reference apartments.** The PlanFinder study presents nine reference apartments with unit identifiers, areas and architectural elements. Use the same outlines, entrances, windows and fixed elements to specify shared comparison conditions.
+
+Figure 2 · Jan Szot et al. · [Paper](https://www.mdpi.com/2075-5309/16/13/2502) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## Papers by topic
 
@@ -142,6 +231,13 @@ Spatial representations, constraint solving, geometric editing, professional pre
 
 - [2026-06-11 · online] **[Exploration of Early-Stage Floor Plan Design for University Research Buildings Based on a Conditional Diffusion Model](https://www.mdpi.com/2075-5309/16/12/2348)** · Buildings · [Paper](https://www.mdpi.com/2075-5309/16/12/2348)
 
+[![Generated layouts under shared boundary conditions](assets/figures/university-research-diffusion-2026-fig-04.png)](assets/figures/university-research-diffusion-2026-fig-04.png)
+
+**Generated layouts under shared boundary conditions.** Compare reference layouts and model outputs under the same boundary maps, following circulation, region shape and functional organization.
+
+Figure 4 · Zimo Chen et al. · [Paper](https://www.mdpi.com/2075-5309/16/12/2348) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+
 - [2026-05 · public date] **[C²Plan: Vector Floorplan Generation via Conditional Constrained Diffusion Model](https://ieeexplore.ieee.org/document/11582704/)** · CSCWD 2026 · [Paper](https://ieeexplore.ieee.org/document/11582704/)
 
 - [2026-02-23 · First arXiv] · Publication 2026-07 **[Directly from Alpha to Omega: Controllable End-to-End Vector Floor Plan Generation](https://doi.org/10.1109/tvcg.2026.3665422)** · IEEE Transactions on Visualization and Computer Graphics · [Paper](https://doi.org/10.1109/tvcg.2026.3665422)
@@ -151,6 +247,13 @@ Spatial representations, constraint solving, geometric editing, professional pre
 - [2026-02-02 · First arXiv] · Publication 2026 **[Boundary-Constrained Diffusion Models for Floorplan Generation: Balancing Realism and Diversity](https://doi.org/10.14428/esann/2026.es2026-75)** · ESANN 2026 · [Paper](https://doi.org/10.14428/esann/2026.es2026-75)
 
 - [2026-01-29 · First online] **[FP-MAE: A Self-Supervised Model for Floorplan Generation with Incomplete Inputs](https://doi.org/10.3390/buildings16030558)** · Buildings · [Paper](https://doi.org/10.3390/buildings16030558)
+
+
+[![Compare masks and reconstructions through aligned columns](assets/figures/fp-mae-fig-05.png)](assets/figures/fp-mae-fig-05.png)
+
+**Compare masks and reconstructions through aligned columns.** FP-MAE aligns original plans, masked inputs, reconstructions and reconstructions combined with visible regions. The columns distinguish preservation of observed content from completion of missing structure across masking patterns.
+
+Figure 5 · Jing Zhong et al. · [Paper](https://www.mdpi.com/2075-5309/16/3/558) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 - [2026 · Publication / issue] **[LayoutBridge: Anisotropic Brownian Bridges for Public Indoor Floorplan Generation](https://neurips.cc/virtual/2026/poster/152710)** · NeurIPS 2026 Main Conference · [Paper](https://neurips.cc/virtual/2026/poster/152710) · [Code](https://github.com/lalalalaxxx/LayoutBridge)
 
@@ -260,9 +363,23 @@ Spatial representations, constraint solving, geometric editing, professional pre
 
 - [2026-08-26 · publication] **[A Unified Engineering–Semantic Framework for Transforming AI-Generated Residential Floor Plans into CAD Drawings and BIM Models](https://doi.org/10.3390/buildings16173422)** · Buildings · [Paper](https://doi.org/10.3390/buildings16173422)
 
+
+[![Trace room topology into door and wall objects](assets/figures/engineering-semantic-cad-bim-fig-03.png)](assets/figures/engineering-semantic-cad-bim-fig-03.png)
+
+**Trace room topology into door and wall objects.** TopoPlan extracts rooms, adjacency and openings from House-GAN++ outputs, then regularizes coordinates and wall axes into engineering–semantic objects. Its stages separate parsing, cleanup and object generation.
+
+Figure 3 · Yujia Xie et al. · [Paper](https://www.mdpi.com/2075-5309/16/17/3422) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
 - [2026-07-07 · First arXiv] **[Mitigating Domain Shift in Conditioned Floor Plan Generation: Synthetic Pre-training for Data-Efficient Adaptation](https://arxiv.org/abs/2607.06483)** · arXiv · [Paper](https://arxiv.org/abs/2607.06483)
 
 - [2026-06-24 · online] **[AI-Assisted Residential Layout Generation: A Comparative Study of PlanFinder and Human-Designed Apartment Plans in Polish Multi-Family Housing](https://www.mdpi.com/2075-5309/16/13/2502)** · Buildings · [Paper](https://www.mdpi.com/2075-5309/16/13/2502)
+
+
+[![Separate candidate generation, rules and professional assessment](assets/figures/planfinder-polish-evaluation-2026-fig-03.png)](assets/figures/planfinder-polish-evaluation-2026-fig-03.png)
+
+**Separate candidate generation, rules and professional assessment.** The PlanFinder protocol links input apartments, mandatory/supplementary criteria and designer assessment. Each apartment receives 2–3 candidates; track candidate selection, architectural conditions and the evaluation matrix when interpreting comparisons.
+
+Figure 3 · Jan Szot et al. · [Paper](https://www.mdpi.com/2075-5309/16/13/2502) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 - [2026-05-15 · Publication / issue] **[Deep learning and computer vision for small residential space layout generation and quantitative evaluation](https://doi.org/10.1016/j.jobe.2026.116144)** · Journal of Building Engineering · [Paper](https://doi.org/10.1016/j.jobe.2026.116144)
 
